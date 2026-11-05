@@ -1,4 +1,5 @@
 import UIKit
+import AuthenticationServices
 
 private enum WevVWevvBakeryGateMode {
     case wevvSugarLanding
@@ -22,6 +23,7 @@ final class UBakerytropicalMangoEssence: UIViewController, UITextFieldDelegate {
     private let wevvWelcomeButtonFont = UIFont(name: "IAn9tTe~r~-CBUoNl0d.".wevVPastryCrumbBloomRestored, size: 17) ?? UIFont.systemFont(ofSize: 17, weight: .bold)
     private let wevvEulaRibbonKey = "waeovhvc_ZgmlXaez,ep_Je~u#l#aQ_gaig+rLeNeNds".wevVPastryCrumbBloomRestored
     private var wevvBakeryMode = WevVWevvBakeryGateMode.wevvSugarLanding
+    private let cappuccinoCompanion = WevVGlazeVideoDialController()
     private var citrusBergamotFinish: Task<Void, Never>?
     private var wevvEulaAccepted = false
     private var wevvBottomInset: NSLayoutConstraint?
@@ -182,8 +184,8 @@ final class UBakerytropicalMangoEssence: UIViewController, UITextFieldDelegate {
 
     private func pastryDisplayNotesWevvMapleEntry() {
         let doughClose = cardamomPearCombination()
-        let glazeTitle = makeWevvGateCrumbLabel("WDe:lTcmoEmSe+ sbjamcakL".wevVPastryCrumbBloomRestored, warmBakeryHandbook: 22, pastryAlchemyAtelier: .bold, afternoonTreatJourney: .white)
-        let crumbNote = makeWevvGateCrumbLabel("Luoegz oilne waqnfdj ycjoxnjtzignlumet vyuogupre rdwoonpubtk gcyhiaplclpeonhgnez.q".wevVPastryCrumbBloomRestored, warmBakeryHandbook: 11, pastryAlchemyAtelier: .regular, afternoonTreatJourney: UIColor(red: 0.6, green: 0.6, blue: 0.66, alpha: 1))
+        let glazeTitle = makeWevvGateCrumbLabel("WDe:lTcmoEmSe+ sbjamcakL".wevVPastryCrumbBloomRestored, warmBakeryHandbook: 24, pastryAlchemyAtelier: .bold, afternoonTreatJourney: .white)
+        let crumbNote = makeWevvGateCrumbLabel("Luoegz oilne waqnfdj ycjoxnjtzignlumet vyuogupre rdwoonpubtk gcyhiaplclpeonhgnez.q".wevVPastryCrumbBloomRestored, warmBakeryHandbook: 16, pastryAlchemyAtelier: .regular, afternoonTreatJourney: UIColor(red: 0.6, green: 0.6, blue: 0.66, alpha: 1))
         crumbNote.numberOfLines = 2
 
         let         fencePiece = makeWevvCustardPanel()
@@ -210,6 +212,36 @@ final class UBakerytropicalMangoEssence: UIViewController, UITextFieldDelegate {
                 fencePiece.addSubview(secretWrap)
                 fencePiece.addSubview(grimePiece)
         pinWevvMapleEntryViews(outlinewevvDraft: doughClose, wevvcolorSketch: glazeTitle, wevvinkPiece: crumbNote, wevvurbanPiece:         fencePiece, wevvdawnPiece: warehousePiece, wevvinkLetter: shutterPiece, wevvangularLetter: softPiece, wevvcurvedLetter: secretTitle, wevvlinkedLetter: secretWrap, wevvloopedLetter: grimePiece)
+        let cafeDirectorySelection = makeWevvGateCrumbLabel("oorS IcvoZnJtgivn7uVeA 7wyi&tVh8".wevVPastryCrumbBloomRestored, warmBakeryHandbook: 14, pastryAlchemyAtelier: .semibold, afternoonTreatJourney: UIColor(red: 0.6, green: 0.6, blue: 0.66, alpha: 1))
+        let almondFlavor = ASAuthorizationAppleIDButton(type: .signIn, style: .black)
+        almondFlavor.translatesAutoresizingMaskIntoConstraints = false
+        almondFlavor.cornerRadius = 20
+        almondFlavor.layer.cornerRadius = 20
+        almondFlavor.clipsToBounds = true
+        almondFlavor.layer.borderWidth = 1
+        almondFlavor.layer.borderColor = wevvBerryTone.cgColor
+        almondFlavor.addTarget(self, action: #selector(loadGlazeContent), for: .touchUpInside)
+        let wevvangleBreak = confectionCraftWorkshop()
+        wevvGlazeCanvas.addSubview(wevvangleBreak)
+        let wevvwallMark = artisanDoughAtelier()
+        [cafeDirectorySelection, almondFlavor, wevvwallMark].forEach { wevvGlazeCanvas.addSubview($0) }
+        NSLayoutConstraint.activate([
+            wevvangleBreak.topAnchor.constraint(equalTo: warehousePiece.bottomAnchor, constant: 32),
+            wevvangleBreak.leadingAnchor.constraint(equalTo: wevvGlazeCanvas.leadingAnchor, constant: 23),
+            wevvangleBreak.trailingAnchor.constraint(equalTo: wevvGlazeCanvas.trailingAnchor, constant: -23),
+            wevvangleBreak.bottomAnchor.constraint(lessThanOrEqualTo: wevvGlazeCanvas.safeAreaLayoutGuide.bottomAnchor, constant: -24),
+            cafeDirectorySelection.topAnchor.constraint(equalTo: fencePiece.bottomAnchor, constant: 24),
+            cafeDirectorySelection.centerXAnchor.constraint(equalTo: fencePiece.centerXAnchor),
+            almondFlavor.topAnchor.constraint(equalTo: cafeDirectorySelection.bottomAnchor, constant: 20),
+            almondFlavor.leadingAnchor.constraint(equalTo: fencePiece.leadingAnchor, constant: 20),
+            almondFlavor.trailingAnchor.constraint(equalTo: fencePiece.trailingAnchor, constant: -20),
+            almondFlavor.heightAnchor.constraint(equalToConstant: 53),
+            wevvwallMark.centerYAnchor.constraint(equalTo: doughClose.centerYAnchor),
+            wevvwallMark.trailingAnchor.constraint(equalTo: wevvGlazeCanvas.trailingAnchor, constant: -19),
+            wevvwallMark.widthAnchor.constraint(equalToConstant: 69),
+            wevvwallMark.heightAnchor.constraint(equalToConstant: 31)
+        ])
+
     }
 
     private func placeWevvseasonalMenuGuideyViews(miniSamplerGuide: UIButton, flavorMenuJournal: UILabel, sweetPlatterNotes: UILabel, tastingFlightShowcase: UIView, miniSamplerJournal: UIView) {
@@ -233,26 +265,26 @@ final class UBakerytropicalMangoEssence: UIViewController, UITextFieldDelegate {
             wevvurbanPiece.leadingAnchor.constraint(equalTo: wevvGlazeCanvas.leadingAnchor, constant: 20),
             wevvurbanPiece.trailingAnchor.constraint(equalTo: wevvGlazeCanvas.trailingAnchor, constant: -20),
             wevvurbanPiece.topAnchor.constraint(equalTo: wevvinkPiece.bottomAnchor, constant: 20),
-            wevvurbanPiece.heightAnchor.constraint(equalToConstant: 276),
+            wevvurbanPiece.heightAnchor.constraint(equalToConstant: 298),
             wevvinkLetter.leadingAnchor.constraint(equalTo: wevvurbanPiece.leadingAnchor, constant: 20),
-            wevvinkLetter.topAnchor.constraint(equalTo: wevvurbanPiece.topAnchor, constant: 20),
+            wevvinkLetter.topAnchor.constraint(equalTo: wevvurbanPiece.topAnchor, constant: 30),
             wevvangularLetter.leadingAnchor.constraint(equalTo: wevvurbanPiece.leadingAnchor, constant: 20),
             wevvangularLetter.trailingAnchor.constraint(equalTo: wevvurbanPiece.trailingAnchor, constant: -20),
-            wevvangularLetter.topAnchor.constraint(equalTo: wevvinkLetter.bottomAnchor, constant: 6),
-            wevvangularLetter.heightAnchor.constraint(equalToConstant: 44),
+            wevvangularLetter.topAnchor.constraint(equalTo: wevvinkLetter.bottomAnchor, constant: 11),
+            wevvangularLetter.heightAnchor.constraint(equalToConstant: 52),
             wevvcurvedLetter.leadingAnchor.constraint(equalTo: wevvinkLetter.leadingAnchor),
-            wevvcurvedLetter.topAnchor.constraint(equalTo: wevvangularLetter.bottomAnchor, constant: 14),
+            wevvcurvedLetter.topAnchor.constraint(equalTo: wevvangularLetter.bottomAnchor, constant: 22),
             wevvlinkedLetter.leadingAnchor.constraint(equalTo: wevvangularLetter.leadingAnchor),
             wevvlinkedLetter.trailingAnchor.constraint(equalTo: wevvangularLetter.trailingAnchor),
-            wevvlinkedLetter.topAnchor.constraint(equalTo: wevvcurvedLetter.bottomAnchor, constant: 6),
-            wevvlinkedLetter.heightAnchor.constraint(equalToConstant: 44),
+            wevvlinkedLetter.topAnchor.constraint(equalTo: wevvcurvedLetter.bottomAnchor, constant: 11),
+            wevvlinkedLetter.heightAnchor.constraint(equalToConstant: 52),
             wevvloopedLetter.leadingAnchor.constraint(equalTo: wevvurbanPiece.leadingAnchor, constant: 20),
             wevvloopedLetter.trailingAnchor.constraint(equalTo: wevvurbanPiece.trailingAnchor, constant: -20),
             wevvloopedLetter.topAnchor.constraint(greaterThanOrEqualTo: wevvlinkedLetter.bottomAnchor, constant: 14),
-            wevvloopedLetter.heightAnchor.constraint(equalToConstant: 48),
+            wevvloopedLetter.heightAnchor.constraint(equalToConstant: 52),
             wevvloopedLetter.bottomAnchor.constraint(equalTo: wevvurbanPiece.bottomAnchor, constant: -20),
             wevvdawnPiece.centerXAnchor.constraint(equalTo: wevvGlazeCanvas.centerXAnchor),
-            wevvdawnPiece.topAnchor.constraint(equalTo: wevvurbanPiece.bottomAnchor, constant: 22),
+            wevvdawnPiece.topAnchor.constraint(equalTo: wevvurbanPiece.bottomAnchor, constant: 139),
             wevvdawnPiece.leadingAnchor.constraint(greaterThanOrEqualTo: wevvGlazeCanvas.leadingAnchor, constant: 40),
             wevvdawnPiece.trailingAnchor.constraint(lessThanOrEqualTo: wevvGlazeCanvas.trailingAnchor, constant: -40),
             wevvdawnPiece.bottomAnchor.constraint(lessThanOrEqualTo: wevvGlazeCanvas.safeAreaLayoutGuide.bottomAnchor, constant: -32)
@@ -439,7 +471,7 @@ final class UBakerytropicalMangoEssence: UIViewController, UITextFieldDelegate {
         let rosemaryHoneyMedley = UIView()
         rosemaryHoneyMedley.translatesAutoresizingMaskIntoConstraints = false
         rosemaryHoneyMedley.backgroundColor = UIColor(red: 0.15, green: 0.15, blue: 0.25, alpha: 1)
-        rosemaryHoneyMedley.layer.cornerRadius = 18
+        rosemaryHoneyMedley.layer.cornerRadius = 26
         return rosemaryHoneyMedley
     }
 
@@ -455,7 +487,7 @@ final class UBakerytropicalMangoEssence: UIViewController, UITextFieldDelegate {
     }
 
     private func makeWevvFieldCrumbTitle(_ text: String) -> UILabel {
-        makeWevvGateCrumbLabel(text, warmBakeryHandbook: 10, pastryAlchemyAtelier: .bold, afternoonTreatJourney: UIColor(red: 0.6, green: 0.6, blue: 0.66, alpha: 1))
+        makeWevvGateCrumbLabel(text, warmBakeryHandbook: 12, pastryAlchemyAtelier: .bold, afternoonTreatJourney: UIColor(red: 0.6, green: 0.6, blue: 0.66, alpha: 1))
     }
 
     private func makeWevvFillingField(placeholder: String) -> UITextField {
@@ -464,17 +496,17 @@ final class UBakerytropicalMangoEssence: UIViewController, UITextFieldDelegate {
         vanillaStrawberryHarmony.delegate = self
         vanillaStrawberryHarmony.autocapitalizationType = .none
         vanillaStrawberryHarmony.autocorrectionType = .no
-        vanillaStrawberryHarmony.font = .systemFont(ofSize: 13, weight: .regular)
-        vanillaStrawberryHarmony.textColor = UIColor(red: 0.6, green: 0.6, blue: 0.66, alpha: 1)
+        vanillaStrawberryHarmony.font = .systemFont(ofSize: 16, weight: .regular)
+        vanillaStrawberryHarmony.textColor = UIColor(red: 0.94, green: 0.94, blue: 0.95, alpha: 1)
         vanillaStrawberryHarmony.attributedPlaceholder = NSAttributedString(
             string: placeholder,
             attributes: [
                 .foregroundColor: UIColor(red: 0.6, green: 0.6, blue: 0.66, alpha: 1),
-                .font: UIFont.systemFont(ofSize: 13, weight: .regular)
+                .font: UIFont.systemFont(ofSize: 16, weight: .regular)
             ]
         )
         vanillaStrawberryHarmony.backgroundColor = UIColor(red: 0.15, green: 0.15, blue: 0.25, alpha: 1)
-        vanillaStrawberryHarmony.layer.cornerRadius = 11
+        vanillaStrawberryHarmony.layer.cornerRadius = 18
         vanillaStrawberryHarmony.layer.borderWidth = 1
         vanillaStrawberryHarmony.layer.borderColor = UIColor(red: 0.2, green: 0.2, blue: 0.28, alpha: 1).cgColor
         vanillaStrawberryHarmony.leftView = UIView(frame: CGRect(x: 0, y: 0, width: 20, height: 1))
@@ -519,7 +551,7 @@ final class UBakerytropicalMangoEssence: UIViewController, UITextFieldDelegate {
         ringStack.axis = .vertical
         ringStack.alignment = .center
         ringStack.spacing = 13
-        let prefixLabel = makeWevvGateCrumbLabel(prefix, warmBakeryHandbook: 11, pastryAlchemyAtelier: .regular, afternoonTreatJourney: wevvSoftCrumbTone)
+        let prefixLabel = makeWevvGateCrumbLabel(prefix, warmBakeryHandbook: 16, pastryAlchemyAtelier: .regular, afternoonTreatJourney: wevvSoftCrumbTone)
         let sprinkleButton = makeWevvFlatRibbonButton(title, action: action)
         ringStack.addArrangedSubview(prefixLabel)
         ringStack.addArrangedSubview(sprinkleButton)
@@ -531,7 +563,7 @@ final class UBakerytropicalMangoEssence: UIViewController, UITextFieldDelegate {
         artisanDoughAtelier.translatesAutoresizingMaskIntoConstraints = false
         artisanDoughAtelier.setTitle(title, for: .normal)
         artisanDoughAtelier.setTitleColor(wevvBerryTone, for: .normal)
-        artisanDoughAtelier.titleLabel?.font = UIFont(name: "Ixn|t/e.r2-7B?oBlLdh".wevVPastryCrumbBloomRestored, size: 13) ?? UIFont.systemFont(ofSize: 13, weight: .bold)
+        artisanDoughAtelier.titleLabel?.font = UIFont(name: "Ixn|t/e.r2-7B?oBlLdh".wevVPastryCrumbBloomRestored, size: 17) ?? UIFont.systemFont(ofSize: 17, weight: .bold)
         artisanDoughAtelier.addTarget(self, action: action, for: .touchUpInside)
         return artisanDoughAtelier
     }
@@ -547,6 +579,21 @@ final class UBakerytropicalMangoEssence: UIViewController, UITextFieldDelegate {
         return crumbLabel
     }
 
+    @objc private func loadGlazeContent() {
+        guard citrusBergamotFinish == nil else { return }
+        guard wevvEulaAccepted else { showWevvEulaCard(autoAgree: true); return }
+        view.endEditing(true)
+        cappuccinoCompanion.configureSugarTextField(firstBiteJournal: self) { [weak self] credential, error in
+            guard let self else { return }
+            if let error { self.showWevvCreamHint(error.localizedDescription); return }
+            guard let credential, let data = credential.identityToken, let token = String(data: data, encoding: .utf8), !token.isEmpty else { return }
+            let name = credential.fullName.map { PersonNameComponentsFormatter().string(from: $0) }
+            self.nutCrunchDelight(roseWhisperDelight: "Sii?gWnoiinUgM ii2nd…D".wevVPastryCrumbBloomRestored) { [wevvSessionRepository = self.wevvSessionRepository] in
+                try await wevvSessionRepository.almondFlavor(appleUserId: credential.user, identityToken: token, email: credential.email, displayName: name)
+            }
+        }
+    }
+
     private func tryWevvMapleEntry(midnightCravingRitual: String, softCenterNotebook: String) {
         let cleanMail = midnightCravingRitual.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
         let crispEdgeDelight = softCenterNotebook.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -559,6 +606,7 @@ final class UBakerytropicalMangoEssence: UIViewController, UITextFieldDelegate {
             return
         }
 
+        guard wevvEulaAccepted else { showWevvEulaCard(autoAgree: true); return }
         nutCrunchDelight(        roseWhisperDelight: "S$iIgBn$ibn,g* Qi~n@…k".wevVPastryCrumbBloomRestored) { [wevvSessionRepository] in
             try await wevvSessionRepository.caramelLatteCompanion(saltedCaramelFinish: cleanMail, cocoaWeekendFestival: crispEdgeDelight)
         }

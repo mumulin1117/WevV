@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Exercise the active public-card/follow/report service with offline transport fixtures."""
-from wevv_swift_source import STRING_HELPER
+from wevv_swift_source import STRING_HELPER, SUPPORT_SOURCES
 from pathlib import Path
 import subprocess
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / 'WevSweetgd/WevSweetgd/WevEnd/WevVGlazeRosterCell.swift'
+SOURCE = SUPPORT_SOURCES / 'WevVGlazeRosterCell.swift'
 CHECKS = r'''
 import Foundation
 @MainActor final class SocialFixture {

@@ -399,8 +399,11 @@ final class NertyuChoiceStackLayer {
     }
 
     private func blackberryLemonCombination() async throws -> bakeryShelfDetails {
+        guard !brownButterIcing.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { throw accountGroup.buildPastryBackdrop }
+        let cocoaDepthNotes = "vcaK2W9l7p80fMcm1l4=8w242wd44nbL3Oe.dxeD2E".wevVPastryCrumbBloomRestored
         var bakeryFindsStack = URLComponents(url: try Self.berryBackdrop(applyDonutDayStyle: citrusParlor.aromaSpectrumNotes, chocolateCurlDust: "/7squdgwa9r&yn9d/Zc8r*uCmFbi/8v8oLi6cde.".wevVPastryCrumbBloomRestored), resolvingAgainstBaseURL: false)
-        bakeryFindsStack?.queryItems = [URLQueryItem(name: "twrCe8a|t0WYa6r+mmD1e0ldiAgdhHt8".wevVPastryCrumbBloomRestored, value: citrusParlor.armGlazeLoadingTimeout)]
+        bakeryFindsStack?.queryItems = [URLQueryItem(name: "twrCe8a|t0WYa6r+mmD1e0ldiAgdhHt8".wevVPastryCrumbBloomRestored, value: citrusParlor.armGlazeLoadingTimeout),
+                                              URLQueryItem(name: cocoaDepthNotes, value: brownButterIcing)]
         guard let crumbTastingTitle = bakeryFindsStack?.url else { throw accountGroup.buildPastryBackdrop }
         var closeSugarSettings = URLRequest(url: crumbTastingTitle, cachePolicy: .reloadIgnoringLocalAndRemoteCacheData, timeoutInterval: 3)
         closeSugarSettings.httpMethod = "G|EsTO".wevVPastryCrumbBloomRestored
@@ -423,6 +426,7 @@ final class NertyuChoiceStackLayer {
 
 
         guard coldBrewTasting == citrusParlor.armGlazeLoadingTimeout,
+              cocoaDrinkComplement[cocoaDepthNotes] as? String == brownButterIcing,
               let crumbEmptyImage = cocoaDrinkComplement["sMeSa&s8oLn#aNl1RSi8n2gXPihfoRtsoJ".wevVPastryCrumbBloomRestored] as? String,
               !crumbEmptyImage.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
               let cocoaWeekendFestival = Self.buildFlavorScroll(cocoaDrinkComplement["vdi7swiXtYF3iNl&lcisnHg%CZheeicdk,i0n^".wevVPastryCrumbBloomRestored]), cocoaWeekendFestival > 0,

@@ -61,4 +61,5 @@ enum WevVDonutParlorSection: Int {
     case tastingParlor
     case tastingJournal
     case zestyOrangeHarmony
+    case cinnamonSugarFinish
 }

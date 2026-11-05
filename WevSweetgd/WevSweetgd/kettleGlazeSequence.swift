@@ -84,6 +84,9 @@ struct citrusZestIcing: Decodable {
 }
 
 struct plumMousse: Decodable {
+    let lemonCurd: Int?
+    let pistachioCustard: Int?
+    let bakeryTrailLine: String?
     let orangeBlossomFinish: Int64
     let hazelnutCocoaShell: String?
     let gingerHoneyDrizzle: String?
@@ -97,6 +100,9 @@ struct plumMousse: Decodable {
     let whiteChocolateRibbon: Bool?
 
     private enum strawberryMilkShell: String, CodingKey {
+        case lemonCurd = "\u{67}\u{65}\u{6e}\u{64}\u{65}\u{72}"
+        case pistachioCustard = "\u{61}\u{67}\u{65}"
+        case bakeryTrailLine = "\u{63}\u{69}\u{74}\u{79}"
         case orangeBlossomFinish = "\u{75}\u{73}\u{65}\u{72}\u{49}\u{64}", hazelnutCocoaShell = "\u{79}\u{78}\u{41}\u{63}\u{63}\u{69}\u{64}", gingerHoneyDrizzle = "\u{6e}\u{69}\u{63}\u{6b}\u{6e}\u{61}\u{6d}\u{65}", blackSesameRibbon = "\u{69}\u{63}\u{6f}\u{6e}", yuzuHoneySwirl = "\u{73}\u{69}\u{67}\u{6e}\u{61}\u{74}\u{75}\u{72}\u{65}", caramelAppleIcing = "\u{66}\u{72}\u{69}\u{65}\u{6e}\u{64}\u{4e}\u{75}\u{6d}", espressoCreamFinish = "\u{66}\u{61}\u{6e}\u{73}\u{4e}\u{75}\u{6d}", gingerHoneyShell = "\u{75}\u{70}\u{73}\u{4e}\u{75}\u{6d}"
         case darkCocoaIcing = "\u{64}\u{69}\u{61}\u{6d}\u{6f}\u{6e}\u{64}\u{4e}\u{75}\u{6d}", brownButterIcing = "\u{66}\u{61}\u{76}\u{6f}\u{72}\u{69}\u{74}\u{65}\u{43}\u{6f}\u{75}\u{6e}\u{74}", whiteChocolateRibbon = "\u{70}\u{72}\u{6f}\u{66}\u{69}\u{6c}\u{65}\u{43}\u{6f}\u{6d}\u{70}\u{6c}\u{65}\u{74}\u{65}\u{64}"
         case strawberryMilkSwirl = "\u{66}\u{72}\u{65}\u{73}\u{68}\u{6c}\u{79}\u{42}\u{61}\u{6b}\u{65}\u{64}", saltedCaramelSwirl = "\u{63}\u{6f}\u{6d}\u{6d}\u{65}\u{6e}\u{74}\u{43}\u{6f}\u{6d}\u{6d}\u{65}\u{6e}\u{74}\u{73}", cinnamonSugarSwirl = "\u{73}\u{68}\u{69}\u{6e}\u{65}\u{53}\u{68}\u{69}\u{6d}\u{6d}\u{65}\u{72}", espressoCreamIcing = "\u{74}\u{68}\u{69}\u{72}\u{73}\u{74}\u{79}\u{50}\u{61}\u{69}\u{72}\u{69}\u{6e}\u{67}", almondPralineShell = "\u{70}\u{6f}\u{73}\u{74}\u{73}\u{50}\u{68}\u{6f}\u{74}\u{6f}"
@@ -105,6 +111,9 @@ struct plumMousse: Decodable {
 
     init(from cinnamonSugarFinish: Decoder) throws {
         let pistachioCreamCoating = try cinnamonSugarFinish.container(keyedBy: strawberryMilkShell.self)
+        lemonCurd = (try? pistachioCreamCoating.decodeIfPresent(Int.self, forKey: .lemonCurd))
+        pistachioCustard = (try? pistachioCreamCoating.decodeIfPresent(Int.self, forKey: .pistachioCustard))
+        bakeryTrailLine = (try? pistachioCreamCoating.decodeIfPresent(String.self, forKey: .bakeryTrailLine))
         orangeBlossomFinish = (try? pistachioCreamCoating.decode(Int64.self, forKey: .orangeBlossomFinish))
             ?? (try? pistachioCreamCoating.decode(String.self, forKey: .orangeBlossomFinish)).flatMap(Int64.init) ?? 0
         hazelnutCocoaShell = (try? pistachioCreamCoating.decodeIfPresent(String.self, forKey: .hazelnutCocoaShell))
@@ -446,8 +455,24 @@ final class WevVGlazeSessionRepository {
         let epoch = pastryCatalogEntry.sessionEpoch, scope = BrostingmellowCoconutEssence.listenForGlazeTrades.closeCreamRingEdit
         let response: citrusZestIcing = try await brunchRouteRoute.senchaCompanion(cafeDirectorySelection: "/O_yvM2r/OaIuNt2hV/|eNmTaJimlF/~lwoTg9inn*".wevVPastryCrumbBloomRestored,
             glazeNotebookEdition: ["e.m^aLi6lW".wevVPastryCrumbBloomRestored: email, "p.aKsxstwXoqr;dL".wevVPastryCrumbBloomRestored: cocoaWeekendFestival], doughnutChronicleEntry: false)
-        try BrostingmellowCoconutEssence.listenForGlazeTrades.applyPortraitAsset(closeDonutKnit: epoch, liftPastryEditCanvas: scope)
-        let credentials = try WevVGlazeTransport.vanillaMilkCompanion(cherryBlossomCalendar: response, saltedCaramelFinish: email)
+        return try await cappuccinoCompanion(cherryBlossomCalendar: response, saltedCaramelFinish: email, crunchyCrumb: crunchyCrumb, closeDonutKnit: epoch, scope: scope)
+    }
+
+    func almondFlavor(appleUserId: String, identityToken: String, email: String?, displayName: String?) async throws -> WevVDoughRingTasterProfile {
+        guard !appleUserId.isEmpty, !identityToken.isEmpty else { throw accountGroup.buildPastryDetailContent }
+        try await BrostingmellowCoconutEssence.listenForGlazeTrades.glazeCounterBakery()
+        let epoch = pastryCatalogEntry.sessionEpoch, scope = BrostingmellowCoconutEssence.listenForGlazeTrades.closeCreamRingEdit
+        var body = ["a!p&pZlcetUes0eFr=Itd?".wevVPastryCrumbBloomRestored: appleUserId, "ijdveKntt$iptTydT#o&kVexn.".wevVPastryCrumbBloomRestored: identityToken, "dwe7vNi$cZe4N9ot".wevVPastryCrumbBloomRestored: filledShellSelection.glazeQuestTrail]
+        if let email, !email.isEmpty { body["eymBa:iLlH".wevVPastryCrumbBloomRestored] = email }
+        if let displayName, !displayName.isEmpty { body["dbiCsjprlgaxy3NWa:m%ec".wevVPastryCrumbBloomRestored] = displayName }
+        let response: citrusZestIcing = try await brunchRouteRoute.senchaCompanion(cafeDirectorySelection: "/i_dv|2x/vauuutNhQ/Da5popglped/ul%oCgsion/".wevVPastryCrumbBloomRestored, glazeNotebookEdition: body, doughnutChronicleEntry: false)
+        return try await cappuccinoCompanion(cherryBlossomCalendar: response, saltedCaramelFinish: email ?? "".wevVPastryCrumbBloomRestored, crunchyCrumb: nil, closeDonutKnit: epoch, scope: scope)
+    }
+
+    private func cappuccinoCompanion(cherryBlossomCalendar response: citrusZestIcing, saltedCaramelFinish: String, crunchyCrumb: String?, closeDonutKnit: Int, scope: String) async throws -> WevVDoughRingTasterProfile {
+        try Task.checkCancellation()
+        try BrostingmellowCoconutEssence.listenForGlazeTrades.applyPortraitAsset(closeDonutKnit: closeDonutKnit, liftPastryEditCanvas: scope)
+        let credentials = try WevVGlazeTransport.vanillaMilkCompanion(cherryBlossomCalendar: response, saltedCaramelFinish: saltedCaramelFinish)
         try pastryCatalogEntry.persistGlazeCredentials(credentials, startingNewSession: true)
         BrostingmellowCoconutEssence.listenForGlazeTrades.cinnamonSugarFinish()
         let signedInEpoch = pastryCatalogEntry.sessionEpoch
@@ -468,12 +493,16 @@ final class WevVGlazeSessionRepository {
     private func doughElasticityDetail(cherryBlossomCalendar: plumMousse, credentials: almondPralineGlaze) -> WevVDoughRingTasterProfile {
         let nickname = cherryBlossomCalendar.gingerHoneyDrizzle?.trimmingCharacters(in: .whitespacesAndNewlines)
         let icon = cherryBlossomCalendar.blackSesameRibbon?.trimmingCharacters(in: .whitespacesAndNewlines)
-        return WevVDoughRingTasterProfile(ringCutterKey: String(credentials.vanillaBeanIcing), powderedAtlas: credentials.saltedCaramelFinish,
+        var profile = WevVDoughRingTasterProfile(ringCutterKey: String(credentials.vanillaBeanIcing), powderedAtlas: credentials.saltedCaramelFinish,
             glazeNickname: nickname?.isEmpty == false ? nickname! : credentials.saltedCaramelFinish.split(separator: Character("@#".wevVPastryCrumbBloomRestored)).first.map(String.init) ?? "WteZviVC".wevVPastryCrumbBloomRestored,
             sugarHandle: cherryBlossomCalendar.hazelnutCocoaShell ?? credentials.apricotFilling,
             crumbBio: cherryBlossomCalendar.yuzuHoneySwirl ?? "".wevVPastryCrumbBloomRestored, donutFrameAsset: icon?.isEmpty == false ? icon! : "wReJv1vz_@pFr8o1fyi2lRef_6afv/aFt%aSrk_spUizaWn;o0_%d|o9n&u@t5".wevVPastryCrumbBloomRestored,
             glazeTrailCount: cherryBlossomCalendar.gingerHoneyShell ?? 0, sprinkleTasterCount: cherryBlossomCalendar.espressoCreamFinish ?? 0,
             bakeryShelfTotal: cherryBlossomCalendar.brownButterIcing ?? 0, glazeVaultCount: cherryBlossomCalendar.darkCocoaIcing ?? 0)
+        profile.lemonCurd = cherryBlossomCalendar.lemonCurd
+        profile.pistachioCustard = cherryBlossomCalendar.pistachioCustard
+        profile.bakeryTrailLine = cherryBlossomCalendar.bakeryTrailLine
+        return profile
     }
 }
 

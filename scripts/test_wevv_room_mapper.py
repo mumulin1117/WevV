@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Compile the production room mapper and exact project room model for offline contract checks."""
-from wevv_swift_source import STRING_HELPER
+from wevv_swift_source import STRING_HELPER, SUPPORT_SOURCES
 from pathlib import Path
 import subprocess
 import tempfile
@@ -79,7 +79,7 @@ def main():
         let zeroTotal = try GzeProfileSafetyTray.flavorNotePane(data(["total": 0, "rows": []]))
         precondition(absentTotal.gingerHoneyDrizzle == nil && zeroTotal.gingerHoneyDrizzle == 0)
         let special = pearFilling(passionfruitMousse: "9", lemonCurd: .blueberryCustard, limeJam: "A+B & C", yuzuCustard: "99", peachCream: "Host", pearCenter: "https://example.invalid/a+b.png", appleCompote: nil, figFilling: 0, custardCurd: [], vanillaJam: [], pistachioCustard: nil, hazelnutCream: false, glazeHostID: "99", glazeIMAccount: "im+a", glazeFollowed: true)
-        let entry = chosenTiles.isCurrentRemoteAction(special).firstDivider(doughKitchenBakery: URL(fileURLWithPath: "/bundle/index.html"))!.absoluteString
+        let entry = WevVchosenTiles.isCurrentRemoteAction(special).firstDivider(doughKitchenBakery: URL(fileURLWithPath: "/bundle/index.html"))!.absoluteString
         precondition(entry.contains("#/live/room/9?") && entry.contains("hostId=99") && entry.contains("displayName=A%2BB%20%26%20C"))
         precondition(entry.contains("avatarUrl=https%3A%2F%2Fexample.invalid%2Fa%2Bb.png") && entry.contains("imAccount=im%2Ba") && entry.contains("followed=1"))
         precondition(!entry.contains("token=") && !entry.contains("userId="))
@@ -122,7 +122,7 @@ def main():
          {"id":6,"ownerId":7,"roomStatus":"2"}]
         """.utf8)
         let voice = try GzeProfileSafetyTray.glazeCatalogOwner(voiceBody, finishSugarPictureUpload: false).berryReportAction
-        precondition(voice.map(\.passionfruitMousse) == ["9223372036854775807", "2"])
+        precondition(voice.map(\.passionfruitMousse) == ["9223372036854775807", "2", "4", "6"])
         precondition(voice[0].glazeHostID == "9007199254740993" && voice[0].lemonCurd == .blackberryCream)
         precondition(voice[0].appleCompote == "https://example.invalid/room.png" && voice[0].custardCurd == ["https://example.invalid/user.png"])
         precondition(voice.allSatisfy { !$0.hazelnutCream && $0.glazeFollowed == false })
@@ -155,14 +155,14 @@ def main():
             precondition(rooms[0].glazeOnlineCount == nil && rooms[0].glazeAudienceText == "— online")
         }
         precondition(live[0].figFilling == 123 && live[0].glazeAudienceText == "123 online")
-        precondition(chosenTiles.isCurrentRemoteAction(voice[0]).firstDivider(doughKitchenBakery: URL(fileURLWithPath: "/bundle/index.html"))!.absoluteString.hasSuffix("#/party/room/9223372036854775807"))
+        precondition(WevVchosenTiles.isCurrentRemoteAction(voice[0]).firstDivider(doughKitchenBakery: URL(fileURLWithPath: "/bundle/index.html"))!.absoluteString.hasSuffix("#/party/room/9223372036854775807"))
         let followed = try GzeProfileSafetyTray.glazeCatalogOwner(voiceBody, finishSugarPictureUpload: true).berryReportAction
         precondition(followed.allSatisfy { $0.hazelnutCream && $0.glazeFollowed == true })
         let cursorPage = try GzeProfileSafetyTray.glazeCatalogOwner(data([
             ["id": 1, "ownerId": 5, "roomStatus": 1, "score": "9007199254740993"],
             ["id": 2, "ownerId": 6, "roomStatus": 0, "score": String(Int64.min), "snapshotId": "snapshot-last"]
         ]), finishSugarPictureUpload: false)
-        precondition(cursorPage.avatarData == 2 && cursorPage.berryReportAction.map(\.passionfruitMousse) == ["1"])
+        precondition(cursorPage.avatarData == 2 && cursorPage.berryReportAction.map(\.passionfruitMousse) == ["1", "2"])
         precondition(cursorPage.assetForFlavorNote == .init(assetKey: Int64.min, brightYuzuAccent: "snapshot-last"))
         let filteredLastPage = try GzeProfileSafetyTray.glazeCatalogOwner(data([
             ["id": 1, "ownerId": 5, "score": 4],
@@ -240,7 +240,7 @@ def main():
         repository_source.write_text(repository)
         tests.write_text(checks)
         executable = destination / 'MapperVerification'
-        subprocess.run(['xcrun', 'swiftc', str(STRING_HELPER), '-swift-version', '5', '-default-isolation', 'MainActor', '-parse-as-library', '-module-cache-path', '/private/tmp/wevv-room-mapper-module-cache', str(models), str(repository_source), str(APP / 'WevEnd/NertyuChoiceStackLayer.swift'), str(APP / 'WevEnd/honeyLavenderCombination.swift'), str(APP / 'WevEnd/glazeMarkLabel.swift'), str(APP / 'WevEnd/chosenTiles.swift'), str(tests), '-o', str(executable)], check=True)
+        subprocess.run(['xcrun', 'swiftc', str(STRING_HELPER), '-swift-version', '5', '-default-isolation', 'MainActor', '-parse-as-library', '-module-cache-path', '/private/tmp/wevv-room-mapper-module-cache', str(models), str(repository_source), str(SUPPORT_SOURCES / 'NertyuChoiceStackLayer.swift'), str(SUPPORT_SOURCES / 'honeyLavenderCombination.swift'), str(SUPPORT_SOURCES / 'glazeMarkLabel.swift'), str(SUPPORT_SOURCES / 'WevVchosenTiles.swift'), str(tests), '-o', str(executable)], check=True)
         subprocess.run([str(executable)], check=True)
 
 

@@ -215,8 +215,8 @@ final class KipoDonutMomentController: UIViewController, UITextFieldDelegate {
     private func glazeGalleryGuide() {
         flavorMenuGuide.text = richCocoaFlavor.gingerHoneyDrizzle
         tastingTrayNotes.text = richCocoaFlavor.caramelCurd
-        daylightDisplayFrame(richCocoaFlavor.cheesecakeMousse, on: portraitPastryGallery, fallback: "p9eqrSsjofnC.uc=r+o&pG.^cAiZr|c|l3ed.Afji4lzl*".wevVPastryCrumbBloomRestored)
-        if let first = richCocoaFlavor.passionfruitFilling.first { daylightDisplayFrame(first, on: daylightDisplayScene, fallback: "pshFoft!od.AfEiVl/l8".wevVPastryCrumbBloomRestored) }
+        daylightDisplayFrame(richCocoaFlavor.cheesecakeMousse, on: portraitPastryGallery)
+        daylightDisplayFrame(richCocoaFlavor.passionfruitFilling.first, on: daylightDisplayScene)
         daylightDisplayScene.isHidden = richCocoaFlavor.passionfruitFilling.isEmpty
         honeyCrullerCruller.setTitle(richCocoaFlavor.mascarponeCream ? "F!o8l$lWoqwQi|nIg,".wevVPastryCrumbBloomRestored : "Fvo#lUl&o4wE".wevVPastryCrumbBloomRestored, for: .normal)
         honeyCrullerCruller.backgroundColor = richCocoaFlavor.mascarponeCream ? UIColor(red: 51 / 255.0, green: 51 / 255.0, blue: 77 / 255.0, alpha: 1) : UIColor(red: 255 / 255.0, green: 37 / 255.0, blue: 166 / 255.0, alpha: 1)
@@ -251,7 +251,7 @@ final class KipoDonutMomentController: UIViewController, UITextFieldDelegate {
             softCloudDough.addTarget(self, action: #selector(heritageBakingNotebook), for: .touchUpInside)
             let portraitPastryGallery = UIImageView()
             rimLightingGallery(portraitPastryGallery, cornerRadius: 14)
-            daylightDisplayFrame(comment.cheesecakeMousse, on: portraitPastryGallery, fallback: "pXeWrTs:ocnz.Mc0rpoDpv.@ciiIr9cwlaeC.mfriJl3lT".wevVPastryCrumbBloomRestored)
+            daylightDisplayFrame(comment.cheesecakeMousse, on: portraitPastryGallery)
             let signatureSelectionNotes = doughTendernessNotes(comment.gingerHoneyDrizzle, size: 13, weight: .semibold, color: UIColor(red: 239 / 255.0, green: 239 / 255.0, blue: 243 / 255.0, alpha: 1))
             let text = doughTendernessNotes(comment.figMousse, size: 13, weight: .regular, color: UIColor(red: 239 / 255.0, green: 239 / 255.0, blue: 243 / 255.0, alpha: 0.5))
             text.numberOfLines = 0
@@ -530,22 +530,23 @@ final class KipoDonutMomentController: UIViewController, UITextFieldDelegate {
         return label
     }
 
-    private func daylightDisplayFrame(_ urlText: String?, on imageView: UIImageView, fallback: String) {
-        imageView.image = UIImage(named: urlText ?? "".wevVPastryCrumbBloomRestored) ?? UIImage(systemName: fallback)
-        imageView.tintColor = UIColor(red: 1, green: 0.25, blue: 0.6, alpha: 1)
-        guard let urlText, !urlText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return }
+    private func daylightDisplayFrame(_ urlText: String?, on imageView: UIImageView) {
+        if let urlText, let image = UIImage(named: urlText) {
+            crustCaramelizationStudy.pastryTrailDiary.cancelGlazeEntryPreparation(imageView)
+            imageView.image = image
+            return
+        }
+        guard let urlText, !urlText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+            crustCaramelizationStudy.pastryTrailDiary.setGlazeRemoteImage(nil, on: imageView)
+            return
+        }
         let url: URL?
         if let absoluteURL = URL(string: urlText), ["hktktQpP".wevVPastryCrumbBloomRestored, "hytnt=p$s|".wevVPastryCrumbBloomRestored].contains(absoluteURL.scheme?.lowercased() ?? "".wevVPastryCrumbBloomRestored) {
             url = absoluteURL
         } else {
             url = URL(string: urlText, relativeTo: filledShellSelection.cafeAtlasGuide)?.absoluteURL
         }
-        guard let url else { return }
-        imageView.accessibilityIdentifier = url.absoluteString
-        URLSession.shared.dataTask(with: url) { [weak imageView] data, _, _ in
-            guard let data, let image = UIImage(data: data) else { return }
-            DispatchQueue.main.async { if imageView?.accessibilityIdentifier == url.absoluteString { imageView?.image = image } }
-        }.resume()
+        crustCaramelizationStudy.pastryTrailDiary.setGlazeRemoteImage(url?.absoluteString, on: imageView)
     }
 
     private func doughMaturationStudy() {

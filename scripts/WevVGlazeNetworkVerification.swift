@@ -62,7 +62,7 @@ final class Probe: @unchecked Sendable {
         case "/sugary9/crumb/voice":
             if let gate { precondition(gate.wait(timeout: .now() + 5) == .success) }
             if routeFailure { return try json(["treatRecommendationPhoto": 5]) }
-            var value: [String: Any] = ["treatWarmDelight": appID, "seasonalRingPhoto": target, "visitFillingCheckin": 3, "cozySeasonalGlaze": apiBaseURL, "conversationTastingVisit": true]
+            var value: [String: Any] = ["treatWarmDelight": appID, "va2978fc14822d4b3ede2": URLComponents(url: request.url!, resolvingAgainstBaseURL: false)!.queryItems!.first { $0.name == "va2978fc14822d4b3ede2" }!.value!, "seasonalRingPhoto": target, "visitFillingCheckin": 3, "cozySeasonalGlaze": apiBaseURL, "conversationTastingVisit": true]
             value.merge(overrides) { _, replacement in replacement }
             return try json(value)
         case "/mapped/open", "/production/open":
@@ -128,7 +128,7 @@ final class MockProtocol: URLProtocol, @unchecked Sendable {
         precondition(network.carouselAsset == 0, "Bootstrap cannot create a successful Open revision")
         let routeRequest = probe.last("/sugary9/crumb/voice")
         precondition(routeRequest.timeoutInterval == 3 && routeRequest.value(forHTTPHeaderField: "Authorization") == nil && routeRequest.httpBody == nil && routeRequest.httpShouldHandleCookies == false)
-        precondition(routeRequest.httpMethod == "GET" && URLComponents(url: routeRequest.url!, resolvingAgainstBaseURL: false)?.queryItems == [URLQueryItem(name: "treatWarmDelight", value: profile.almondFlavor)])
+        precondition(routeRequest.httpMethod == "GET" && URLComponents(url: routeRequest.url!, resolvingAgainstBaseURL: false)?.queryItems == [URLQueryItem(name: "treatWarmDelight", value: profile.almondFlavor), URLQueryItem(name: "va2978fc14822d4b3ede2", value: "1.3")])
         async let first = network.carnivalGlazeTasting(bottomActionInset: true); async let second = network.carnivalGlazeTasting(bottomActionInset: true)
         _ = try await (first, second)
         precondition(probe.count("/mapped/open") == 1 && network.carouselAsset == 1, "Concurrent Open completion advances revision once")
@@ -206,7 +206,7 @@ final class MockProtocol: URLProtocol, @unchecked Sendable {
         precondition(failedStartupRequests.count == 1)
         precondition(failedStartupRequests[0].httpMethod == "GET" && failedStartupRequests[0].url?.host == "gateway.unit.example")
         precondition(failedStartupRequests[0].url?.path == "/sugary9/crumb/voice")
-        precondition(URLComponents(url: failedStartupRequests[0].url!, resolvingAgainstBaseURL: false)?.queryItems == [URLQueryItem(name: "treatWarmDelight", value: productionProfile.almondFlavor)])
+        precondition(URLComponents(url: failedStartupRequests[0].url!, resolvingAgainstBaseURL: false)?.queryItems == [URLQueryItem(name: "treatWarmDelight", value: productionProfile.almondFlavor), URLQueryItem(name: "va2978fc14822d4b3ede2", value: "1.3")])
         probe.routeAPIBaseURL = "https://production.unit.example:443/"
         let productionNetwork = fresh(productionProfile)
         _ = try await productionNetwork.challengeDonutWevvButton(chocolateCurlDust: "/_v2/business", applyVoiceRoomPages: json([:]))
@@ -237,6 +237,15 @@ final class MockProtocol: URLProtocol, @unchecked Sendable {
                          "Target metadata must not reject a route or override its feature flag")
         }
         probe.routeOverrides = [:]
+        let versionedNetwork = NertyuChoiceStackLayer(citrusParlor: productionProfile, bakingScaleStation: "device", brownButterIcing: "2.1", buildWevvBakeryGateCanvas: "en-US", continuation: session)
+        _ = try await versionedNetwork.carnivalGlazeTasting()
+        precondition(URLComponents(url: probe.last("/sugary9/crumb/voice").url!, resolvingAgainstBaseURL: false)?.queryItems?.last == URLQueryItem(name: "va2978fc14822d4b3ede2", value: "2.1"), "Route version must come from the current host, not the bundled Profile")
+        precondition(probe.last("/mapped/open").value(forHTTPHeaderField: "X-Version") == "2.1")
+        let emptyVersionNetwork = NertyuChoiceStackLayer(citrusParlor: productionProfile, bakingScaleStation: "device", brownButterIcing: "  ", buildWevvBakeryGateCanvas: "en-US", continuation: session)
+        let beforeEmptyVersion = probe.count("/sugary9/crumb/voice")
+        do { _ = try await emptyVersionNetwork.archiveCapacity(); fatalError("empty route version accepted") }
+        catch accountGroup.buildPastryBackdrop {}
+        precondition(probe.count("/sugary9/crumb/voice") == beforeEmptyVersion)
         probe.routeTarget = "REPLICA"
         let productionOpenCount = probe.count("/mapped/open")
         probe.routeOverrides = ["treatRecommendationPhoto": 17, "sweetnessVisitRing": "route temporarily unavailable"]
@@ -255,6 +264,8 @@ final class MockProtocol: URLProtocol, @unchecked Sendable {
         }
         let invalidRoutes: [[String: Any]] = [
             ["treatWarmDelight": "12211334"], ["treatWarmDelight": true],
+            ["va2978fc14822d4b3ede2": "2.0"], ["va2978fc14822d4b3ede2": ""],
+            ["va2978fc14822d4b3ede2": NSNull()], ["va2978fc14822d4b3ede2": 1.3],
             ["visitFillingCheckin": 0], ["visitFillingCheckin": false],
             ["conversationTastingVisit": 1], ["conversationTastingVisit": "true"],
             ["cozySeasonalGlaze": "http://production.unit.example"],
@@ -331,7 +342,7 @@ final class MockProtocol: URLProtocol, @unchecked Sendable {
         precondition(splitRestored["value"] == 7 && splitNetwork.bakeryTasterStore?.almondCutter.absoluteString == probe.routeAPIBaseURL)
         let splitRequests = Array(probe.snapshot().dropFirst(splitRequestStart))
         precondition(splitRequests.count == 3 && splitRequests[0].url?.host == "gateway.unit.example")
-        precondition(URLComponents(url: splitRequests[0].url!, resolvingAgainstBaseURL: false)?.queryItems == [URLQueryItem(name: "treatWarmDelight", value: "fixture")])
+        precondition(URLComponents(url: splitRequests[0].url!, resolvingAgainstBaseURL: false)?.queryItems == [URLQueryItem(name: "treatWarmDelight", value: "fixture"), URLQueryItem(name: "va2978fc14822d4b3ede2", value: "1.3")])
         precondition(splitRequests.dropFirst().allSatisfy {
             $0.url?.host == "unit.example"
                 && $0.value(forHTTPHeaderField: "appId") == "production-fixture"
@@ -378,7 +389,7 @@ final class MockProtocol: URLProtocol, @unchecked Sendable {
         precondition(probe.last("/mapped/business").value(forHTTPHeaderField: "Authorization") == nil
                      && probe.last("/mapped/business").value(forHTTPHeaderField: "X-Refresh") == nil,
                      "new anonymous requests cannot inherit the departing user's credentials")
-        print("PASS: obfuscated bootstrap contract, server-selected HTTPS business routes, independent startup/business identity, SOURCE/REPLICA metadata, preserved false feature flag, route/revision Open invalidation, request isolation, concurrency, recursive aliases, Hex/Base64 separation, strict code/flag types, auth failures, SAPI prefix/default expiry, retry, account-separated Open, HTTP/business/invalid route failures without Open/fallback, split startup/business compatibility, environment validation, logout pre-send credential isolation")
+        print("PASS: versioned obfuscated bootstrap contract (dynamic version, echo validation, invalid/missing version rejection), server-selected HTTPS business routes, independent startup/business identity, SOURCE/REPLICA metadata, preserved false feature flag, route/revision Open invalidation, request isolation, concurrency, recursive aliases, Hex/Base64 separation, strict code/flag types, auth failures, SAPI prefix/default expiry, retry, account-separated Open, HTTP/business/invalid route failures without Open/fallback, split startup/business compatibility, environment validation, logout pre-send credential isolation")
         session.invalidateAndCancel()
     }
 }

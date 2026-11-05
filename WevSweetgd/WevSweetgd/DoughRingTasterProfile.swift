@@ -1,6 +1,9 @@
 import Foundation
 
 struct WevVDoughRingTasterProfile {
+    var lemonCurd: Int? = nil
+    var pistachioCustard: Int? = nil
+    var bakeryTrailLine: String? = nil
     let ringCutterKey: String
     let email: String
     let glazeNickname: String

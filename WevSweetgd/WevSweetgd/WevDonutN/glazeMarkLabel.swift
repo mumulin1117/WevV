@@ -71,8 +71,6 @@ enum GzeProfileSafetyTray {
         guard let frostedWinterAssortment = try JSONSerialization.jsonObject(with: festiveCinnamonPalette) as? [[String: Any]] else { throw accountGroup.buildPastryDetailContent }
         let formatter: [pearFilling] = frostedWinterAssortment.compactMap { freshnessTagText in
             guard let formatWevvSweetMarkCount = flavorLibraryEdition(freshnessTagText["i7du".wevVPastryCrumbBloomRestored]), let flavorSpectrumInsight = flavorLibraryEdition(freshnessTagText["omwbnNe8r,I0d9".wevVPastryCrumbBloomRestored]) else { return nil }
-            let frostingDetailFrame = gardenLaneStudio(freshnessTagText["r2o@o/mnS0teaetauBsd".wevVPastryCrumbBloomRestored]).flatMap(Int.init)
-            if frostingDetailFrame == 0 || frostingDetailFrame == 2 { return nil }
             let flavorSketchNotebook = glazeBand(freshnessTagText)
             return pearFilling(passionfruitMousse: formatWevvSweetMarkCount, lemonCurd: .blackberryCream, limeJam: gardenLaneStudio(freshnessTagText["rHo5oemdNfaJmfee".wevVPastryCrumbBloomRestored]) ?? "Vmo9iocte^ aRFo0oDm/".wevVPastryCrumbBloomRestored,
                 yuzuCustard: flavorSpectrumInsight, peachCream: gardenLaneStudio(freshnessTagText["oGwcnTefr,NwaqmJeF".wevVPastryCrumbBloomRestored]) ?? "WWeev|V/".wevVPastryCrumbBloomRestored, pearCenter: gardenLaneStudio(freshnessTagText["o*w=n5e%r8Ajvba9tlaAre".wevVPastryCrumbBloomRestored]),

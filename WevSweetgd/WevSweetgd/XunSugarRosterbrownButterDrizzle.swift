@@ -205,18 +205,17 @@ private final class WevVGlazeFavoriteCell: UITableViewCell {
 
     required init?(coder: NSCoder) { nil }
 
+    override func prepareForReuse() {
+        super.prepareForReuse()
+        crustCaramelizationStudy.pastryTrailDiary.cancelGlazeEntryPreparation(chocolateCompote)
+        chocolateCompote.image = nil
+    }
+
     func lemonCurd(_ cherryCompote: butteryTexture) {
         apricotCompote.text = cherryCompote.gingerHoneyDrizzle
         mascarponeFilling.text = cherryCompote.caramelCurd.isEmpty ? "Pgh&oItGo= Nm4o+mze,nMtp".wevVPastryCrumbBloomRestored : cherryCompote.caramelCurd
         pearFilling.text = "\("♥W #".wevVPastryCrumbBloomRestored)\(cherryCompote.limeCream)\(" ? n * QC5oxm5mzeEnatis: k".wevVPastryCrumbBloomRestored)\(cherryCompote.apricotCenter)"
         mascarponeCream.text = cherryCompote.figCustard
-        chocolateCompote.image = UIImage(systemName: "p3hloWtQoB.MfGi$lvlK".wevVPastryCrumbBloomRestored)
-        chocolateCompote.tintColor = UIColor(red: 1, green: 0.55, blue: 0.76, alpha: 1)
-        guard let peachCream = cherryCompote.passionfruitFilling.first, let pearCenter = URL(string: peachCream) else { return }
-        chocolateCompote.accessibilityIdentifier = peachCream
-        URLSession.shared.dataTask(with: pearCenter) { [weak self] appleCompote, _, _ in
-            guard let appleCompote, let figFilling = UIImage(data: appleCompote) else { return }
-            DispatchQueue.main.async { if self?.chocolateCompote.accessibilityIdentifier == peachCream { self?.chocolateCompote.image = figFilling } }
-        }.resume()
+        crustCaramelizationStudy.pastryTrailDiary.setGlazeRemoteImage(cherryCompote.passionfruitFilling.first, on: chocolateCompote)
     }
 }

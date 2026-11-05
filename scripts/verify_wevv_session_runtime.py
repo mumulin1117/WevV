@@ -559,6 +559,42 @@ TESTS = r'''
             }
             let profile = try await WevVGlazeSessionRepository.pastryTrailDiary.caramelLatteCompanion(saltedCaramelFinish: "offline@example.invalid", cocoaWeekendFestival: "123456")
             try check(profile.ringCutterKey == "1" && store.isTasterReady && store.currentGlazeCredentials?.cherryCompote == false, "saved new registration survives temporary profile failure")
+        case "apple-login", "apple-repeat-login":
+            let repeatLogin = scenario == "apple-repeat-login"
+            NertyuChoiceStackLayer.handler = { path, body, token in
+                if path == "/_v2/auth/apple/login" {
+                    let object = try JSONSerialization.jsonObject(with: body) as! [String: Any]
+                    try check(object["appleUserId"] as? String == "offline-apple-subject" && object["identityToken"] as? String == "offline-apple-token", "Apple credential material uses its own endpoint")
+                    try check((object["deviceNo"] as? String)?.isEmpty == false && object["password"] == nil, "device metadata doesn't replace Apple identity")
+                    try check(token == nil, "Apple login doesn't send a previous business access token")
+                    try check(repeatLogin ? object["email"] == nil && object["displayName"] == nil : object["email"] as? String == "relay@example.invalid" && object["displayName"] as? String == "Offline Apple", "first-only Apple name/email are optional on repeat")
+                    return try response(user: 88, suffix: "apple", registered: !repeatLogin)
+                }
+                if path == "/_v2/user/info" { return try json(["userId": 88, "nickname": "Offline Apple", "gender": 2, "age": 23, "city": "Offline City", "upsNum": 47, "fansNum": 19, "diamondNum": 620]) }
+                throw accountGroup.buildPastryDetailContent
+            }
+            let profile = try await WevVGlazeSessionRepository.pastryTrailDiary.almondFlavor(appleUserId: "offline-apple-subject", identityToken: "offline-apple-token", email: repeatLogin ? nil : "relay@example.invalid", displayName: repeatLogin ? nil : "Offline Apple")
+            try check(store.isTasterReady && store.currentGlazeCredentials?.vanillaBeanIcing == 88 && profile.ringCutterKey == "88", "Apple sessions use normal account persistence")
+            try check(profile.lemonCurd == 2 && profile.pistachioCustard == 23 && profile.bakeryTrailLine == "Offline City", "profile chips use API metadata")
+            try check(profile.glazeTrailCount == 47 && profile.sprinkleTasterCount == 19 && profile.glazeVaultCount == 620, "profile follows/fans/wallet map their own API fields")
+            try check(store.currentGlazeCredentials?.hazelnutCream == "im-token-apple" && store.currentGlazeCredentials?.apricotFilling == "im-apple", "Apple retains independent IM credentials")
+        case "apple-invalid-credential":
+            let count = NertyuChoiceStackLayer.calls.count
+            do { _ = try await WevVGlazeSessionRepository.pastryTrailDiary.almondFlavor(appleUserId: "offline-subject", identityToken: "", email: nil, displayName: nil); throw NSError(domain: "EmptyAppleCredentialAccepted", code: 40) }
+            catch accountGroup.buildPastryDetailContent { }
+            try check(!store.isTasterReady && NertyuChoiceStackLayer.calls.count == count, "empty identity token never registers a device account")
+        case "apple-late-account-switch":
+            let gate = Gate()
+            NertyuChoiceStackLayer.handler = { path, _, _ in
+                if path == "/_v2/auth/apple/login" { return try await gate.wait() }
+                return try json(["userId": 2])
+            }
+            let pending = Task { try await WevVGlazeSessionRepository.pastryTrailDiary.almondFlavor(appleUserId: "offline-subject", identityToken: "offline-token", email: nil, displayName: nil) }
+            try await wait(gate)
+            try install(2, "new", startingNewSession: true)
+            gate.succeed(try response(user: 88, suffix: "old-apple"))
+            do { _ = try await pending.value; throw NSError(domain: "OldAppleAccountAccepted", code: 41) } catch is CancellationError { }
+            try check(store.currentGlazeCredentials?.vanillaBeanIcing == 2 && store.currentGlazeCredentials?.maplePecanCoating == "refresh-new", "late Apple response cannot replace a newer account")
         case "persistence-failure":
             glazeGalleryGuide.refuseWrite = true
             do { _ = try await WevVGlazeSessionRepository.pastryTrailDiary.caramelLatteCompanion(saltedCaramelFinish: "offline@example.invalid", cocoaWeekendFestival: "123456"); throw NSError(domain: "WriteFailureReportedSuccess", code: 7) }
@@ -709,7 +745,7 @@ def main():
                  "persistence-failure", "late-guest-response", "refresh-identity-mismatch",
                  "refresh-authentication-failure", "late-refresh-failure-after-relogin",
                  "late-retry-failure-after-relogin", "late-retry-failure-after-token-rotation",
-                 "sapi-ticket-isolation", "sapi-cursor-contract")
+                 "sapi-ticket-isolation", "sapi-cursor-contract", "apple-login", "apple-repeat-login", "apple-invalid-credential", "apple-late-account-switch")
     with tempfile.TemporaryDirectory(prefix="wevv-session-runtime-") as temporary:
         folder = Path(temporary)
         source = folder / "Verification.swift"
