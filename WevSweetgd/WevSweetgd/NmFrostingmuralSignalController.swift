@@ -427,9 +427,7 @@ final class NmFrostingmuralSignalController: UIViewController {
     private func mouthfeelHarmonyInsight() {
         let gate = UBakerytropicalMangoEssence()
         gate.onWevvDonutReady = { [weak self] in
-            self?.dismiss(animated: true) {
-                self?.doughMaturationDetail()
-            }
+            self?.doughMaturationDetail()
         }
         gate.modalPresentationStyle = .pageSheet
         present(gate, animated: true)

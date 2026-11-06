@@ -34,6 +34,7 @@ def main():
 @MainActor final class WevVGlazeContentRepository {
 ''' + repository_methods + '\n}\n'
     checks = r'''import Foundation
+import CoreFoundation
 @main struct RoomMapperVerification {
     static func data(_ value: Any) throws -> Data { try JSONSerialization.data(withJSONObject: value) }
     @MainActor static func main() async throws {
@@ -127,6 +128,17 @@ def main():
         precondition(voice[0].appleCompote == "https://example.invalid/room.png" && voice[0].custardCurd == ["https://example.invalid/user.png"])
         precondition(voice.allSatisfy { !$0.hazelnutCream && $0.glazeFollowed == false })
         precondition(voice.allSatisfy { !$0.glazeIsLive })
+        precondition(voice.map(\.coconutFlakeAccent) == [20,0,0,0])
+        let heat = try GzeProfileSafetyTray.glazeCatalogOwner(data([
+            ["id":1,"ownerId":5,"heatValue":"99","onlineCount":2,"score":888],
+            ["id":2,"ownerId":5,"heatValue":-3,"audienceNum":12],
+            ["id":3,"ownerId":5,"heatValue":NSNull()],
+            ["id":4,"ownerId":5,"heatValue":Int64.max]
+        ]), finishSugarPictureUpload:false)
+        precondition(heat.berryReportAction.map(\.coconutFlakeAccent) == [99,0,0,Int64.max])
+        precondition(heat.berryReportAction[0].glazeOnlineCount == 2 && heat.berryReportAction[1].glazeOnlineCount == 12)
+        precondition(heat.assetForFlavorNote == nil, "heat is never a cursor fallback")
+
         precondition(voice[0].glazeOnlineCount == nil && voice[0].glazeAudienceText == "— online",
                      "Heat and sampled avatars cannot become an online total")
         let voiceCountCases: [([String: Any], Int64?)] = [
@@ -156,6 +168,24 @@ def main():
         }
         precondition(live[0].figFilling == 123 && live[0].glazeAudienceText == "123 online")
         precondition(WevVchosenTiles.isCurrentRemoteAction(voice[0]).firstDivider(doughKitchenBakery: URL(fileURLWithPath: "/bundle/index.html"))!.absoluteString.hasSuffix("#/party/room/9223372036854775807"))
+        precondition(voice[1].isSugarShielded && !voice[0].isSugarShielded && !voice[2].isSugarShielded)
+        for rank: Any in [1, 2, 3, "1", "2", "3", 0, 4, -1, NSNull(), true, 1.5] {
+            let rows = try GzeProfileSafetyTray.glazeCatalogOwner(data([["id": 7, "ownerId": 8, "rangIndex": rank]]), finishSugarPictureUpload: false).berryReportAction
+            let expected = rank as? String ?? ((rank is NSNumber && CFGetTypeID(rank as! NSNumber) != CFBooleanGetTypeID()) ? (rank as! NSNumber).stringValue : "")
+            precondition(rows[0].pistachioCustard == Int(expected).flatMap { (1...3).contains($0) ? $0 : nil })
+        }
+        for (flags, locked): ([String: Any], Bool) in [
+            (["needPassword": true], true), (["needPassword": "1"], true), (["lockFlag": 1], true),
+            (["roomStatus": "3"], true), (["needPassword": false, "lockFlag": 0, "roomStatus": 1], false),
+            (["roomStatus": 0], false), (["roomStatus": 2], false), (["needPassword": "invalid"], false)
+        ] {
+            var row: [String: Any] = ["id": 9, "ownerId": 5]
+            row.merge(flags) { _, new in new }
+            let rooms = try GzeProfileSafetyTray.glazeCatalogOwner(data([row]), finishSugarPictureUpload: false).berryReportAction
+            precondition(rooms.count == 1 && rooms[0].isSugarShielded == locked)
+        }
+        let legacyRoom = try GzeProfileSafetyTray.glazeCatalogOwner(data([["roomId": "9007199254740993", "ownerId": 5]]), finishSugarPictureUpload: false).berryReportAction
+        precondition(legacyRoom[0].passionfruitMousse == "9007199254740993" && legacyRoom[0].limeJam == "Room 9007199254740993")
         let followed = try GzeProfileSafetyTray.glazeCatalogOwner(voiceBody, finishSugarPictureUpload: true).berryReportAction
         precondition(followed.allSatisfy { $0.hazelnutCream && $0.glazeFollowed == true })
         let cursorPage = try GzeProfileSafetyTray.glazeCatalogOwner(data([
@@ -189,7 +219,7 @@ def main():
         precondition(emptyVoicePage.berryReportAction.isEmpty && emptyVoicePage.avatarData == 0 && emptyVoicePage.assetForFlavorNote == nil)
         let invalidVoice: [[String: Any]] = [
             ["ownerId": 5, "yxRoomId": "1", "agoraChannelId": "2"],
-            ["roomId": 4, "ownerId": 5], ["id": 1], ["id": true, "ownerId": 5],
+            ["id": 1], ["id": true, "ownerId": 5],
             ["id": 1, "ownerId": false], ["id": "0", "ownerId": 5], ["id": 1.2, "ownerId": 5]
         ]
         let rejectedVoice = try GzeProfileSafetyTray.glazeCatalogOwner(data(invalidVoice), finishSugarPictureUpload: false).berryReportAction

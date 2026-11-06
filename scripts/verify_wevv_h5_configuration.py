@@ -17,7 +17,9 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-RESOURCES = ROOT / "WevSweetgd/WevSweetgd/WevEnd"
+from wevv_swift_source import SUPPORT_SOURCES, STRING_HELPER
+import tempfile
+RESOURCES = SUPPORT_SOURCES
 
 
 def require(condition, message):
@@ -41,7 +43,49 @@ def delivered_validator_source(html):
             "Delivered Profile loader boundaries changed")
     loader = html[html.index(loader_start):html.index(loader_stop)]
     require("./config/opi-profile.js" in loader, "Unexpected delivered Profile URL")
-    return code + ";" + loader
+    runtime = html[html.index(stop):html.index("function applyHostRuntimeConfig(")]
+    return code + ";" + loader + ";" + runtime
+
+
+def native_version_scripts():
+    source = (ROOT / "WevSweetgd/WevSweetgd/UKGlazeActortroller.swift").read_text()
+    start = source.index("    nonisolated private static func buildSugarSettingsPage(")
+    end = source.index("    nonisolated private static func validContextName", start)
+    method = source[start:end].replace("nonisolated private static", "static")
+    fixture = '''import Foundation
+enum GlazeFailure: Error { case code(String) }
+enum Probe {
+''' + method + '''
+}
+let fixtures: [(String, Any?, String)] = [
+ ("missing", nil, "2.1"),
+ ("default", "__NATIVE_APP_VERSION__", " 2.1 "),
+ ("custom", "$appVersion", "2.1"),
+ ("escaped", "__NATIVE_APP_VERSION__", "2.1\\\";window.bad=true;//"),
+ ("invalidName", "bad.name", "2.1"),
+ ("newlineName", "safe\\n", "2.1"),
+ ("prototype", "__proto__", "2.1"),
+ ("constructor", "constructor", "2.1"),
+ ("numberName", 1, "2.1"),
+ ("emptyVersion", "__NATIVE_APP_VERSION__", " "),
+ ("longVersion", "__NATIVE_APP_VERSION__", String(repeating: "a", count: 33))
+]
+var result: [[String: Any]] = []
+for (label, name, version) in fixtures {
+ let host: [String: Any] = name.map { ["nativeAppVersionGlobal": $0] } ?? [:]
+ do {
+  let script = try Probe.buildSugarSettingsPage(["host": host], version: version)
+  result.append(["label": label, "script": script as Any? ?? NSNull()])
+ } catch { result.append(["label": label, "rejected": true]) }
+}
+print(String(data: try JSONSerialization.data(withJSONObject: result), encoding: .utf8)!)
+'''
+    with tempfile.TemporaryDirectory(prefix="wevv-native-version-") as directory:
+        temp = Path(directory)
+        (temp / "main.swift").write_text(fixture)
+        subprocess.run(["swiftc", str(STRING_HELPER), str(temp / "main.swift"),
+                        "-o", str(temp / "probe")], check=True, capture_output=True)
+        return json.loads(subprocess.check_output([str(temp / "probe")], text=True))
 
 
 NODE_RUNNER = r"""
@@ -140,6 +184,41 @@ function rejectedProfile(name, value, issueTest) {
     assert.equal(loadedURL, './config/opi-profile.js');
     assert.deepEqual(plain(sandbox.__SOCIAL_OPI_PROFILE__), input.profileJSON);
   });
+  for (const fixture of input.nativeVersionScripts) {
+    if (fixture.rejected) {
+      check('native rejects ' + fixture.label, () => assert.ok(!['missing','default','custom','escaped'].includes(fixture.label)));
+      continue;
+    }
+    if (fixture.label === 'missing') {
+      check('optional version injection', () => assert.equal(fixture.script, null));
+      continue;
+    }
+    const target = { window: {} };
+    vm.runInNewContext(fixture.script, target);
+    check('native serializes ' + fixture.label, () => {
+      assert.equal(Object.keys(target.window).length, 1);
+      assert.equal(target.window.bad, undefined);
+    });
+    if (fixture.label !== 'escaped') {
+      const name = Object.keys(target.window)[0];
+      sandbox.__SOCIAL_APP_CONFIG__ = copy(input.appJSON);
+      sandbox.__SOCIAL_APP_CONFIG__.host.nativeAppVersionGlobal = name;
+      sandbox[name] = target.window[name];
+      run('cached=undefined');
+      check('SDK consumes injected ' + fixture.label, () => {
+        assert.equal(run('getRuntimeConfig().app.appVersion'), '2.1');
+        assert.equal(run('getRuntimeConfig().services.apiClient.appVersion'), '2.1');
+      });
+      delete sandbox[name];
+    }
+  }
+  sandbox.__SOCIAL_APP_CONFIG__ = copy(input.appJSON);
+  run('cached=undefined');
+  check('SDK version fallback', () => assert.equal(run('getRuntimeConfig().app.appVersion'), input.appJSON.app.appVersion));
+  sandbox[input.appJSON.host.nativeAppVersionGlobal] = ' ';
+  run('cached=undefined');
+  check('SDK rejects an invalid native version', () => assert.throws(() => run('getRuntimeConfig()')));
+  delete sandbox[input.appJSON.host.nativeAppVersionGlobal];
   delete sandbox.__SOCIAL_OPI_PROFILE__;
   sandbox.document.head.appendChild = (script) => { script.onload(); };
   let missingGlobalRejected = false;
@@ -177,6 +256,7 @@ def main():
         "appScript": app_script, "profileScript": profile_script,
         "appJSON": app, "profileJSON": profile,
         "aliasCounts": manifest["profileAliasCounts"],
+        "nativeVersionScripts": native_version_scripts(),
     }
     result = subprocess.run([node, "-e", NODE_RUNNER], input=json.dumps(payload),
                             text=True, capture_output=True, timeout=30)

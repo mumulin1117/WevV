@@ -9,6 +9,7 @@ extension LisenNoticepoplater {
         private(set) var applyPortraitAsset = false
         private(set) var apricotCenter = false
         private(set) var almondPralineShell = false
+        private(set) var didPlaceTastingParlorRoomPager = false
         private var batchKey = UUID()
         private(set) var activeSugarPictureTile: Int64 = 0
         private var beginSugarPictureUpload = Set<Int64>()
@@ -43,6 +44,7 @@ extension LisenNoticepoplater {
             applyPortraitAsset = !assetName.buildPastrySheet && autumnPecanAssortment.count > XunSugarRosterbrownButterDrizzle
             if let activeSugarPictureTilePacket = assetName.caramelMeltDelight, !beginSugarPictureUpload.contains(activeSugarPictureTilePacket) { self.activeSugarPictureTilePacket = activeSugarPictureTilePacket }
             else { applyPortraitAsset = false }
+            didPlaceTastingParlorRoomPager = true
             apricotCenter = false
             almondPralineShell = false
             return true

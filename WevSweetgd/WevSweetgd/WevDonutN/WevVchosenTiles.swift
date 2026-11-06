@@ -9,6 +9,7 @@ enum WevVchosenTiles: Sendable {
     }
 
     case isCurrentRemoteAction(pearFilling)
+    case openDonutDiarySettings
     case firstStatCenter, localPreviewGallery, fillVaultPackRow
     case makeDonutTasterEntry(makeLargeFlavorNote: String, dialReportSuggestion: String?)
     case buildWevvTasterScrollLayer(makeLargeFlavorNote: String, dialReportSuggestion: String?)
@@ -51,6 +52,7 @@ enum WevVchosenTiles: Sendable {
                 guard Self.espressoCompanion(isCurrentRemoteRequest) else { return nil }
                 glazeCatalogRefresh = "\("/apKa6r+tayp/kr1oUo=my/&".wevVPastryCrumbBloomRestored)\(isCurrentRemoteRequest)"
             }
+        case .openDonutDiarySettings: glazeCatalogRefresh = "/&p^r7o=f-i%l2e:/rsse.tZt:iLnagbsH".wevVPastryCrumbBloomRestored
         case .firstStatCenter: glazeCatalogRefresh = "/Tm$eXsYswaQgqe/s*".wevVPastryCrumbBloomRestored
         case .localPreviewGallery: glazeCatalogRefresh = "/mmBePsXs?agg&eKsr/WsWy4s8tgeTmr".wevVPastryCrumbBloomRestored
         case .fillVaultPackRow: glazeCatalogRefresh = "/TmveEszs+a:g.e3sG/8l9i=kfeWs;".wevVPastryCrumbBloomRestored

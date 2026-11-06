@@ -70,13 +70,17 @@ enum GzeProfileSafetyTray {
     static func glazeCatalogOwner(_ festiveCinnamonPalette: Data, finishSugarPictureUpload: Bool) throws -> applyDonutAvatarChoice {
         guard let frostedWinterAssortment = try JSONSerialization.jsonObject(with: festiveCinnamonPalette) as? [[String: Any]] else { throw accountGroup.buildPastryDetailContent }
         let formatter: [pearFilling] = frostedWinterAssortment.compactMap { freshnessTagText in
-            guard let formatWevvSweetMarkCount = flavorLibraryEdition(freshnessTagText["i7du".wevVPastryCrumbBloomRestored]), let flavorSpectrumInsight = flavorLibraryEdition(freshnessTagText["omwbnNe8r,I0d9".wevVPastryCrumbBloomRestored]) else { return nil }
+            guard let formatWevvSweetMarkCount = flavorLibraryEdition(freshnessTagText["i7du".wevVPastryCrumbBloomRestored]) ?? flavorLibraryEdition(freshnessTagText["rSoIoJm^IfdU".wevVPastryCrumbBloomRestored]), let flavorSpectrumInsight = flavorLibraryEdition(freshnessTagText["omwbnNe8r,I0d9".wevVPastryCrumbBloomRestored]) else { return nil }
             let flavorSketchNotebook = glazeBand(freshnessTagText)
-            return pearFilling(passionfruitMousse: formatWevvSweetMarkCount, lemonCurd: .blackberryCream, limeJam: gardenLaneStudio(freshnessTagText["rHo5oemdNfaJmfee".wevVPastryCrumbBloomRestored]) ?? "Vmo9iocte^ aRFo0oDm/".wevVPastryCrumbBloomRestored,
+            return pearFilling(passionfruitMousse: formatWevvSweetMarkCount, lemonCurd: .blackberryCream, limeJam: gardenLaneStudio(freshnessTagText["rHo5oemdNfaJmfee".wevVPastryCrumbBloomRestored]) ?? "RTokoZmP l".wevVPastryCrumbBloomRestored + formatWevvSweetMarkCount,
                 yuzuCustard: flavorSpectrumInsight, peachCream: gardenLaneStudio(freshnessTagText["oGwcnTefr,NwaqmJeF".wevVPastryCrumbBloomRestored]) ?? "WWeev|V/".wevVPastryCrumbBloomRestored, pearCenter: gardenLaneStudio(freshnessTagText["o*w=n5e%r8Ajvba9tlaAre".wevVPastryCrumbBloomRestored]),
                 appleCompote: gardenLaneStudio(freshnessTagText["rkorobm0AsvQaNt^afrJ".wevVPastryCrumbBloomRestored]), figFilling: flavorSketchNotebook ?? 0, custardCurd: apricotFilling(freshnessTagText),
-                vanillaJam: [], pistachioCustard: nil, hazelnutCream: finishSugarPictureUpload, glazeHostID: flavorSpectrumInsight,
-                glazeIMAccount: gardenLaneStudio(freshnessTagText["ydx%Acc!c4i#dV".wevVPastryCrumbBloomRestored]), glazeFollowed: finishSugarPictureUpload, glazeOnlineCount: flavorSketchNotebook)
+                vanillaJam: [], pistachioCustard: gardenLaneStudio(freshnessTagText["r@a-nvg$IhnYd-e~xN".wevVPastryCrumbBloomRestored]).flatMap(Int.init).flatMap { (1...3).contains($0) ? $0 : nil }, hazelnutCream: finishSugarPictureUpload, glazeHostID: flavorSpectrumInsight,
+                glazeIMAccount: gardenLaneStudio(freshnessTagText["ydx%Acc!c4i#dV".wevVPastryCrumbBloomRestored]), glazeFollowed: finishSugarPictureUpload, glazeOnlineCount: flavorSketchNotebook,
+                isSugarShielded: fineCrumbLayer(freshnessTagText["nfe1eUd4P&aasLs^wuoBrDd@".wevVPastryCrumbBloomRestored]) == true
+                    || gardenLaneStudio(freshnessTagText["lTotcNkuFcl9aDgj".wevVPastryCrumbBloomRestored]).flatMap(Int.init) == 1
+                    || gardenLaneStudio(freshnessTagText["rxo^oBm^Sit3aStNuFs-".wevVPastryCrumbBloomRestored]).flatMap(Int.init) == 3,
+                coconutFlakeAccent: doughSession(freshnessTagText["hne2aNthVzaVlZu4ex".wevVPastryCrumbBloomRestored]))
         }
 
 

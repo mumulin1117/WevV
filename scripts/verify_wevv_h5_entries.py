@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Compile the real native entry builder and validate every URL with the delivered SDK JS."""
 
-from wevv_swift_source import STRING_HELPER
+from wevv_swift_source import STRING_HELPER, SUPPORT_SOURCES
 import argparse
 import json
+import re
 from pathlib import Path
 import shutil
 import subprocess
@@ -27,8 +28,8 @@ let index = URL(fileURLWithPath: "/tmp/WevV room dist/index.html")
 let account = "target+im/空 帐&#?%"
 let name = "Alice & Bob + 甜甜圈"
 let avatar = "https://example.com/photo?a=1&b=two+words#crop"
-let fixtures: [(String, chosenTiles)] = [
-    ("messages", .firstStatCenter), ("systemMessages", .localPreviewGallery), ("likedMessages", .fillVaultPackRow),
+let fixtures: [(String, WevVchosenTiles)] = [
+    ("settings", .openDonutDiarySettings), ("messages", .firstStatCenter), ("systemMessages", .localPreviewGallery), ("likedMessages", .fillVaultPackRow),
     ("user", .makeDonutTasterEntry(makeLargeFlavorNote: "20002", dialReportSuggestion: "target-im-account")),
     ("creator", .buildWevvTasterScrollLayer(makeLargeFlavorNote: "10001", dialReportSuggestion: nil)),
     ("conversation", .buildWevvActionFoot(makeLargeFlavorNote: "20002", dialReportSuggestion: account, flavorNotePane: name, assetForFlavorNote: avatar)),
@@ -51,7 +52,7 @@ for (label, entry) in fixtures {
     precondition(entry.hideRemoteSheenPlaceholder == (label == "cpSettings"))
 }
 var rejected = 0
-func rejects(_ entry: chosenTiles) {
+func rejects(_ entry: WevVchosenTiles) {
     precondition(entry.firstDivider(doughKitchenBakery: index) == nil)
     precondition(entry.bakeGlazeVaultPack == nil)
     rejected += 1
@@ -69,9 +70,9 @@ rejects(.buildWevvActionFoot(makeLargeFlavorNote: "2", dialReportSuggestion: " \
 rejects(.buildWevvActionFoot(makeLargeFlavorNote: "2", dialReportSuggestion: String(repeating: "a", count: 2048), flavorNotePane: nil, assetForFlavorNote: nil))
 rejects(.buildWevvActionFoot(makeLargeFlavorNote: "2", dialReportSuggestion: "target", flavorNotePane: String(repeating: "a", count: 4097), assetForFlavorNote: nil))
 rejects(.buildWevvActionFoot(makeLargeFlavorNote: "2", dialReportSuggestion: "target", flavorNotePane: String(repeating: "🍩", count: 2049), assetForFlavorNote: nil))
-precondition(chosenTiles.firstStatCenter.firstDivider(doughKitchenBakery: URL(string: "https://example.com/index.html")!) == nil)
-precondition(chosenTiles.firstStatCenter.firstDivider(doughKitchenBakery: URL(string: index.absoluteString + "#old")!) == nil)
-precondition(chosenTiles.firstStatCenter.firstDivider(doughKitchenBakery: URL(string: index.absoluteString + "?token=old")!) == nil)
+precondition(WevVchosenTiles.firstStatCenter.firstDivider(doughKitchenBakery: URL(string: "https://example.com/index.html")!) == nil)
+precondition(WevVchosenTiles.firstStatCenter.firstDivider(doughKitchenBakery: URL(string: index.absoluteString + "#old")!) == nil)
+precondition(WevVchosenTiles.firstStatCenter.firstDivider(doughKitchenBakery: URL(string: index.absoluteString + "?token=old")!) == nil)
 let payload: [String: Any] = ["records": records, "rejected": rejected + 3]
 print(String(data: try JSONSerialization.data(withJSONObject: payload, options: [.sortedKeys]), encoding: .utf8)!)
 '''
@@ -101,7 +102,7 @@ def main():
         (temp / "main.swift").write_text(SWIFT_FIXTURES)
         process = subprocess.run([
             swiftc, str(STRING_HELPER), "-module-cache-path", str(temp / "module-cache"),
-            str(temp / "Models.swift"), str(SOURCE / 'WevEnd/chosenTiles.swift'), str(temp / "main.swift"),
+            str(temp / "Models.swift"), str(SUPPORT_SOURCES / 'WevVchosenTiles.swift'), str(temp / "main.swift"),
             "-o", str(temp / "verify-entries")
         ], text=True, capture_output=True)
         if process.returncode:
@@ -153,9 +154,9 @@ for(const entry of [{path:'/conversation/target',query:{userId:'2'}},{path:'/con
 console.log('Delivered SDK accepted '+records.length+' native URLs; rejected 13 forbidden or malformed entries.');
 '''
         output = subprocess.check_output([node, "-e", node_test], input=json.dumps(records), text=True)
-        assert "D.path===`/profile/cp-settings`&&!getProductCapabilities().cp" in sdk
-        assert "if(!N.authenticated)return Z(`session-required`),!1" in sdk
-        assert "if(!C.canGoBack()){await requestSdkClose(`back`);return}" in sdk
+        assert re.search(r"\w+\.path===`/profile/cp-settings`&&!getProductCapabilities\(\)\.cp", sdk)
+        assert re.search(r"if\(!\w+\.authenticated\)return \w+\(`session-required`\),!1", sdk)
+        assert re.search(r"if\(!\w+\.canGoBack\(\)\)\{await requestSdkClose\(`back`\);return\}", sdk)
         print(output.strip())
         print(f"Native route checks passed: {len(records)} valid entries, {payload['rejected']} invalid values/index URLs rejected.")
         print("Encoding round trips, room compatibility, CP-only feature gate, authenticated entry and root-close contracts passed.")

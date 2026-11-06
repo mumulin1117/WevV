@@ -68,6 +68,7 @@ final class TvVDonutcreamapricotFillinger: UIViewController {
     private let tastingParlorHotRow = UIStackView()
     private let tastingParlorFollowButton = UIButton(type: .custom)
     private let tastingParlorRecommendButton = UIButton(type: .custom)
+    private let honeyCrullerCruller = UIButton(type: .custom)
     private let tastingParlorSelectionBar = UIView()
     private let tastingParlorOwnerScroll = UIScrollView()
     private let tastingParlorOwnerRow = UIStackView()
@@ -75,6 +76,7 @@ final class TvVDonutcreamapricotFillinger: UIViewController {
     private let tastingParlorRoomPages = UIStackView()
     private let tastingParlorFollowRoomStack = UIStackView()
     private let tastingParlorRoomStack = UIStackView()
+    private let frostingDetailFrame = UIStackView()
     private let voiceLoadMoreFooter = UIControl()
     private let voiceLoadMoreSpinner = UIActivityIndicatorView(style: .medium)
     private let voiceLoadMoreLabel = UILabel()
@@ -117,7 +119,7 @@ final class TvVDonutcreamapricotFillinger: UIViewController {
     private var strawberryMilkSwirl: Task<Void, Never>?
     private var voicePageTasks: [mascarponeFilling: Task<Void, Never>] = [:]
     private var voicePaginations: [mascarponeFilling: honeyLavenderCombination] = [
-        .cherryCenter: honeyLavenderCombination(), .apricotCompote: honeyLavenderCombination()
+        .cherryCenter: honeyLavenderCombination(), .apricotCompote: honeyLavenderCombination(), .localPreviewGallery: honeyLavenderCombination()
     ]
     private var glazeProfileTask: Task<Void, Never>?
     private var glazeProfileRequestID = UUID()
@@ -150,12 +152,12 @@ final class TvVDonutcreamapricotFillinger: UIViewController {
     private var donutParlorIcons: [WevVDonutParlorSection: UIImageView] = [:]
     private var donutParlorFootTopConstraints: [WevVDonutParlorSection: NSLayoutConstraint] = [:]
     private var frostingDiaryPanels: [UIView] = []
-    private var activeDonutParlorSection = WevVDonutParlorSection.donutCounter
+    private var activeDonutParlorSection = WevVDonutParlorSection.tastingJournal
 
     private let donutParlorAssetTrail: [WevVDonutParlorSection: (idle: String, active: String)] = [
-        .donutCounter: ("msaXkjeFT7ahblBqudtYt9oFn:".wevVPastryCrumbBloomRestored, "m^awkjeXT%aDbAIjc9osnh".wevVPastryCrumbBloomRestored),
+        .tastingJournal: ("msaXkjeFT7ahblBqudtYt9oFn:".wevVPastryCrumbBloomRestored, "m^awkjeXT%aDbAIjc9osnh".wevVPastryCrumbBloomRestored),
         .tastingParlor: ("tPa?s,t7i3nsgHPxaWrTlxograRFoWoZm0S7tHahcLkc".wevVPastryCrumbBloomRestored, "t;aqs~tSiHn@gGP2a*r#lbo9rjRuoloOmfPOa^gXeisB".wevVPastryCrumbBloomRestored),
-        .tastingJournal: ("dyoln0u&tXS&n6a~p;sJhwopt4SYt7aXcnkD".wevVPastryCrumbBloomRestored, "tZa7sstUi=nmg$JMo|ulrOn#aWlSMhoVm*epnFtPPYajg,eksF".wevVPastryCrumbBloomRestored),
+        .donutCounter: ("dyoln0u&tXS&n6a~p;sJhwopt4SYt7aXcnkD".wevVPastryCrumbBloomRestored, "tZa7sstUi=nmg$JMo|ulrOn#aWlSMhoVm*epnFtPPYajg,eksF".wevVPastryCrumbBloomRestored),
         .cinnamonSugarFinish: ("tvacsQt/i0nmgvQjuxe6s/tAS#tWr;i.pR".wevVPastryCrumbBloomRestored, "tJavsBtQiDnrglQ^uUeqs0tHRPoawS".wevVPastryCrumbBloomRestored),
         .zestyOrangeHarmony: ("dxo5n&u4t#Dmi2a@rCybPTaFn6eMli".wevVPastryCrumbBloomRestored, "d@osn.uKtZD+iZaYrhybNDa^mse!LGapb/enlW".wevVPastryCrumbBloomRestored)
     ]
@@ -308,7 +310,7 @@ final class TvVDonutcreamapricotFillinger: UIViewController {
             guard let self else { return }
             GDonutdenCrumbCenterler.floralRoseHarmony(entry, firstBiteJournal: self, flavorScoutline: { [weak self] in self?.refreshDonutDiaryPanel() })
         }
-        switchDonutParlorSection(.donutCounter)
+        switchDonutParlorSection(.tastingJournal)
     }
 
     override func viewDidAppear(_ animated: Bool) {
@@ -378,7 +380,7 @@ final class TvVDonutcreamapricotFillinger: UIViewController {
             glazeJournalFollowTask?.cancel()
             glazeJournalFollowTask = nil
             resetGlazeContentOwner(currentGlazeContentOwnerKey())
-            loadGlazeContent(showsLoading: false)
+            loadGlazeContent()
         }
     }
 
@@ -387,6 +389,8 @@ final class TvVDonutcreamapricotFillinger: UIViewController {
     }
 
     private func resetGlazeContentOwner(_ owner: String) {
+        glazeContentTask?.cancel(); glazeContentTask = nil
+        glazeContentRequestID = UUID()
         deadline.removeAll()
         donutArchivePage.removeAll()
         glazeContentOwnerKey = owner
@@ -396,7 +400,7 @@ final class TvVDonutcreamapricotFillinger: UIViewController {
         cocoaWeekendFestival = LisenNoticepoplater.WevVhoneyScout()
         voicePageTasks.values.forEach { $0.cancel() }
         voicePageTasks.removeAll()
-        voicePaginations = [.cherryCenter: honeyLavenderCombination(), .apricotCompote: honeyLavenderCombination()]
+        voicePaginations = [.cherryCenter: honeyLavenderCombination(), .apricotCompote: honeyLavenderCombination(), .localPreviewGallery: honeyLavenderCombination()]
         if !donutJournalStore.isTasterReady { updateTastingParlorShelf(.apricotCompote, animated: false, movesPager: true) }
         resetTastingParlorOwnerNames(keepingCachedNames: false)
         glazeRoomItems = []
@@ -408,6 +412,7 @@ final class TvVDonutcreamapricotFillinger: UIViewController {
         glazeDocumentLoaded = false
         glazePendingError = nil
         rebuildVoiceRoomStacks()
+        rebuildTastingParlorHotRooms()
         rebuildTastingJournalMomentPages()
         rebuildDonutSnapshotStack()
         refreshDonutDiaryPanel()
@@ -654,6 +659,7 @@ final class TvVDonutcreamapricotFillinger: UIViewController {
         tastingParlorHotScroll.showsHorizontalScrollIndicator = false
         tastingParlorHotScroll.alwaysBounceHorizontal = true
         tastingParlorHotScroll.isDirectionalLockEnabled = true
+        tastingParlorHotScroll.delegate = self
         tastingParlorHotRow.translatesAutoresizingMaskIntoConstraints = false
         tastingParlorHotRow.axis = .horizontal
         tastingParlorHotRow.spacing = 10
@@ -670,6 +676,12 @@ final class TvVDonutcreamapricotFillinger: UIViewController {
             title: "RNeucXoJmpmoe&n!d=".wevVPastryCrumbBloomRestored,
             shelf: .apricotCompote,
             action: #selector(selectTastingParlorRecommend)
+        )
+        configureTastingParlorShelfButton(
+            honeyCrullerCruller,
+            title: "RDeacZeKnetP".wevVPastryCrumbBloomRestored,
+            shelf: .localPreviewGallery,
+            action: #selector(openBakeryShelf)
         )
         tastingParlorSelectionBar.translatesAutoresizingMaskIntoConstraints = false
         tastingParlorSelectionBar.backgroundColor = .white
@@ -697,7 +709,8 @@ final class TvVDonutcreamapricotFillinger: UIViewController {
 
         let followPage = UIView()
         let recommendPage = UIView()
-        [followPage, recommendPage].forEach {
+        let bakeryWindowAtelier = UIView()
+        [recommendPage, followPage, bakeryWindowAtelier].forEach {
             $0.translatesAutoresizingMaskIntoConstraints = false
             tastingParlorRoomPages.addArrangedSubview($0)
             $0.widthAnchor.constraint(equalTo: tastingParlorRoomPager.frameLayoutGuide.widthAnchor).isActive = true
@@ -710,13 +723,17 @@ final class TvVDonutcreamapricotFillinger: UIViewController {
         tastingParlorRoomStack.translatesAutoresizingMaskIntoConstraints = false
         tastingParlorRoomStack.axis = .vertical
         tastingParlorRoomStack.spacing = 14
-        for stack in [tastingParlorFollowRoomStack, tastingParlorRoomStack] {
+        frostingDetailFrame.translatesAutoresizingMaskIntoConstraints = false
+        frostingDetailFrame.axis = .vertical
+        frostingDetailFrame.spacing = 14
+        for stack in [tastingParlorFollowRoomStack, tastingParlorRoomStack, frostingDetailFrame] {
             let emptyHeight = stack.heightAnchor.constraint(equalToConstant: 0)
             emptyHeight.priority = UILayoutPriority(249)
             emptyHeight.isActive = true
         }
         followPage.addSubview(tastingParlorFollowRoomStack)
         recommendPage.addSubview(tastingParlorRoomStack)
+        bakeryWindowAtelier.addSubview(frostingDetailFrame)
 
         configureGlazeStatusLabel(tastingParlorStatusLabel, text: "L=oOa0d6iwn|go GrYo+oBmYsm…j".wevVPastryCrumbBloomRestored)
         tastingParlorStatusLabel.textColor = TinGlazePromptStyler.mutedTone
@@ -725,7 +742,7 @@ final class TvVDonutcreamapricotFillinger: UIViewController {
                                      action: #selector(loadMoreVoiceRooms))
 
         [title, profileButton, tastingParlorHotScroll, tastingParlorFollowButton,
-         tastingParlorRecommendButton, tastingParlorSelectionBar].forEach {
+         tastingParlorRecommendButton, honeyCrullerCruller, tastingParlorSelectionBar].forEach {
             voicePinnedHeader.addSubview($0)
         }
         [tastingParlorOwnerScroll, tastingParlorRoomPager, tastingParlorStatusLabel, voiceLoadMoreFooter].forEach {
@@ -758,14 +775,19 @@ final class TvVDonutcreamapricotFillinger: UIViewController {
             tastingParlorHotRow.trailingAnchor.constraint(equalTo: tastingParlorHotScroll.contentLayoutGuide.trailingAnchor, constant: -15),
             tastingParlorHotRow.bottomAnchor.constraint(equalTo: tastingParlorHotScroll.contentLayoutGuide.bottomAnchor),
             tastingParlorHotRow.heightAnchor.constraint(equalTo: tastingParlorHotScroll.frameLayoutGuide.heightAnchor),
-            tastingParlorFollowButton.topAnchor.constraint(equalTo: tastingParlorHotScroll.bottomAnchor, constant: 18),
-            tastingParlorFollowButton.leadingAnchor.constraint(equalTo: voicePinnedHeader.leadingAnchor, constant: 15),
-            tastingParlorFollowButton.widthAnchor.constraint(equalToConstant: 58),
-            tastingParlorFollowButton.heightAnchor.constraint(equalToConstant: 32),
-            tastingParlorRecommendButton.centerYAnchor.constraint(equalTo: tastingParlorFollowButton.centerYAnchor),
-            tastingParlorRecommendButton.leadingAnchor.constraint(equalTo: tastingParlorFollowButton.trailingAnchor, constant: 12),
+            tastingParlorRecommendButton.topAnchor.constraint(equalTo: tastingParlorHotScroll.bottomAnchor, constant: 18),
+            tastingParlorRecommendButton.leadingAnchor.constraint(equalTo: voicePinnedHeader.leadingAnchor, constant: 15),
             tastingParlorRecommendButton.widthAnchor.constraint(equalToConstant: 112),
             tastingParlorRecommendButton.heightAnchor.constraint(equalToConstant: 32),
+            tastingParlorFollowButton.centerYAnchor.constraint(equalTo: tastingParlorRecommendButton.centerYAnchor),
+            tastingParlorFollowButton.leadingAnchor.constraint(equalTo: tastingParlorRecommendButton.trailingAnchor, constant: 12),
+            tastingParlorFollowButton.widthAnchor.constraint(equalToConstant: 58),
+            tastingParlorFollowButton.heightAnchor.constraint(equalToConstant: 32),
+            honeyCrullerCruller.centerYAnchor.constraint(equalTo: tastingParlorRecommendButton.centerYAnchor),
+            honeyCrullerCruller.leadingAnchor.constraint(equalTo: tastingParlorFollowButton.trailingAnchor, constant: 12),
+            honeyCrullerCruller.widthAnchor.constraint(equalToConstant: 64),
+            honeyCrullerCruller.heightAnchor.constraint(equalToConstant: 32),
+            honeyCrullerCruller.trailingAnchor.constraint(lessThanOrEqualTo: voicePinnedHeader.trailingAnchor, constant: -15),
             tastingParlorSelectionBar.topAnchor.constraint(equalTo: tastingParlorRecommendButton.bottomAnchor, constant: 2),
             tastingParlorSelectionBar.widthAnchor.constraint(equalToConstant: 22),
             tastingParlorSelectionBar.heightAnchor.constraint(equalToConstant: 4),
@@ -799,6 +821,9 @@ final class TvVDonutcreamapricotFillinger: UIViewController {
             tastingParlorRoomStack.topAnchor.constraint(equalTo: recommendPage.topAnchor),
             tastingParlorRoomStack.leadingAnchor.constraint(equalTo: recommendPage.leadingAnchor, constant: 15),
             tastingParlorRoomStack.trailingAnchor.constraint(equalTo: recommendPage.trailingAnchor, constant: -15),
+            frostingDetailFrame.topAnchor.constraint(equalTo: bakeryWindowAtelier.topAnchor),
+            frostingDetailFrame.leadingAnchor.constraint(equalTo: bakeryWindowAtelier.leadingAnchor, constant: 15),
+            frostingDetailFrame.trailingAnchor.constraint(equalTo: bakeryWindowAtelier.trailingAnchor, constant: -15),
             tastingParlorStatusLabel.topAnchor.constraint(equalTo: tastingParlorRoomPager.topAnchor, constant: 28),
             tastingParlorStatusLabel.leadingAnchor.constraint(equalTo: tastingParlorPanel.leadingAnchor, constant: 28),
             tastingParlorStatusLabel.trailingAnchor.constraint(equalTo: tastingParlorPanel.trailingAnchor, constant: -28),
@@ -829,18 +854,25 @@ final class TvVDonutcreamapricotFillinger: UIViewController {
         updateTastingParlorShelf(.apricotCompote, animated: true, movesPager: true)
     }
 
+    @objc private func openBakeryShelf() {
+        updateTastingParlorShelf(.localPreviewGallery, animated: true, movesPager: true)
+    }
+
     private func updateTastingParlorShelf(
         _ shelf: mascarponeFilling,
         animated: Bool,
         movesPager: Bool
     ) {
-        guard shelf != .cherryCenter || donutJournalStore.isTasterReady else {
-            if tastingParlorRoomPager.bounds.width > 0 { tastingParlorRoomPager.setContentOffset(CGPoint(x: tastingParlorRoomPager.bounds.width, y: 0), animated: false) }
+        guard shelf == .apricotCompote || donutJournalStore.isTasterReady else {
+            if tastingParlorRoomPager.bounds.width > 0 { tastingParlorRoomPager.setContentOffset(CGPoint(x: CGFloat(tastingParlorShelf.rawValue) * tastingParlorRoomPager.bounds.width, y: 0), animated: false) }
             presentProtectedGate()
             return
         }
         view.layoutIfNeeded()
         let changedShelf = tastingParlorShelf != shelf
+        if changedShelf, activeDonutParlorSection == .tastingParlor {
+            voicePaginations[tastingParlorShelf]?.nextOffset = CGPoint(x: 0, y: max(0, pastryTrailScroll.contentOffset.y))
+        }
         tastingParlorShelf = shelf
         tastingParlorFollowButton.titleLabel?.font = .systemFont(
             ofSize: shelf == .cherryCenter ? 18 : 16,
@@ -850,13 +882,18 @@ final class TvVDonutcreamapricotFillinger: UIViewController {
             ofSize: shelf == .apricotCompote ? 18 : 16,
             weight: shelf == .apricotCompote ? .bold : .regular
         )
+        honeyCrullerCruller.titleLabel?.font = .systemFont(
+            ofSize: shelf == .localPreviewGallery ? 18 : 16,
+            weight: shelf == .localPreviewGallery ? .bold : .regular
+        )
+        honeyCrullerCruller.alpha = shelf == .localPreviewGallery ? 1 : 0.88
         tastingParlorFollowButton.alpha = shelf == .cherryCenter ? 1 : 0.88
         tastingParlorRecommendButton.alpha = shelf == .apricotCompote ? 1 : 0.88
 
         tastingParlorSelectionCenterConstraint?.isActive = false
-        let selectionAnchor = shelf == .cherryCenter
-            ? tastingParlorFollowButton.centerXAnchor
-            : tastingParlorRecommendButton.centerXAnchor
+        let selectionAnchor = shelf == .apricotCompote
+            ? tastingParlorRecommendButton.centerXAnchor
+            : (shelf == .cherryCenter ? tastingParlorFollowButton.centerXAnchor : honeyCrullerCruller.centerXAnchor)
         tastingParlorSelectionCenterConstraint = tastingParlorSelectionBar.centerXAnchor.constraint(equalTo: selectionAnchor)
         tastingParlorSelectionCenterConstraint?.isActive = true
 
@@ -881,7 +918,11 @@ final class TvVDonutcreamapricotFillinger: UIViewController {
             UIView.performWithoutAnimation {
                 sprinkleRefresh.endRefreshing()
                 view.layoutIfNeeded()
-                pastryTrailScroll.setContentOffset(.zero, animated: false)
+                pastryTrailScroll.setContentOffset(voicePaginations[shelf]?.nextOffset ?? .zero, animated: false)
+            }
+            if voicePaginations[shelf]?.didPlaceTastingParlorRoomPager != true,
+               voicePaginations[shelf]?.apricotCenter != true {
+                loadGlazeVoiceContent(carnivalGlazeShowcase: shelf, refresh: true)
             }
         }
     }
@@ -892,7 +933,16 @@ final class TvVDonutcreamapricotFillinger: UIViewController {
             return donutJournalStore.isTasterReady ? glazeFollowedVoiceRooms : []
         case .apricotCompote:
             return glazeRecommendedVoiceRooms
+        case .localPreviewGallery:
+            return donutJournalStore.isTasterReady ? voicePaginations[.localPreviewGallery]?.berryReportAction ?? [] : []
         }
+    }
+
+    private func harvestPearAssortment() -> [pearFilling] {
+        (voicePaginations[.apricotCompote]?.berryReportAction ?? []).enumerated().sorted {
+            if $0.element.coconutFlakeAccent == $1.element.coconutFlakeAccent { return $0.offset < $1.offset }
+            return $0.element.coconutFlakeAccent > $1.element.coconutFlakeAccent
+        }.map(\.element)
     }
 
     private func rebuildTastingParlorHotRooms() {
@@ -900,8 +950,37 @@ final class TvVDonutcreamapricotFillinger: UIViewController {
             tastingParlorHotRow.removeArrangedSubview($0)
             $0.removeFromSuperview()
         }
-        for (index, room) in glazeRecommendedVoiceRooms.shuffled().prefix(6).enumerated() {
+        let pagination = voicePaginations[.apricotCompote] ?? honeyLavenderCombination()
+        for (index, room) in harvestPearAssortment().enumerated() {
             tastingParlorHotRow.addArrangedSubview(makeTastingParlorHotRoom(room, style: index))
+        }
+        if pagination.berryReportAction.isEmpty {
+            let profileButton = UIButton(type: .system)
+            profileButton.titleLabel?.font = .systemFont(ofSize: 12, weight: .medium)
+            profileButton.setTitleColor(UIColor(white: 0.75, alpha: 1), for: .normal)
+            profileButton.setTitle(pagination.apricotCenter ? "LVo6aKdmiRnEgs 6p2oKpMuSlda1rQ 0rkodoEmXsB…b".wevVPastryCrumbBloomRestored
+                : pagination.almondPralineShell ? "CBoSuAlIdc nnqoEtq wlSoDaOdi 4pZofpquGlZa5rf ZrxoRoLmmsE.f VTWalpL ptUo2 areeGtErNy1.G".wevVPastryCrumbBloomRestored : "NcoA 1rfo6oJmYst ryAektE".wevVPastryCrumbBloomRestored, for: .normal)
+            profileButton.isEnabled = !pagination.apricotCenter && pagination.almondPralineShell
+            profileButton.addAction(UIAction { [weak self] _ in
+                guard let self else { return }
+                self.loadGlazeVoiceContent(carnivalGlazeShowcase: .apricotCompote, refresh: true)
+            }, for: .touchUpInside)
+            tastingParlorHotRow.addArrangedSubview(profileButton)
+        } else if pagination.apricotCenter {
+            let loadingSpinner = UIActivityIndicatorView(style: .medium)
+            loadingSpinner.color = UIColor(red: 1, green: 0.29, blue: 0.66, alpha: 1)
+            loadingSpinner.widthAnchor.constraint(equalToConstant: 32).isActive = true
+            loadingSpinner.startAnimating()
+            tastingParlorHotRow.addArrangedSubview(loadingSpinner)
+        } else if pagination.almondPralineShell {
+            let profileButton = UIButton(type: .system)
+            profileButton.setTitle("R$eztor~yA".wevVPastryCrumbBloomRestored, for: .normal)
+            profileButton.setTitleColor(.white, for: .normal)
+            profileButton.addAction(UIAction { [weak self] _ in
+                guard let self else { return }
+                self.loadGlazeVoiceContent(carnivalGlazeShowcase: .apricotCompote, refresh: pagination.animated)
+            }, for: .touchUpInside)
+            tastingParlorHotRow.addArrangedSubview(profileButton)
         }
     }
 
@@ -931,29 +1010,50 @@ final class TvVDonutcreamapricotFillinger: UIViewController {
         title.minimumScaleFactor = 0.72
         card.addSubview(title)
 
-        let avatarRow = UIStackView()
-        avatarRow.translatesAutoresizingMaskIntoConstraints = false
-        avatarRow.isUserInteractionEnabled = false
-        avatarRow.axis = .horizontal
-        avatarRow.spacing = -5
-        let avatarURLs = room.custardCurd.isEmpty
-            ? [room.pearCenter].compactMap { $0 }
-            : Array(room.custardCurd.prefix(3))
-        for avatarURL in avatarURLs.prefix(3) {
-            avatarRow.addArrangedSubview(makeTastingParlorAvatar(url: avatarURL, diameter: 21))
-        }
-        card.addSubview(avatarRow)
+        let avatar = makeTastingParlorAvatar(url: room.pearCenter ?? room.appleCompote, diameter: 21)
+        card.addSubview(avatar)
 
+        let signal = WevVGlazzestyOrangeEssence(glazeBarHeights: [7, 10, 13])
+        signal.translatesAutoresizingMaskIntoConstraints = false
+        signal.isUserInteractionEnabled = false
+        card.addSubview(signal)
         NSLayoutConstraint.activate([
+            signal.trailingAnchor.constraint(equalTo: card.trailingAnchor, constant: -7),
+            signal.bottomAnchor.constraint(equalTo: card.bottomAnchor, constant: -8),
+            signal.widthAnchor.constraint(equalToConstant: 17),
+            signal.heightAnchor.constraint(equalToConstant: 14),
             card.widthAnchor.constraint(equalToConstant: 92),
             card.heightAnchor.constraint(equalToConstant: 52),
             title.topAnchor.constraint(equalTo: card.topAnchor, constant: 6),
             title.leadingAnchor.constraint(equalTo: card.leadingAnchor, constant: 7),
-            title.trailingAnchor.constraint(equalTo: card.trailingAnchor, constant: -5),
-            avatarRow.leadingAnchor.constraint(equalTo: card.leadingAnchor, constant: 7),
-            avatarRow.bottomAnchor.constraint(equalTo: card.bottomAnchor, constant: -5),
-            avatarRow.heightAnchor.constraint(equalToConstant: 21)
+            avatar.leadingAnchor.constraint(equalTo: card.leadingAnchor, constant: 7),
+            avatar.bottomAnchor.constraint(equalTo: card.bottomAnchor, constant: -5)
         ])
+        if style == 0 {
+            let ranking = WevVInsetLabel()
+            ranking.translatesAutoresizingMaskIntoConstraints = false
+            ranking.text = "HKodtk".wevVPastryCrumbBloomRestored
+            ranking.setContentCompressionResistancePriority(.required, for: .horizontal)
+            ranking.font = UIFont(name: "PBoWp0p%ien@sO-WMvePdbiou@m9".wevVPastryCrumbBloomRestored, size: 11) ?? .systemFont(ofSize: 11, weight: .medium)
+            ranking.textColor = .white
+            ranking.textAlignment = .left
+            ranking.textInsets = UIEdgeInsets(top: 0, left: 11, bottom: 0, right: 11)
+            ranking.backgroundColor = UIColor(red: 1, green: 0.58, blue: 0.02, alpha: 1)
+            ranking.layer.cornerRadius = 4
+            ranking.layer.maskedCorners = [.layerMinXMaxYCorner]
+            ranking.clipsToBounds = true
+            ranking.isUserInteractionEnabled = false
+            card.addSubview(ranking)
+            NSLayoutConstraint.activate([
+                ranking.topAnchor.constraint(equalTo: card.topAnchor),
+                ranking.trailingAnchor.constraint(equalTo: card.trailingAnchor),
+                ranking.widthAnchor.constraint(lessThanOrEqualTo: card.widthAnchor, multiplier: 0.54),
+                ranking.heightAnchor.constraint(equalToConstant: 24),
+                title.trailingAnchor.constraint(equalTo: ranking.leadingAnchor, constant: -4)
+            ])
+        } else {
+            title.trailingAnchor.constraint(equalTo: card.trailingAnchor, constant: -5).isActive = true
+        }
         return card
     }
 
@@ -1085,7 +1185,6 @@ final class TvVDonutcreamapricotFillinger: UIViewController {
             firstBiteJournal: self,
             flavorScoutline: { [weak self] in
                 self?.refreshDonutDiaryPanel()
-                self?.loadGlazeContent(showsLoading: false)
             }
         )
     }
@@ -1098,7 +1197,6 @@ final class TvVDonutcreamapricotFillinger: UIViewController {
             firstBiteJournal: self,
             flavorScoutline: { [weak self] in
                 self?.refreshDonutDiaryPanel()
-                self?.loadGlazeContent(showsLoading: false)
             }
         )
     }
@@ -1110,8 +1208,12 @@ final class TvVDonutcreamapricotFillinger: UIViewController {
         if pagination.apricotCenter {
             tastingParlorStatusLabel.text = "L@oOaOd~iLnJg$ arMoko!mIs|…b".wevVPastryCrumbBloomRestored
         } else if pagination.almondPralineShell {
-            tastingParlorStatusLabel.text = "RSoeo@m6s# Ec#o5uQlgda ,nko4tJ #b5e2 JlWonaydIe:dU.~ |PduElSl^ 8d|ovwXn/ XtxoR zrue%tCrIyw.p".wevVPastryCrumbBloomRestored
+            tastingParlorStatusLabel.text = pagination.glazePendingError ?? "RSoeo@m6s# Ec#o5uQlgda ,nko4tJ #b5e2 JlWonaydIe:dU.~ |PduElSl^ 8d|ovwXn/ XtxoR zrue%tCrIyw.p".wevVPastryCrumbBloomRestored
         } else {
+            if tastingParlorShelf == .localPreviewGallery {
+                tastingParlorStatusLabel.text = "NTog HrJeOcBe2nFtklwy1 VvMiYskistVecdq Qr6ovoEmAsK.C sEXxepFl3oJrsee LRDeecYocmkmmeMnJdp 7tyo2 rfTipnEdD VoSnleS.W".wevVPastryCrumbBloomRestored
+                return
+            }
             tastingParlorStatusLabel.text = tastingParlorShelf == .cherryCenter
                 ? "Nmon PfAotlrlmo=w0epdd HvToEikc:ef wrqoso=mssy !a&rqes ,oIpOeInv areiPgahft9 Qn/oswm.Z".wevVPastryCrumbBloomRestored
                 : "NxoJ Mr.e+cko=mSmWeun4d0eyde uvLosi!cUeh 5rjoKo&m:s7 bafr|e0 xoPpQeLnZ ~r@imgZhctt Yneoswg.i".wevVPastryCrumbBloomRestored
@@ -1249,9 +1351,9 @@ final class TvVDonutcreamapricotFillinger: UIViewController {
         view.addSubview(donutParlorTabBack)
 
         let donutRow = UIStackView(arrangedSubviews: [
-            makeTabButton(section: .donutCounter, asset: "w*e4vZvF_0tMaGb3_|hmodm8en_*gSl9a%zye%_Sauc,tiiFviex".wevVPastryCrumbBloomRestored),
+            makeTabButton(section: .tastingJournal, asset: "w*e4vZvF_0tMaGb3_|hmodm8en_*gSl9a%zye%_Sauc,tiiFviex".wevVPastryCrumbBloomRestored),
             makeTabButton(section: .tastingParlor, asset: "wOe5vUv;_*tia@b|_pl%i2vseZ_Ds9pQr#iTnBkIlweG_vi&d#lueE".wevVPastryCrumbBloomRestored),
-            makeTabButton(section: .tastingJournal, asset: "wAe*vEv._MtvaXbe_8d#issncmo3v~eMry_usLpDrjijnnkOlZeP_ui+d4lIel".wevVPastryCrumbBloomRestored),
+            makeTabButton(section: .donutCounter, asset: "wAe*vEv._MtvaXbe_8d#issncmo3v~eMry_usLpDrjijnnkOlZeP_ui+d4lIel".wevVPastryCrumbBloomRestored),
             makeTabButton(section: .cinnamonSugarFinish, asset: "tMamsNtEikn1g1Q3upeEsftJStt7rBi/p7".wevVPastryCrumbBloomRestored),
             makeTabButton(section: .zestyOrangeHarmony, asset: "wIe|vhv~_JtwalbC_sp=ruolfSiUlVeD_HdGosn5ultZ_*i4drlae@".wevVPastryCrumbBloomRestored)
         ])
@@ -1641,12 +1743,13 @@ final class TvVDonutcreamapricotFillinger: UIViewController {
 
         let ranking = WevVInsetLabel()
         ranking.translatesAutoresizingMaskIntoConstraints = false
-        let rankingIndex = room.pistachioCustard.flatMap { $0 > 0 ? $0 : nil } ?? position + 1
-        ranking.text = "\("H;oLu0r?l3yR pC5oxu0n7tTrNy5 AR4ann7k?innBgo ^NIo0.d".wevVPastryCrumbBloomRestored)\(rankingIndex)"
+        let rankingIndex = room.pistachioCustard.flatMap { (1...3).contains($0) ? $0 : nil }
+        ranking.isHidden = rankingIndex == nil
+        ranking.text = rankingIndex.map { "W%e4eXkilUyk ZRkadnhkri@nEg6 fN#oj.a".wevVPastryCrumbBloomRestored + String($0) }
         ranking.textColor = .white
         ranking.font = UIFont(name: "PBoWp0p%ien@sO-WMvePdbiou@m9".wevVPastryCrumbBloomRestored, size: 11) ?? .systemFont(ofSize: 11, weight: .medium)
         ranking.textInsets = UIEdgeInsets(top: 0, left: 11, bottom: 0, right: 11)
-        ranking.backgroundColor = paletteIndex == 0
+        ranking.backgroundColor = rankingIndex == 1
             ? UIColor(red: 1, green: 0.58, blue: 0.02, alpha: 1)
             : UIColor(red: 0.43, green: 0.15, blue: 0.75, alpha: 0.58)
         ranking.layer.cornerRadius = 4
@@ -1689,6 +1792,24 @@ final class TvVDonutcreamapricotFillinger: UIViewController {
         kind.layer.cornerRadius = 10.5
         kind.clipsToBounds = true
 
+        let avatar = UIImageView(image: UIImage(systemName: "lKo5cekn.+fyiWlMlC".wevVPastryCrumbBloomRestored))
+        avatar.translatesAutoresizingMaskIntoConstraints = false
+        avatar.contentMode = .scaleAspectFit
+        avatar.tintColor = .white
+        avatar.isHidden = !room.isSugarShielded
+        let followingEntry = avatar.widthAnchor.constraint(equalToConstant: 12)
+        followingEntry.priority = UILayoutPriority(999)
+        followingEntry.isActive = true
+        avatar.heightAnchor.constraint(equalToConstant: 12).isActive = true
+        let row = UIStackView(arrangedSubviews: [kind, avatar])
+        row.translatesAutoresizingMaskIntoConstraints = false
+        row.axis = .horizontal
+        row.alignment = .center
+        row.spacing = 6
+        let followerEntry = kind.widthAnchor.constraint(equalToConstant: 78)
+        followerEntry.priority = .defaultHigh
+        followerEntry.isActive = true
+
         let join = UIView()
         join.translatesAutoresizingMaskIntoConstraints = false
         join.isUserInteractionEnabled = false
@@ -1722,7 +1843,7 @@ final class TvVDonutcreamapricotFillinger: UIViewController {
         let signal = WevVGlazzestyOrangeEssence(glazeBarHeights: [7, 10, 13])
         signal.translatesAutoresizingMaskIntoConstraints = false
 
-        [cover, ranking, title, tasterRow, audience, kind, join, signal].forEach { card.addSubview($0) }
+        [cover, ranking, title, tasterRow, audience, row, join, signal].forEach { card.addSubview($0) }
         NSLayoutConstraint.activate([
             card.heightAnchor.constraint(equalToConstant: 124),
             backdrop.topAnchor.constraint(equalTo: card.topAnchor),
@@ -1746,9 +1867,11 @@ final class TvVDonutcreamapricotFillinger: UIViewController {
             audience.leadingAnchor.constraint(equalTo: tasterRow.trailingAnchor, constant: 8),
             audience.centerYAnchor.constraint(equalTo: tasterRow.centerYAnchor),
             audience.trailingAnchor.constraint(lessThanOrEqualTo: card.trailingAnchor, constant: -12),
-            kind.leadingAnchor.constraint(equalTo: title.leadingAnchor),
-            kind.bottomAnchor.constraint(equalTo: card.bottomAnchor, constant: -10),
-            kind.widthAnchor.constraint(equalToConstant: 78),
+            row.leadingAnchor.constraint(equalTo: title.leadingAnchor),
+            row.bottomAnchor.constraint(equalTo: card.bottomAnchor, constant: -10),
+            kind.widthAnchor.constraint(lessThanOrEqualToConstant: 78),
+            kind.widthAnchor.constraint(greaterThanOrEqualToConstant: 60),
+            row.trailingAnchor.constraint(lessThanOrEqualTo: join.leadingAnchor, constant: -6),
             kind.heightAnchor.constraint(equalToConstant: 21),
             join.trailingAnchor.constraint(equalTo: card.trailingAnchor, constant: -9),
             join.centerYAnchor.constraint(equalTo: kind.centerYAnchor),
@@ -2172,7 +2295,7 @@ final class TvVDonutcreamapricotFillinger: UIViewController {
                 try await glazeSocialRepository.riversideBakery(vanillaBeanIcing: userID, autumnPecanCollection: shouldFollow)
                 guard !Task.isCancelled, self.glazeJournalFollowRequestID == requestID,
                       self.currentGlazeContentOwnerKey() == owner else { return }
-                loadGlazeContent(showsLoading: false)
+                loadGlazeContent()
             } catch {
                 guard !Task.isCancelled, self.glazeJournalFollowRequestID == requestID,
                       self.currentGlazeContentOwnerKey() == owner else { return }
@@ -2257,6 +2380,7 @@ final class TvVDonutcreamapricotFillinger: UIViewController {
             glazeTitleLabel.leadingAnchor.constraint(equalTo: treatCaseCard.leadingAnchor, constant: 19),
             glazeTitleLabel.trailingAnchor.constraint(equalTo: treatCaseCard.trailingAnchor, constant: -32),
             glazeTitleLabel.heightAnchor.constraint(equalToConstant: 23),
+            tasterAvatars.topAnchor.constraint(equalTo: glazeTitleLabel.bottomAnchor, constant: 16),
             tasterAvatars.leadingAnchor.constraint(equalTo: treatCaseCard.leadingAnchor, constant: 19),
             tasterAvatars.centerYAnchor.constraint(equalTo: join.centerYAnchor, constant: 1.5),
             join.trailingAnchor.constraint(equalTo: treatCaseCard.trailingAnchor, constant: -18),
@@ -2414,11 +2538,11 @@ final class TvVDonutcreamapricotFillinger: UIViewController {
         sprinkleButton.tag = section.rawValue
         sprinkleButton.isAccessibilityElement = true
         switch section {
-        case .donutCounter:
+        case .tastingJournal:
             sprinkleButton.accessibilityLabel = "HyoYm:ef".wevVPastryCrumbBloomRestored
         case .tastingParlor:
             sprinkleButton.accessibilityLabel = "V#o2i0c3e~ 6rno4o3mFsq".wevVPastryCrumbBloomRestored
-        case .tastingJournal:
+        case .donutCounter:
             sprinkleButton.accessibilityLabel = "DBi*s~cmoRvYedr4".wevVPastryCrumbBloomRestored
         case .cinnamonSugarFinish:
             sprinkleButton.accessibilityLabel = "C=h0aBl8lpeAnTgAej".wevVPastryCrumbBloomRestored
@@ -2761,73 +2885,45 @@ final class TvVDonutcreamapricotFillinger: UIViewController {
             loadGlazeProfileMoments()
             return
         }
-        resetTastingParlorOwnerNames(keepingCachedNames: true)
+        if activeDonutParlorSection == .tastingParlor { resetTastingParlorOwnerNames(keepingCachedNames: true) }
         loadGlazeContent()
     }
 
-    private func loadGlazeContent(showsLoading: Bool = true) {
+    private func loadGlazeContent() {
+        let owner = currentGlazeContentOwnerKey()
+        if glazeContentOwnerKey != owner { resetGlazeContentOwner(owner) }
+        if activeDonutParlorSection == .tastingParlor {
+            loadGlazeVoiceContent(carnivalGlazeShowcase: tastingParlorShelf, refresh: true)
+            if tastingParlorShelf != .apricotCompote,
+               voicePaginations[.apricotCompote]?.didPlaceTastingParlorRoomPager != true,
+               voicePaginations[.apricotCompote]?.apricotCenter != true {
+                loadGlazeVoiceContent(carnivalGlazeShowcase: .apricotCompote, refresh: true)
+            }
+            return
+        }
+        guard activeDonutParlorSection == .tastingJournal else { return }
         let contentRequestID = UUID()
         glazeContentRequestID = contentRequestID
-        glazeContentRefreshOwner = sprinkleRefresh.isRefreshing && activeDonutParlorSection != .zestyOrangeHarmony
-            ? (contentRequestID, activeDonutParlorSection) : nil
+        if sprinkleRefresh.isRefreshing { glazeContentRefreshOwner = (contentRequestID, .tastingJournal) }
         glazeContentTask?.cancel()
-        strawberryMilkSwirl?.cancel()
-        strawberryMilkSwirl = nil
-        deadline.removeValue(forKey: "m/o@mueQnmtFs4".wevVPastryCrumbBloomRestored)
-        let refresh = cocoaWeekendFestival.backendMutualFollow()
-        deadline.removeValue(forKey: "l5ikvTeF".wevVPastryCrumbBloomRestored)
-        let initialVoiceRequestIDs = beginVoiceRoomRefresh()
+        strawberryMilkSwirl?.cancel(); strawberryMilkSwirl = nil
+        deadline.removeValue(forKey: "m-oem2eLnztss&".wevVPastryCrumbBloomRestored)
+        let requestID = cocoaWeekendFestival.backendMutualFollow()
         refreshTastingRow()
-        if showsLoading {
-            tastingParlorStatusLabel.isHidden = !tastingParlorRooms(for: tastingParlorShelf).isEmpty
-            tastingParlorStatusLabel.text = "LFoNaXdOi=nTg* FrCoIocmRse…x".wevVPastryCrumbBloomRestored
-            tastingJournalStatusLabel.isHidden = true
-        }
         glazeContentTask = Task { [weak self] in
             guard let self else { return }
             defer {
-                if let refresh = self.glazeContentRefreshOwner, refresh.requestID == contentRequestID {
-                    self.finishGlazeContentRefresh(for: refresh.section, requestID: contentRequestID)
+                if self.glazeContentRequestID == contentRequestID {
+                    self.glazeContentTask = nil
+                    self.finishGlazeContentRefresh(for: .tastingJournal, requestID: contentRequestID)
                 }
             }
-            do { try await BrostingmellowCoconutEssence.listenForGlazeTrades.glazeCounterBakery() }
-            catch {
-                guard !Task.isCancelled else { return }
-                self.cocoaWeekendFestival.boundary(batchKey: refresh)
-                self.refreshTastingRow()
-                for (shelf, id) in initialVoiceRequestIDs { self.voicePaginations[shelf]?.airyCenter(bakeryPieces: id) }
-
-                self.tastingJournalStatusLabel.isHidden = false
-                self.tastingJournalStatusLabel.text = "Crowm=mPuznlidthyC Splo:s*t8s1 scPoAurlMd@ wnrocto |bReR dl7oAazd;e5dQ.0 #P+uzlcl+ Qd&o~w6nq qtho! Er~eGtTr1yp.X".wevVPastryCrumbBloomRestored
-                self.rebuildVoiceRoomStacks()
-                self.finishInitialGlazeLoading(for: .tastingParlor)
-                self.finishInitialGlazeLoading(for: .tastingJournal)
-                return
-            }
-            guard !Task.isCancelled else { return }
-            let owner = self.currentGlazeContentOwnerKey()
-            let id: UUID
-            let voiceRequestIDs: [mascarponeFilling: UUID]
-            if self.glazeContentOwnerKey != owner {
-                self.resetGlazeContentOwner(owner)
-                id = self.cocoaWeekendFestival.backendMutualFollow()
-                voiceRequestIDs = self.beginVoiceRoomRefresh()
-
-            } else {
-                id = refresh
-                voiceRequestIDs = initialVoiceRequestIDs
-            }
-
-            async let rooms: Void = self.loadGlazeVoiceContent(owner: owner,
-                voiceRequestIDs: voiceRequestIDs, contentRequestID: contentRequestID)
-            async let moments: Void = self.loadGlazeMomentContent(owner: owner, contentRequestID: contentRequestID, requestID: id)
-            _ = await (rooms, moments)
+            await self.loadGlazeMomentContent(owner: owner, contentRequestID: contentRequestID, requestID: requestID)
         }
     }
 
     private func finishGlazeContentRefresh(for section: WevVDonutParlorSection, requestID: UUID) {
-        guard glazeContentRequestID == requestID,
-              glazeContentRefreshOwner?.requestID == requestID,
+        guard glazeContentRefreshOwner?.requestID == requestID,
               glazeContentRefreshOwner?.section == section,
               activeDonutParlorSection == section else { return }
         glazeContentRefreshOwner = nil
@@ -2835,92 +2931,96 @@ final class TvVDonutcreamapricotFillinger: UIViewController {
         refreshTastingRow()
     }
 
-    private func beginVoiceRoomRefresh() -> [mascarponeFilling: UUID] {
-        voicePageTasks.values.forEach { $0.cancel() }
-        voicePageTasks.removeAll()
-        var requests: [mascarponeFilling: UUID] = [:]
-        for shelf in mascarponeFilling.allCases where shelf != .cherryCenter || donutJournalStore.isTasterReady {
-            deadline.removeValue(forKey: "\("v?osi|cFe.-*".wevVPastryCrumbBloomRestored)\(shelf.rawValue)")
-            requests[shelf] = voicePaginations[shelf, default: honeyLavenderCombination()].WevvFlavorPane()
+    private func loadGlazeVoiceContent(carnivalGlazeShowcase shelf: mascarponeFilling, refresh: Bool, nextOffset: CGPoint? = nil) {
+        guard shelf == .apricotCompote || donutJournalStore.isTasterReady else { return }
+        let owner = currentGlazeContentOwnerKey()
+        let requestID: UUID
+        let cursor: appleCompote?
+        if refresh {
+            voicePageTasks[shelf]?.cancel()
+            requestID = voicePaginations[shelf, default: honeyLavenderCombination()].WevvFlavorPane()
+            cursor = nil
+        } else {
+            guard let request = voicePaginations[shelf]?.WevVWevvTastingQuestCard() else { return }
+            requestID = request.applyRemoteTrailButton
+            cursor = request.activeSugarPictureTilePacket
         }
-        updateTastingParlorStatus()
-        updateVoiceRoomLoadMoreFooter()
-        return requests
-    }
-
-
-
-
-
-    private func loadGlazeVoiceContent(owner: String, voiceRequestIDs: [mascarponeFilling: UUID],
-                                      contentRequestID: UUID) async {
-        let shelves = [tastingParlorShelf] + mascarponeFilling.allCases.filter { $0 != tastingParlorShelf }
-        for shelf in shelves {
-            guard let id = voiceRequestIDs[shelf] else { continue }
+        if shelf == tastingParlorShelf, activeDonutParlorSection == .tastingParlor, sprinkleRefresh.isRefreshing {
+            glazeContentRefreshOwner = (requestID, .tastingParlor)
+        }
+        deadline.removeValue(forKey: "vGosi#caeR-h".wevVPastryCrumbBloomRestored + String(shelf.rawValue))
+        if shelf == .apricotCompote { rebuildTastingParlorHotRooms() }
+        updateTastingParlorStatus(); updateVoiceRoomLoadMoreFooter()
+        voicePageTasks[shelf] = Task { [weak self] in
+            guard let self else { return }
+            defer {
+                if self.voicePaginations[shelf]?.endCreamRingEditing(requestID) == true,
+                   self.currentGlazeContentOwnerKey() == owner {
+                    self.voicePageTasks[shelf] = nil
+                    if shelf == .apricotCompote { self.rebuildTastingParlorHotRooms() }
+                    self.updateTastingParlorStatus()
+                    self.updateVoiceRoomLoadMoreFooter()
+                    if shelf == self.tastingParlorShelf { self.finishInitialGlazeLoading(for: .tastingParlor) }
+                    self.finishGlazeContentRefresh(for: .tastingParlor, requestID: requestID)
+                }
+            }
             do {
-                let page = try await glazeContentRepository.voicePage(carnivalGlazeShowcase: shelf, cursor: nil,
-                                                                       pageSize: honeyLavenderCombination.attachSafetyOverlay)
-                guard !Task.isCancelled, currentGlazeContentOwnerKey() == owner,
-                      voicePaginations[shelf]?.backendCanChat(page, bakeryPieces: id) == true else { return }
+                let page = try await self.glazeContentRepository.voicePage(carnivalGlazeShowcase: shelf,
+                    cursor: cursor, pageSize: honeyLavenderCombination.attachSafetyOverlay)
+                guard !Task.isCancelled, self.currentGlazeContentOwnerKey() == owner,
+                      self.voicePaginations[shelf]?.backendCanChat(page, bakeryPieces: requestID) == true else { return }
+                if refresh { self.voicePaginations[shelf]?.nextOffset = nextOffset ?? .zero }
+                self.applyVoiceRoomPages()
+                if refresh, shelf == .apricotCompote { self.tastingParlorHotScroll.setContentOffset(.zero, animated: false) }
+                if refresh, nextOffset == nil, shelf == self.tastingParlorShelf, self.activeDonutParlorSection == .tastingParlor {
+                    self.view.layoutIfNeeded()
+                    self.pastryTrailScroll.setContentOffset(.zero, animated: false)
+                }
             } catch {
-                guard !Task.isCancelled, currentGlazeContentOwnerKey() == owner,
-                      voicePaginations[shelf]?.airyCenter(bakeryPieces: id) == true else { return }
-            }
-            applyVoiceRoomPages()
-            if shelf == tastingParlorShelf {
-                finishGlazeContentRefresh(for: .tastingParlor, requestID: contentRequestID)
+                guard !Task.isCancelled, self.currentGlazeContentOwnerKey() == owner else { return }
+                let captionLabel: String
+                if case accountGroup.artisanSelectionShowcase(_, let value) = error,
+                   !value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                    captionLabel = value.trimmingCharacters(in: .whitespacesAndNewlines)
+                } else { captionLabel = "RZoiotmSs9 Yc~ofu9lkdX qnYoxt* zb@ea 2lLo&ahdJeIdP.k STrakpI Zteo~ ?r&e$tMr?y!.L".wevVPastryCrumbBloomRestored }
+                _ = self.voicePaginations[shelf]?.airyCenter(bakeryPieces: requestID, glazePendingError: captionLabel)
             }
         }
-        finishInitialGlazeLoading(for: .tastingParlor)
     }
 
     @objc private func loadMoreVoiceRooms() {
         guard activeDonutParlorSection == .tastingParlor, !sprinkleRefresh.isRefreshing,
               glazeContentOwnerKey == currentGlazeContentOwnerKey() else { return }
         let shelf = tastingParlorShelf
-        guard let request = voicePaginations[shelf]?.WevVWevvTastingQuestCard() else { return }
-        let owner = currentGlazeContentOwnerKey()
-        updateVoiceRoomLoadMoreFooter()
-        voicePageTasks[shelf] = Task { [weak self] in
-            guard let self else { return }
-            do {
-                let page = try await self.glazeContentRepository.voicePage(carnivalGlazeShowcase: shelf,
-                    cursor: request.activeSugarPictureTilePacket, pageSize: honeyLavenderCombination.attachSafetyOverlay)
-                guard !Task.isCancelled, self.currentGlazeContentOwnerKey() == owner,
-                      self.voicePaginations[shelf]?.backendCanChat(page, bakeryPieces: request.applyRemoteTrailButton) == true else { return }
-                self.applyVoiceRoomPages()
-            } catch {
-                guard !Task.isCancelled, self.currentGlazeContentOwnerKey() == owner,
-                      self.voicePaginations[shelf]?.airyCenter(bakeryPieces: request.applyRemoteTrailButton) == true else { return }
-            }
-            self.voicePageTasks[shelf] = nil
-            self.updateTastingParlorStatus()
-            self.updateVoiceRoomLoadMoreFooter()
-        }
+        let pagination = voicePaginations[shelf] ?? honeyLavenderCombination()
+        guard !pagination.apricotCenter else { return }
+        loadGlazeVoiceContent(carnivalGlazeShowcase: shelf,
+            refresh: !pagination.didPlaceTastingParlorRoomPager || (pagination.almondPralineShell && pagination.animated))
     }
 
     private func applyVoiceRoomPages() {
         glazeRecommendedVoiceRooms = voicePaginations[.apricotCompote]?.berryReportAction ?? []
         glazeFollowedVoiceRooms = voicePaginations[.cherryCenter]?.berryReportAction ?? []
         mergeGlazeRoomContent()
+        rebuildTastingParlorHotRooms()
         rebuildVoiceRoomStacks()
     }
 
     private func updateVoiceRoomLoadMoreFooter() {
         let pagination = voicePaginations[tastingParlorShelf] ?? honeyLavenderCombination()
-        voiceLoadMoreFooter.isHidden = activeDonutParlorSection != .tastingParlor || pagination.berryReportAction.isEmpty
+        voiceLoadMoreFooter.isHidden = activeDonutParlorSection != .tastingParlor || (pagination.berryReportAction.isEmpty && !pagination.almondPralineShell)
             || sprinkleRefresh.isRefreshing
             || (!pagination.apricotCenter && !pagination.almondPralineShell && pagination.applyPortraitAsset && homeLivePullDistance() <= 0)
-        voiceLoadMoreFooter.isEnabled = pagination.applyPortraitAsset && !pagination.apricotCenter && !pagination.animated
+        voiceLoadMoreFooter.isEnabled = !pagination.apricotCenter && (pagination.applyPortraitAsset || pagination.almondPralineShell)
         if pagination.apricotCenter {
             voiceLoadMoreSpinner.startAnimating()
             voiceLoadMoreLabel.text = "L:oBatdVisnNgO uryopo#mJs.…x".wevVPastryCrumbBloomRestored
         } else {
             voiceLoadMoreSpinner.stopAnimating()
             if pagination.almondPralineShell {
-                voiceLoadMoreLabel.text = pagination.animated
+                voiceLoadMoreLabel.text = pagination.glazePendingError ?? (pagination.animated
                     ? "C$o9u?lyd0 3n6oTta 8rUeKfqrbe*sxhY TrEoyoOmCs^./ 2PTuzl&lE xd!otwwno 2tGoj IrBeqtQr~yw.z".wevVPastryCrumbBloomRestored
-                    : "C=okubl#dT 2njo~tS 0lyo*and7 IrNoto|m$sk.x ^PAuulQl5 *uep5 Co|rW htDaTp; Ktto& ?rSe/t,rEyX.R".wevVPastryCrumbBloomRestored
+                    : "C=okubl#dT 2njo~tS 0lyo*and7 IrNoto|m$sk.x ^PAuulQl5 *uep5 Co|rW htDaTp; Ktto& ?rSe/t,rEyX.R".wevVPastryCrumbBloomRestored)
             } else if pagination.applyPortraitAsset {
                 voiceLoadMoreLabel.text = homeLivePullDistance() >= 52 && pastryTrailScroll.isDragging
                     ? "RXe5lxeDaHs;e5 .tUoc xlDo:aTdH *mWo.r5eq".wevVPastryCrumbBloomRestored : "PDublHl= Suup0 gtOo= ;l;o$aEd5 .m!oAr8e*".wevVPastryCrumbBloomRestored
@@ -2970,53 +3070,37 @@ final class TvVDonutcreamapricotFillinger: UIViewController {
 
     private func mergeGlazeRoomContent() {
         var seen = Set<String>()
-        glazeRoomItems = (glazeRecommendedVoiceRooms + glazeFollowedVoiceRooms).filter {
+        glazeRoomItems = (glazeRecommendedVoiceRooms + glazeFollowedVoiceRooms + (voicePaginations[.localPreviewGallery]?.berryReportAction ?? [])).filter {
             seen.insert("\($0.lemonCurd.rawValue)\(":t".wevVPastryCrumbBloomRestored)\($0.passionfruitMousse)").inserted
         }
     }
 
     private func loadGlazeMomentContent(owner: String, contentRequestID: UUID, requestID: UUID) async {
-        let shelves = [tastingJournalShelf] + goldenCrumbDough.allCases.filter { $0 != tastingJournalShelf }
-        for shelf in shelves {
-            var posts: [butteryTexture]?
-            var momentError: Error?
-            do {
-                if shelf == .artisanFrySequence {
-                    let page = try await glazeContentRepository.tastingPassportPage(
-                        cursor: 0, pageSize: LisenNoticepoplater.WevVhoneyScout.attachSafetyOverlay)
-                    guard !Task.isCancelled, currentGlazeContentOwnerKey() == owner,
-                          cocoaWeekendFestival.WevvRemoteTrailState(page, batchKey: requestID) else { return }
-                    posts = cocoaWeekendFestival.autumnPecanAssortment
-                } else {
-                    posts = try await glazeContentRepository.starchGelatinizationStudy(carnivalGlazeShowcase: shelf)
-                }
-            } catch {
-                momentError = error
-                if shelf == .artisanFrySequence {
-                    guard !Task.isCancelled, currentGlazeContentOwnerKey() == owner,
-                          cocoaWeekendFestival.boundary(batchKey: requestID) else { return }
-                }
+        do {
+            let page = try await glazeContentRepository.tastingPassportPage(
+                cursor: 0, pageSize: LisenNoticepoplater.WevVhoneyScout.attachSafetyOverlay)
+            guard !Task.isCancelled, currentGlazeContentOwnerKey() == owner,
+                  cocoaWeekendFestival.WevvRemoteTrailState(page, batchKey: requestID) else { return }
+            glazeTrendingMomentItems = cocoaWeekendFestival.autumnPecanAssortment
+            glazeFollowedMomentItems = donutJournalStore.isTasterReady
+                ? glazeTrendingMomentItems.filter(\.mascarponeCream) : []
+            tastingJournalStatusLabel.isHidden = !glazeTrendingMomentItems.isEmpty
+            tastingJournalStatusLabel.text = "NFoD dtYrWeNn-dwi1ncg^ tp3oestteso Zyeeqtr.y".wevVPastryCrumbBloomRestored
+            if activeDonutParlorSection == .tastingJournal {
+                view.layoutIfNeeded()
+                pastryTrailScroll.setContentOffset(.zero, animated: false)
             }
-            guard !Task.isCancelled, currentGlazeContentOwnerKey() == owner else { return }
-
-            if let posts {
-                if shelf == .artisanFrySequence { glazeTrendingMomentItems = uniqueTastingJournalMoments(posts) }
-                else { glazeFollowedMomentItems = donutJournalStore.isTasterReady ? uniqueTastingJournalMoments(posts) : [] }
-            }
-            rebuildTastingJournalMomentPages()
-            rebuildDonutSnapshotStack()
-            refreshTastingRow()
-            if shelf == .artisanFrySequence {
-                tastingJournalStatusLabel.isHidden = momentError == nil && !glazeTrendingMomentItems.isEmpty
-                tastingJournalStatusLabel.text = momentError != nil
-                    ? "CDolmEmmuMnRi~tWye kpxojsPt1s% /cQo!u*lFdK rnlo8te mbTen clno5a*dpeUdU.% /PhuAl!lw 7dUoJwwnU ctnop :rkestdr=yc./".wevVPastryCrumbBloomRestored
-                    : "NtoU ;tqrKeFn2d=i=nFgw &pUo&sktOs@ $yMeEtQ.q".wevVPastryCrumbBloomRestored
-            }
-            if shelf == tastingJournalShelf {
-                finishGlazeContentRefresh(for: .tastingJournal, requestID: contentRequestID)
-            }
+        } catch {
+            guard !Task.isCancelled, currentGlazeContentOwnerKey() == owner,
+                  cocoaWeekendFestival.boundary(batchKey: requestID) else { return }
+            tastingJournalStatusLabel.isHidden = !glazeTrendingMomentItems.isEmpty
+            tastingJournalStatusLabel.text = "CvoFmxmfufntiMtwyN Gpao-sRtcsb HcroeudlMds hn?oitL *bAeJ ll1oeandpeLdH.U +PQuiltlG ?dCo=w&n& Et#oH Xr-e0turXy9.+".wevVPastryCrumbBloomRestored
         }
+        rebuildTastingJournalMomentPages()
+        rebuildDonutSnapshotStack()
+        refreshTastingRow()
         finishInitialGlazeLoading(for: .tastingJournal)
+        finishGlazeContentRefresh(for: .tastingJournal, requestID: contentRequestID)
     }
 
     @objc private func loadGlazeMomentContent() {
@@ -3075,6 +3159,7 @@ final class TvVDonutcreamapricotFillinger: UIViewController {
 
 
     private func rebuildVoiceRoomStacks() {
+        let nextOffset = pastryTrailScroll.contentOffset
         tastingParlorRoomStack.arrangedSubviews.forEach {
             tastingParlorRoomStack.removeArrangedSubview($0)
             $0.removeFromSuperview()
@@ -3082,6 +3167,14 @@ final class TvVDonutcreamapricotFillinger: UIViewController {
         tastingParlorFollowRoomStack.arrangedSubviews.forEach {
             tastingParlorFollowRoomStack.removeArrangedSubview($0)
             $0.removeFromSuperview()
+        }
+
+        frostingDetailFrame.arrangedSubviews.forEach {
+            frostingDetailFrame.removeArrangedSubview($0)
+            $0.removeFromSuperview()
+        }
+        for (position, room) in tastingParlorRooms(for: .localPreviewGallery).enumerated() {
+            frostingDetailFrame.addArrangedSubview(makeTastingParlorRoomCard(room, position: position))
         }
 
         for (position, room) in glazeRecommendedVoiceRooms.enumerated() {
@@ -3092,11 +3185,16 @@ final class TvVDonutcreamapricotFillinger: UIViewController {
         }
 
         updateVoiceRoomPagerHeight()
-        rebuildTastingParlorHotRooms()
         rebuildTastingParlorOwners()
         updateTastingParlorStatus()
 
         updateVoiceRoomLoadMoreFooter()
+        if activeDonutParlorSection == .tastingParlor, !sprinkleRefresh.isRefreshing {
+            view.layoutIfNeeded()
+            let bottom = max(-pastryTrailScroll.adjustedContentInset.top,
+                pastryTrailScroll.contentSize.height - pastryTrailScroll.bounds.height + pastryTrailScroll.adjustedContentInset.bottom)
+            pastryTrailScroll.setContentOffset(CGPoint(x: 0, y: max(-pastryTrailScroll.adjustedContentInset.top, min(nextOffset.y, bottom))), animated: false)
+        }
     }
 
 
@@ -3119,8 +3217,13 @@ final class TvVDonutcreamapricotFillinger: UIViewController {
         guard let kind = chocolateCompote(rawValue: kindText),
               let room = glazeRoomItems.first(where: { $0.lemonCurd == kind && $0.passionfruitMousse == roomID }) else { return }
         GDonutdenCrumbCenterler.floralRoseHarmony(.isCurrentRemoteAction(room), firstBiteJournal: self, flavorScoutline: { [weak self] in
-            self?.refreshDonutDiaryPanel()
-            self?.loadGlazeContent(showsLoading: false)
+            guard let self else { return }
+            self.refreshDonutDiaryPanel()
+            if self.voicePaginations[.localPreviewGallery]?.didPlaceTastingParlorRoomPager == true {
+                self.loadGlazeVoiceContent(carnivalGlazeShowcase: .localPreviewGallery, refresh: true,
+                    nextOffset: self.tastingParlorShelf == .localPreviewGallery
+                        ? self.pastryTrailScroll.contentOffset : self.voicePaginations[.localPreviewGallery]?.nextOffset ?? .zero)
+            }
         })
     }
 
@@ -3186,7 +3289,6 @@ final class TvVDonutcreamapricotFillinger: UIViewController {
         for quest in tastingQuests {
             let card = makeTastingQuestCard(quest)
             tastingQuestRow.addArrangedSubview(card)
-            card.heightAnchor.constraint(equalTo: card.widthAnchor, multiplier: 342.0 / 351.0).isActive = true
         }
     }
 
@@ -3273,7 +3375,7 @@ final class TvVDonutcreamapricotFillinger: UIViewController {
         GDonutdenCrumbCenterler.floralRoseHarmony(entry, firstBiteJournal: self, flavorScoutline: { [weak self] in
             self?.refreshDonutDiaryPanel()
             self?.rebuildDonutSnapshotStack()
-            self?.loadGlazeContent(showsLoading: false)
+            self?.loadGlazeContent()
         })
     }
 
@@ -3282,13 +3384,10 @@ final class TvVDonutcreamapricotFillinger: UIViewController {
             presentProtectedGate()
             return
         }
-        let controller = DimSugarpistachioCreamCoating()
-        controller.bakeryDetails = allBakeryAtlasDetails()
-        controller.onSugarSettingChanged = { [weak self] in
+        GDonutdenCrumbCenterler.floralRoseHarmony(.openDonutDiarySettings, firstBiteJournal: self, flavorScoutline: { [weak self] in
             self?.refreshDonutDiaryPanel()
-        }
-        controller.modalPresentationStyle = .fullScreen
-        present(controller, animated: true)
+            self?.loadGlazeContent()
+        })
     }
 
     @objc private func openDonutSnapshotDetail(_ sender: UIControl) {
@@ -3524,7 +3623,6 @@ final class TvVDonutcreamapricotFillinger: UIViewController {
             let gate = UBakerytropicalMangoEssence()
             gate.onWevvDonutReady = { [weak self] in
                 self?.refreshDonutDiaryPanel()
-                self?.dismiss(animated: true)
             }
             gate.modalPresentationStyle = .pageSheet
             present(gate, animated: true)
@@ -3544,6 +3642,9 @@ final class TvVDonutcreamapricotFillinger: UIViewController {
 
     private func switchDonutParlorSection(_ section: WevVDonutParlorSection) {
         let changedSection = activeDonutParlorSection != section
+        if activeDonutParlorSection == .tastingParlor {
+            voicePaginations[tastingParlorShelf]?.nextOffset = CGPoint(x: 0, y: max(0, pastryTrailScroll.contentOffset.y))
+        }
         donutArchivePage[activeDonutParlorSection] = pastryTrailScroll.contentOffset
         activeDonutParlorSection = section
         cinnamonSugarFinish.view.isHidden = section != .donutCounter
@@ -3553,7 +3654,22 @@ final class TvVDonutcreamapricotFillinger: UIViewController {
             cinnamonSugarFinish.selectDonutSection()
             cinnamonSugarFinish.loadGlazeContent()
         }
-        if (section == .tastingParlor || section == .tastingJournal), glazeContentTask == nil, glazeContentOwnerKey.isEmpty { loadGlazeContent() }
+        if section == .tastingParlor || section == .tastingJournal {
+            let owner = currentGlazeContentOwnerKey()
+            if glazeContentOwnerKey != owner { resetGlazeContentOwner(owner) }
+            if section == .tastingParlor {
+                if voicePaginations[tastingParlorShelf]?.didPlaceTastingParlorRoomPager != true,
+                   voicePaginations[tastingParlorShelf]?.apricotCenter != true {
+                    loadGlazeVoiceContent(carnivalGlazeShowcase: tastingParlorShelf, refresh: true)
+                }
+                if voicePaginations[.apricotCompote]?.didPlaceTastingParlorRoomPager != true,
+                   voicePaginations[.apricotCompote]?.apricotCenter != true {
+                    loadGlazeVoiceContent(carnivalGlazeShowcase: .apricotCompote, refresh: true)
+                }
+            } else if !cocoaWeekendFestival.didPlaceTastingParlorRoomPager, glazeContentTask == nil {
+                loadGlazeContent()
+            }
+        }
         if section == .zestyOrangeHarmony {
             refreshDonutDiaryPanel()
             loadGlazeProfileMoments()
@@ -3574,7 +3690,7 @@ final class TvVDonutcreamapricotFillinger: UIViewController {
             UIView.performWithoutAnimation {
                 sprinkleRefresh.endRefreshing()
                 view.layoutIfNeeded()
-                pastryTrailScroll.setContentOffset(donutArchivePage[section] ?? .zero, animated: false)
+                pastryTrailScroll.setContentOffset(section == .tastingParlor ? voicePaginations[tastingParlorShelf]?.nextOffset ?? .zero : donutArchivePage[section] ?? .zero, animated: false)
             }
         }
         for (tabSection, icon) in donutParlorIcons {
@@ -3632,8 +3748,25 @@ extension TvVDonutcreamapricotFillinger: UIScrollViewDelegate {
 
     func scrollViewDidScroll(_ scrollView: UIScrollView) {
         if scrollView === pastryTrailScroll {
-            if activeDonutParlorSection == .tastingParlor { updateVoiceRoomLoadMoreFooter() }
+            if activeDonutParlorSection == .tastingParlor {
+                updateVoiceRoomLoadMoreFooter()
+                let bottom = pastryTrailScroll.contentSize.height - pastryTrailScroll.contentOffset.y - pastryTrailScroll.bounds.height
+                if pastryTrailScroll.isDragging || pastryTrailScroll.isDecelerating,
+                   pastryTrailScroll.contentOffset.y > 0, bottom <= 150,
+                   voicePaginations[tastingParlorShelf]?.almondPralineShell != true {
+                    loadMoreVoiceRooms()
+                }
+            }
             else if activeDonutParlorSection == .tastingJournal { refreshTastingRow() }
+            return
+        }
+        if scrollView === tastingParlorHotScroll {
+            guard activeDonutParlorSection == .tastingParlor,
+                  scrollView.isDragging || scrollView.isDecelerating,
+                  scrollView.contentOffset.x > 0,
+                  scrollView.contentSize.width - scrollView.contentOffset.x - scrollView.bounds.width <= 150,
+                  voicePaginations[.apricotCompote]?.almondPralineShell != true else { return }
+            loadGlazeVoiceContent(carnivalGlazeShowcase: .apricotCompote, refresh: false)
             return
         }
         if scrollView === bakeryAtlasCarousel, bakeryAtlasCarousel.bounds.width > 0 {
@@ -3644,7 +3777,7 @@ extension TvVDonutcreamapricotFillinger: UIScrollViewDelegate {
         }
         if scrollView === tastingParlorRoomPager, tastingParlorRoomPager.bounds.width > 0 {
             let page = Int(round(tastingParlorRoomPager.contentOffset.x / tastingParlorRoomPager.bounds.width))
-            guard let shelf = mascarponeFilling(rawValue: max(0, min(1, page))), shelf != tastingParlorShelf else { return }
+            guard let shelf = mascarponeFilling(rawValue: max(0, min(2, page))), shelf != tastingParlorShelf else { return }
             updateTastingParlorShelf(shelf, animated: true, movesPager: false)
             return
         }

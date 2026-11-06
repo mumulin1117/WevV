@@ -160,13 +160,17 @@ final class LmnTasterCardController: UIViewController, UICollectionViewDataSourc
         }
         required init?(coder: NSCoder) { nil }
     }
-    private var tastingParlorRoomPages: [Int] { voicePaginations[activeDonutParlorSection].tastingParlorRoomPages(carnivalGlazeShowcase: activeDonutParlorSection) }
     func selectDonutSection() { switchDonutParlorSection(1) }
     var onWevvDonutReady: (() -> Void)?
     var flavorScoutline: ((WevVchosenTiles) -> Void)?
     private let glazeContentRepository = bakerChoiceJournal()
-    private let pastryTrailScroll = UICollectionView(frame: .zero, collectionViewLayout: UICollectionViewFlowLayout())
-    private let sprinkleRefresh = UIRefreshControl()
+    private let tastingParlorRoomPager = UIScrollView()
+    private let tastingParlorRoomPages = UIStackView()
+    private let tastingJournalMomentPages = (0...3).map { _ in UICollectionView(frame: .zero, collectionViewLayout: UICollectionViewFlowLayout()) }
+    private let tastingParlorRoomStack = (0...3).map { _ in UIRefreshControl() }
+    private var pastryTrailScroll: UICollectionView { tastingJournalMomentPages[activeDonutParlorSection] }
+    private var sprinkleRefresh: UIRefreshControl { tastingParlorRoomStack[activeDonutParlorSection] }
+    private var donutArchivePage = CGSize.zero
     private let homePinnedHeader = UIStackView()
     private let tastingQuestRow = UIStackView()
     private let bakeryAtlasCarousel = UIScrollView()
@@ -196,6 +200,16 @@ final class LmnTasterCardController: UIViewController, UICollectionViewDataSourc
         NotificationCenter.default.addObserver(self, selector: #selector(refreshGlazeServerProfile), name: .bakeryTrailMap, object: nil)
         loadGlazeContent()
     }
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+        guard tastingParlorRoomPager.bounds.size != donutArchivePage, tastingParlorRoomPager.bounds.width > 0 else { return }
+        let changedShelf = tastingParlorRoomPager.bounds.width != donutArchivePage.width
+        donutArchivePage = tastingParlorRoomPager.bounds.size
+        tastingJournalMomentPages.forEach { $0.collectionViewLayout.invalidateLayout() }
+        if changedShelf {
+            tastingParlorRoomPager.setContentOffset(CGPoint(x: CGFloat(activeDonutParlorSection) * tastingParlorRoomPager.bounds.width, y: 0), animated: false)
+        }
+    }
     deinit { voicePageTasks.values.forEach { $0.cancel() }; glazeContentTask?.cancel(); glazeOwnerNameTasks.values.forEach { $0.cancel() }; bakeryAtlasTimer?.cancel(); NotificationCenter.default.removeObserver(self) }
     func loadGlazeContent() {
         guard isViewLoaded else { return }
@@ -219,8 +233,9 @@ final class LmnTasterCardController: UIViewController, UICollectionViewDataSourc
         didPlaceTastingParlorRoomPager = false
         glazeContentOwnerKey = currentGlazeContentOwnerKey()
         if !WevVGlazeSessionStore.shared.isTasterReady && activeDonutParlorSection == 3 { activeDonutParlorSection = 1 }
-        sprinkleRefresh.endRefreshing()
-        pastryTrailScroll.setContentOffset(.zero, animated: false)
+        tastingParlorRoomStack.forEach { $0.endRefreshing() }
+        tastingJournalMomentPages.forEach { $0.reloadData(); $0.setContentOffset(.zero, animated: false) }
+        tastingParlorRoomPager.setContentOffset(CGPoint(x: CGFloat(activeDonutParlorSection) * tastingParlorRoomPager.bounds.width, y: 0), animated: false)
         refreshTastingRow()
     }
     private func buildTopDonutBar() {
@@ -258,28 +273,80 @@ final class LmnTasterCardController: UIViewController, UICollectionViewDataSourc
         button.addAction(UIAction { _ in action() }, for: .touchUpInside); return button
     }
     private func buildPastryTrailScroll() {
-        pastryTrailScroll.translatesAutoresizingMaskIntoConstraints = false; pastryTrailScroll.backgroundColor = .clear
-        pastryTrailScroll.delegate = self; pastryTrailScroll.dataSource = self; pastryTrailScroll.alwaysBounceVertical = true; pastryTrailScroll.showsVerticalScrollIndicator = false
-        pastryTrailScroll.register(buildTastingQuestBand.self, forCellWithReuseIdentifier: "bzuIiFlldHTJaQsKtuignygcQAu4eAsltlBiaonvdr".wevVPastryCrumbBloomRestored)
-        pastryTrailScroll.register(WevVInsetLabel.self, forCellWithReuseIdentifier: "cjaqrJdn".wevVPastryCrumbBloomRestored)
-        pastryTrailScroll.register(flavorNoteStack.self, forSupplementaryViewOfKind: UICollectionView.elementKindSectionFooter, withReuseIdentifier: "fho1oTtzeorT".wevVPastryCrumbBloomRestored)
-        pastryTrailScroll.contentInset.bottom = 16
-        TinGlazePromptStyler.configureGlazeStatusLabel(sprinkleRefresh)
-        sprinkleRefresh.addTarget(self, action: #selector(refreshSprinkleMoments), for: .valueChanged); pastryTrailScroll.refreshControl = sprinkleRefresh
-        view.addSubview(pastryTrailScroll)
-        NSLayoutConstraint.activate([pastryTrailScroll.topAnchor.constraint(equalTo: homePinnedHeader.bottomAnchor, constant: 10), pastryTrailScroll.leadingAnchor.constraint(equalTo: view.leadingAnchor), pastryTrailScroll.trailingAnchor.constraint(equalTo: view.trailingAnchor), pastryTrailScroll.bottomAnchor.constraint(equalTo: view.bottomAnchor)])
-        let firstQuest = UISwipeGestureRecognizer(target: self, action: #selector(selectDonutSection(_:))); firstQuest.direction = .left
-        let secondQuest = UISwipeGestureRecognizer(target: self, action: #selector(selectDonutSection(_:))); secondQuest.direction = .right
-        pastryTrailScroll.addGestureRecognizer(firstQuest); pastryTrailScroll.addGestureRecognizer(secondQuest)
+        tastingParlorRoomPager.translatesAutoresizingMaskIntoConstraints = false
+        tastingParlorRoomPager.isPagingEnabled = true
+        tastingParlorRoomPager.showsHorizontalScrollIndicator = false
+        tastingParlorRoomPager.alwaysBounceHorizontal = true
+        tastingParlorRoomPager.isDirectionalLockEnabled = true
+        tastingParlorRoomPager.contentInsetAdjustmentBehavior = .never
+        tastingParlorRoomPager.delegate = self
+        tastingParlorRoomPages.translatesAutoresizingMaskIntoConstraints = false
+        tastingParlorRoomPages.axis = .horizontal
+        tastingParlorRoomPages.spacing = 0
+        tastingParlorRoomPager.addSubview(tastingParlorRoomPages)
+        view.addSubview(tastingParlorRoomPager)
+        for (index, pastryTrailScroll) in tastingJournalMomentPages.enumerated() {
+            pastryTrailScroll.tag = index
+            pastryTrailScroll.translatesAutoresizingMaskIntoConstraints = false
+            pastryTrailScroll.backgroundColor = .clear
+            pastryTrailScroll.delegate = self
+            pastryTrailScroll.dataSource = self
+            pastryTrailScroll.alwaysBounceVertical = true
+            pastryTrailScroll.isDirectionalLockEnabled = true
+            pastryTrailScroll.contentInsetAdjustmentBehavior = .never
+            pastryTrailScroll.showsVerticalScrollIndicator = false
+            pastryTrailScroll.register(buildTastingQuestBand.self, forCellWithReuseIdentifier: "bzuIiFlldHTJaQsKtuignygcQAu4eAsltlBiaonvdr".wevVPastryCrumbBloomRestored)
+            pastryTrailScroll.register(WevVInsetLabel.self, forCellWithReuseIdentifier: "cjaqrJdn".wevVPastryCrumbBloomRestored)
+            pastryTrailScroll.register(flavorNoteStack.self, forSupplementaryViewOfKind: UICollectionView.elementKindSectionFooter, withReuseIdentifier: "fho1oTtzeorT".wevVPastryCrumbBloomRestored)
+            pastryTrailScroll.contentInset.bottom = 16
+            let sprinkleRefresh = tastingParlorRoomStack[index]
+            TinGlazePromptStyler.configureGlazeStatusLabel(sprinkleRefresh)
+            sprinkleRefresh.addTarget(self, action: #selector(refreshSprinkleMoments(_:)), for: .valueChanged)
+            pastryTrailScroll.refreshControl = sprinkleRefresh
+            tastingParlorRoomPages.addArrangedSubview(pastryTrailScroll)
+            NSLayoutConstraint.activate([
+                pastryTrailScroll.widthAnchor.constraint(equalTo: tastingParlorRoomPager.frameLayoutGuide.widthAnchor),
+                pastryTrailScroll.heightAnchor.constraint(equalTo: tastingParlorRoomPager.frameLayoutGuide.heightAnchor)
+            ])
+        }
+        NSLayoutConstraint.activate([
+            tastingParlorRoomPager.topAnchor.constraint(equalTo: homePinnedHeader.bottomAnchor, constant: 10),
+            tastingParlorRoomPager.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            tastingParlorRoomPager.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            tastingParlorRoomPager.bottomAnchor.constraint(equalTo: view.bottomAnchor),
+            tastingParlorRoomPages.topAnchor.constraint(equalTo: tastingParlorRoomPager.contentLayoutGuide.topAnchor),
+            tastingParlorRoomPages.leadingAnchor.constraint(equalTo: tastingParlorRoomPager.contentLayoutGuide.leadingAnchor),
+            tastingParlorRoomPages.trailingAnchor.constraint(equalTo: tastingParlorRoomPager.contentLayoutGuide.trailingAnchor),
+            tastingParlorRoomPages.bottomAnchor.constraint(equalTo: tastingParlorRoomPager.contentLayoutGuide.bottomAnchor),
+            tastingParlorRoomPages.heightAnchor.constraint(equalTo: tastingParlorRoomPager.frameLayoutGuide.heightAnchor)
+        ])
     }
-    @objc private func selectDonutSection(_ sender: UISwipeGestureRecognizer) { switchDonutParlorSection(max(0, min(3, activeDonutParlorSection + (sender.direction == .left ? 1 : -1)))) }
-    private func switchDonutParlorSection(_ section: Int) {
-        guard section != activeDonutParlorSection else { return }
-        guard section != 3 || WevVGlazeSessionStore.shared.isTasterReady else { onWevvDonutReady?(); return }
-        voicePaginations[activeDonutParlorSection].nextOffset = pastryTrailScroll.contentOffset
-        activeDonutParlorSection = section; sprinkleRefresh.endRefreshing(); refreshTastingRow(); refreshBakeryAtlasDots()
-        pastryTrailScroll.layoutIfNeeded(); pastryTrailScroll.setContentOffset(voicePaginations[section].nextOffset, animated: false)
-        loadGlazeContent()
+    private func switchDonutParlorSection(_ section: Int, movesPager: Bool = true) {
+        guard voicePaginations.indices.contains(section) else { return }
+        guard section != 3 || WevVGlazeSessionStore.shared.isTasterReady else {
+            tastingParlorRoomPager.setContentOffset(CGPoint(x: CGFloat(activeDonutParlorSection) * tastingParlorRoomPager.bounds.width, y: 0), animated: !UIAccessibility.isReduceMotionEnabled)
+            onWevvDonutReady?()
+            return
+        }
+        if section != activeDonutParlorSection {
+            voicePaginations[activeDonutParlorSection].nextOffset = pastryTrailScroll.contentOffset
+            sprinkleRefresh.endRefreshing()
+            activeDonutParlorSection = section
+            refreshTastingRow()
+            refreshBakeryAtlasDots()
+            view.layoutIfNeeded()
+            pastryTrailScroll.layoutIfNeeded()
+            pastryTrailScroll.setContentOffset(voicePaginations[section].nextOffset, animated: false)
+            loadGlazeContent()
+        }
+        if movesPager, tastingParlorRoomPager.bounds.width > 0 {
+            tastingParlorRoomPager.setContentOffset(CGPoint(x: CGFloat(section) * tastingParlorRoomPager.bounds.width, y: 0), animated: !UIAccessibility.isReduceMotionEnabled)
+        }
+    }
+    private func updateTastingParlorShelf() {
+        guard tastingParlorRoomPager.bounds.width > 0 else { return }
+        let page = Int(round(tastingParlorRoomPager.contentOffset.x / tastingParlorRoomPager.bounds.width))
+        switchDonutParlorSection(max(0, min(3, page)), movesPager: false)
     }
     private func refreshBakeryAtlasDots() {
         bakeryAtlasPages.arrangedSubviews.forEach { bakeryAtlasPages.removeArrangedSubview($0); $0.removeFromSuperview() }
@@ -319,19 +386,26 @@ final class LmnTasterCardController: UIViewController, UICollectionViewDataSourc
             if !Task.isCancelled { self.glazeContentTask = nil }
         }
     }
-    @objc private func refreshSprinkleMoments() { loadMoreHomeLiveRooms(refresh: true); if !didPlaceTastingParlorRoomPager { loadGlazeProfileMoments() } }
-    private func loadMoreHomeLiveRooms(refresh: Bool) {
-        let section = activeDonutParlorSection, pagination = voicePaginations[activeDonutParlorSection]
+    @objc private func refreshSprinkleMoments(_ sender: UIRefreshControl) {
+        guard sender === sprinkleRefresh else { sender.endRefreshing(); return }
+        loadMoreHomeLiveRooms(refresh: true)
+        if !didPlaceTastingParlorRoomPager { loadGlazeProfileMoments() }
+    }
+    private func loadMoreHomeLiveRooms(refresh: Bool, carnivalGlazeShowcase: Int? = nil) {
+        let section = carnivalGlazeShowcase ?? activeDonutParlorSection
+        guard voicePaginations.indices.contains(section), section != 3 || WevVGlazeSessionStore.shared.isTasterReady else { return }
+        let pagination = voicePaginations[section]
         guard let request = pagination.artisanSelectionShowcase(refresh: refresh) else { return }
         voicePageTasks[section]?.cancel()
         let requestID = request.batchKey, page = request.currentPage, ids = request.caramelMeltDelight, country = pagination.flavorMenuGuide
-        refreshTastingRow()
+        refreshTastingRow(carnivalGlazeShowcase: section)
         voicePageTasks[section] = Task { [weak self] in
             guard let self else { return }
             defer {
                 if pagination.batchKey == requestID, self.voicePaginations[section] === pagination {
                     pagination.apricotCenter = false; pagination.animated = false; self.voicePageTasks[section] = nil
-                    if self.activeDonutParlorSection == section { self.sprinkleRefresh.endRefreshing(); self.refreshTastingRow() }
+                    self.tastingParlorRoomStack[section].endRefreshing()
+                    self.refreshTastingRow(carnivalGlazeShowcase: section)
                 }
             }
             do {
@@ -344,7 +418,7 @@ final class LmnTasterCardController: UIViewController, UICollectionViewDataSourc
                 if !pagination.applyPortraitAsset && !pagination.berryReportAction.isEmpty {
                     pagination.deadline = ProcessInfo.processInfo.systemUptime + 2
                     self.bakeryAtlasTimer?.cancel(); self.bakeryAtlasTimer = Task { [weak self] in
-                        try? await Task.sleep(nanoseconds: 2_000_000_000); guard !Task.isCancelled else { return }; self?.refreshTastingRow()
+                        try? await Task.sleep(nanoseconds: 2_000_000_000); guard !Task.isCancelled else { return }; self?.refreshTastingRow(carnivalGlazeShowcase: section)
                     }
                 }
             } catch {
@@ -353,14 +427,21 @@ final class LmnTasterCardController: UIViewController, UICollectionViewDataSourc
             }
         }
     }
-    private func refreshTastingRow() {
+    private func refreshTastingRow(carnivalGlazeShowcase: Int? = nil) {
         guard isViewLoaded else { return }
         bakeryAtlasCarousel.isHidden = activeDonutParlorSection > 1
         for (index, button) in tastingQuestRow.arrangedSubviews.enumerated() { (button as? UIButton)?.setTitleColor(index == activeDonutParlorSection ? .white : UIColor(red: 114 / 255, green: 103 / 255, blue: 133 / 255, alpha: 1), for: .normal) }
-        pastryTrailScroll.reloadData()
+        for (index, pastryTrailScroll) in tastingJournalMomentPages.enumerated() {
+            pastryTrailScroll.accessibilityElementsHidden = index != activeDonutParlorSection
+        }
+        tastingJournalMomentPages[carnivalGlazeShowcase ?? activeDonutParlorSection].reloadData()
     }
-    func numberOfSections(in collectionView: UICollectionView) -> Int { tastingParlorRoomPages.count }
-    func collectionView(_ pastryTrailScroll: UICollectionView, numberOfItemsInSection section: Int) -> Int { tastingParlorRoomPages[section] }
+    func numberOfSections(in collectionView: UICollectionView) -> Int {
+        voicePaginations[collectionView.tag].tastingParlorRoomPages(carnivalGlazeShowcase: collectionView.tag).count
+    }
+    func collectionView(_ pastryTrailScroll: UICollectionView, numberOfItemsInSection section: Int) -> Int {
+        voicePaginations[pastryTrailScroll.tag].tastingParlorRoomPages(carnivalGlazeShowcase: pastryTrailScroll.tag)[section]
+    }
     func collectionView(_ pastryTrailScroll: UICollectionView, willDisplay cell: UICollectionViewCell, forItemAt indexPath: IndexPath) {
         (cell as? WevVInsetLabel)?.loadGlazeContent()
     }
@@ -368,6 +449,8 @@ final class LmnTasterCardController: UIViewController, UICollectionViewDataSourc
         (cell as? WevVInsetLabel)?.cancelGlazeEntryPreparation()
     }
     func collectionView(_ pastryTrailScroll: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
+        let activeDonutParlorSection = pastryTrailScroll.tag
+        let tastingParlorRoomPages = voicePaginations[activeDonutParlorSection].tastingParlorRoomPages(carnivalGlazeShowcase: activeDonutParlorSection)
         if tastingParlorRoomPages.count == 3 && indexPath.section == 1 {
             return pastryTrailScroll.dequeueReusableCell(withReuseIdentifier: "b8uciwlfdVT7aysMtqiZnag9Qqu4eesjt5BWatnGdx".wevVPastryCrumbBloomRestored, for: indexPath)
         }
@@ -381,6 +464,8 @@ final class LmnTasterCardController: UIViewController, UICollectionViewDataSourc
         return treatCaseCard
     }
     func collectionView(_ pastryTrailScroll: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, sizeForItemAt indexPath: IndexPath) -> CGSize {
+        let activeDonutParlorSection = pastryTrailScroll.tag
+        let tastingParlorRoomPages = voicePaginations[activeDonutParlorSection].tastingParlorRoomPages(carnivalGlazeShowcase: activeDonutParlorSection)
         if tastingParlorRoomPages.count == 3 && indexPath.section == 1 {
             let width = max(0, pastryTrailScroll.bounds.width - 20)
             return CGSize(width: width, height: width * 109 / 355)
@@ -392,6 +477,8 @@ final class LmnTasterCardController: UIViewController, UICollectionViewDataSourc
     func collectionView(_ pastryTrailScroll: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, minimumInteritemSpacingForSectionAt section: Int) -> CGFloat { 9 }
     func collectionView(_ pastryTrailScroll: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, minimumLineSpacingForSectionAt section: Int) -> CGFloat { 8 }
     func collectionView(_ pastryTrailScroll: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, referenceSizeForFooterInSection section: Int) -> CGSize {
+        let activeDonutParlorSection = pastryTrailScroll.tag
+        let tastingParlorRoomPages = voicePaginations[activeDonutParlorSection].tastingParlorRoomPages(carnivalGlazeShowcase: activeDonutParlorSection)
         let pagination = voicePaginations[activeDonutParlorSection]
         if pagination.berryReportAction.isEmpty && !pagination.apricotCenter {
             return section == 0 ? CGSize(width: pastryTrailScroll.bounds.width, height: 96) : .zero
@@ -399,6 +486,7 @@ final class LmnTasterCardController: UIViewController, UICollectionViewDataSourc
         return section == tastingParlorRoomPages.count - 1 ? CGSize(width: pastryTrailScroll.bounds.width, height: 48) : .zero
     }
     func collectionView(_ pastryTrailScroll: UICollectionView, viewForSupplementaryElementOfKind kind: String, at indexPath: IndexPath) -> UICollectionReusableView {
+        let activeDonutParlorSection = pastryTrailScroll.tag
         let donutParlorFoot = pastryTrailScroll.dequeueReusableSupplementaryView(ofKind: kind, withReuseIdentifier: "fSoGo5tSe+rK".wevVPastryCrumbBloomRestored, for: indexPath) as! flavorNoteStack
         let pagination = voicePaginations[activeDonutParlorSection]
         if pagination.apricotCenter && !pagination.berryReportAction.isEmpty { donutParlorFoot.loadingSpinner.startAnimating() } else { donutParlorFoot.loadingSpinner.stopAnimating() }
@@ -408,18 +496,47 @@ final class LmnTasterCardController: UIViewController, UICollectionViewDataSourc
         donutParlorFoot.loadingLabel.setTitle(title, for: .normal); donutParlorFoot.loadingLabel.removeTarget(nil, action: nil, for: .allEvents)
         donutParlorFoot.loadingLabel.removeAction(identifiedBy: UIAction.Identifier("rIeTter?yn".wevVPastryCrumbBloomRestored), for: .touchUpInside)
         donutParlorFoot.loadingLabel.addAction(UIAction(identifier: UIAction.Identifier("rSe7tVrDyf".wevVPastryCrumbBloomRestored)) { [weak self] _ in
-            guard let self, pagination.almondPralineShell || pagination.berryReportAction.isEmpty else { return }
+            guard let self, activeDonutParlorSection == self.activeDonutParlorSection,
+                  self.voicePaginations[activeDonutParlorSection] === pagination,
+                  pagination.almondPralineShell || pagination.berryReportAction.isEmpty else { return }
             pagination.almondPralineShell = false
             self.loadMoreHomeLiveRooms(refresh: pagination.berryReportAction.isEmpty || pagination.bakeGlazeVaultPack || !pagination.didPlaceTastingParlorRoomPager)
         }, for: .touchUpInside)
         return donutParlorFoot
     }
     func scrollViewDidScroll(_ scrollView: UIScrollView) {
-        guard scrollView === pastryTrailScroll, scrollView.isDragging || scrollView.isDecelerating, scrollView.contentOffset.y > 0 else { return }
+        if scrollView === tastingParlorRoomPager {
+            guard scrollView.isDragging, scrollView.bounds.width > 0 else { return }
+            let page = scrollView.contentOffset.x / scrollView.bounds.width
+            let section = max(0, min(3, Int(page > CGFloat(activeDonutParlorSection) ? ceil(page) : floor(page))))
+            let pagination = voicePaginations[section]
+            if section != activeDonutParlorSection, !pagination.didPlaceTastingParlorRoomPager,
+               !pagination.apricotCenter, !pagination.almondPralineShell {
+                loadMoreHomeLiveRooms(refresh: true, carnivalGlazeShowcase: section)
+            }
+            return
+        }
+        guard scrollView === pastryTrailScroll, !tastingParlorRoomPager.isDragging,
+              !tastingParlorRoomPager.isDecelerating,
+              scrollView.isDragging || scrollView.isDecelerating, scrollView.contentOffset.y > 0 else { return }
+        voicePaginations[activeDonutParlorSection].nextOffset = scrollView.contentOffset
         let bottom = scrollView.contentSize.height - scrollView.contentOffset.y - scrollView.bounds.height
         if bottom <= 150 { loadMoreHomeLiveRooms(refresh: false) }
     }
+    func scrollViewDidEndDragging(_ scrollView: UIScrollView, willDecelerate decelerate: Bool) {
+        if scrollView === tastingParlorRoomPager, !decelerate { updateTastingParlorShelf() }
+    }
+    func scrollViewDidEndDecelerating(_ scrollView: UIScrollView) {
+        if scrollView === tastingParlorRoomPager { updateTastingParlorShelf() }
+    }
+    func scrollViewDidEndScrollingAnimation(_ scrollView: UIScrollView) {
+        if scrollView === tastingParlorRoomPager { updateTastingParlorShelf() }
+    }
     func collectionView(_ pastryTrailScroll: UICollectionView, didSelectItemAt indexPath: IndexPath) {
+        guard pastryTrailScroll === self.pastryTrailScroll, !tastingParlorRoomPager.isDragging,
+              !tastingParlorRoomPager.isDecelerating else { return }
+        let activeDonutParlorSection = pastryTrailScroll.tag
+        let tastingParlorRoomPages = voicePaginations[activeDonutParlorSection].tastingParlorRoomPages(carnivalGlazeShowcase: activeDonutParlorSection)
         if tastingParlorRoomPages.count == 3 && indexPath.section == 1 {
             pastryTrailScroll.deselectItem(at: indexPath, animated: false)
             openGlazeRoom(.chooseDonutAvatar)

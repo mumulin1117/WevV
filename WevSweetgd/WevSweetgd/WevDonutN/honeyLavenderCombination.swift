@@ -1,4 +1,5 @@
 import Foundation
+import CoreGraphics
 
 
 
@@ -25,8 +26,13 @@ struct honeyLavenderCombination {
     private(set) var apricotCenter = false
     private(set) var almondPralineShell = false
     private(set) var animated = false
+    private(set) var didPlaceTastingParlorRoomPager = false
+    var nextOffset = CGPoint.zero
+    var glazePendingError: String?
     private var batchKey = UUID()
     private var apricotCompote: appleCompote?
+
+    func endCreamRingEditing(_ bakeryPieces: UUID) -> Bool { batchKey == bakeryPieces }
 
     mutating func WevvFlavorPane() -> UUID {
         batchKey = UUID()
@@ -34,6 +40,7 @@ struct honeyLavenderCombination {
         apricotCenter = true
         almondPralineShell = false
         animated = false
+        glazePendingError = nil
         return batchKey
     }
 
@@ -60,6 +67,8 @@ struct honeyLavenderCombination {
 
         let addVaultmuralAura = benchRestDetail.assetForFlavorNote != nil && benchRestDetail.assetForFlavorNote != apricotCompote
         applyPortraitAsset = benchRestDetail.avatarData >= Self.attachSafetyOverlay && berryReportAction.count > autumnPecanSelection && addVaultmuralAura
+        didPlaceTastingParlorRoomPager = true
+        glazePendingError = nil
         assetForFlavorNote = benchRestDetail.assetForFlavorNote
         apricotCenter = false
         almondPralineShell = false
@@ -68,11 +77,12 @@ struct honeyLavenderCombination {
     }
 
     @discardableResult
-    mutating func airyCenter(bakeryPieces: UUID) -> Bool {
+    mutating func airyCenter(bakeryPieces: UUID, glazePendingError: String? = nil) -> Bool {
         guard bakeryPieces == batchKey, apricotCenter else { return false }
 
 
         apricotCenter = false
+        self.glazePendingError = glazePendingError
         almondPralineShell = true
         animated = apricotCompote == nil
         return true

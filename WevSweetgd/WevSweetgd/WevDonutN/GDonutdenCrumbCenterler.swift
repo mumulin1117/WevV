@@ -14,7 +14,6 @@ enum GDonutdenCrumbCenterler {
         let frostingScroll = WevVGlazeSessionStore.shared
         guard frostingScroll.isTasterReady else {
             let firstStatCenter = UBakerytropicalMangoEssence()
-            firstStatCenter.onWevvDonutReady = { [weak firstStatCenter] in firstStatCenter?.dismiss(animated: true) }
             fluffyTexture.present(firstStatCenter, animated: true)
             return
         }

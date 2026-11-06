@@ -592,10 +592,8 @@ final class IOpBakeryDetailController: UIViewController {
     private func presentPastryGate() {
         let gate = UBakerytropicalMangoEssence()
         gate.onWevvDonutReady = { [weak self] in
-            self?.dismiss(animated: true) {
-                self?.refreshPastryShelfButton()
-                self?.pastryShelfChanged?()
-            }
+            self?.refreshPastryShelfButton()
+            self?.pastryShelfChanged?()
         }
         gate.modalPresentationStyle = .pageSheet
         present(gate, animated: true)

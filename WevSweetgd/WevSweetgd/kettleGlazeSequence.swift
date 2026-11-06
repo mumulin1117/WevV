@@ -145,8 +145,9 @@ enum chocolateCompote: String, Sendable {
 }
 
 enum mascarponeFilling: Int, CaseIterable, Sendable {
-    case cherryCenter
     case apricotCompote
+    case cherryCenter
+    case localPreviewGallery
 
     var mangoFilling: String {
         switch self {
@@ -154,6 +155,8 @@ enum mascarponeFilling: Int, CaseIterable, Sendable {
             return "/QsIa$pYib/7wWeEi#d7oOux/3vg1|/wcqlai9eenAt|/Xpka%r#tSyA/3rToIoFmd/qf+oilPlwoMwueCdf/7lGiRsRtD".wevVPastryCrumbBloomRestored
         case .apricotCompote:
             return "/&sNa3pWiA/;wpe!iCd5o;u0/;vA1g/BcQl,inean1tF/xptakretyy0/krXo!o6mu/:l;ifsCtZ".wevVPastryCrumbBloomRestored
+        case .localPreviewGallery:
+            return "/PsUa?peix/=w?eWiNd8o+u$/&vp1R/7cmldigejnVt&/HpiasrZt-yI/xr3oFo8m%/pr@eEcQe#natO/flPiWs2tB".wevVPastryCrumbBloomRestored
         }
     }
 }
@@ -176,6 +179,8 @@ struct pearFilling: Sendable {
     var glazeFollowed: Bool? = nil
     var glazeIsLive: Bool = false
     var glazeOnlineCount: Int64? = nil
+    var isSugarShielded = false
+    var coconutFlakeAccent: Int64 = 0
 
     var glazeAudienceText: String {
         guard lemonCurd == .blackberryCream else { return "\(figFilling)\(" ~oxnYl!i8nve7".wevVPastryCrumbBloomRestored)" }
@@ -432,9 +437,6 @@ final class WevVGlazeSessionRepository {
     }
 
 
-
-
-
     func starchGelatinizationDetail() async {
         let departing = pastryCatalogEntry.currentGlazeCredentials
         BrostingmellowCoconutEssence.listenForGlazeTrades.dropPastryEditCanvas()
@@ -458,11 +460,12 @@ final class WevVGlazeSessionRepository {
         return try await cappuccinoCompanion(cherryBlossomCalendar: response, saltedCaramelFinish: email, crunchyCrumb: crunchyCrumb, closeDonutKnit: epoch, scope: scope)
     }
 
-    func almondFlavor(appleUserId: String, identityToken: String, email: String?, displayName: String?) async throws -> WevVDoughRingTasterProfile {
-        guard !appleUserId.isEmpty, !identityToken.isEmpty else { throw accountGroup.buildPastryDetailContent }
+    func almondFlavor(appleUserId: String, identityToken: String, rawNonce glazeContentOwnerKey: String, email: String?, displayName: String?) async throws -> WevVDoughRingTasterProfile {
+        guard !appleUserId.isEmpty, !identityToken.isEmpty, !glazeContentOwnerKey.isEmpty else { throw accountGroup.buildPastryDetailContent }
         try await BrostingmellowCoconutEssence.listenForGlazeTrades.glazeCounterBakery()
         let epoch = pastryCatalogEntry.sessionEpoch, scope = BrostingmellowCoconutEssence.listenForGlazeTrades.closeCreamRingEdit
         var body = ["a!p&pZlcetUes0eFr=Itd?".wevVPastryCrumbBloomRestored: appleUserId, "ijdveKntt$iptTydT#o&kVexn.".wevVPastryCrumbBloomRestored: identityToken, "dwe7vNi$cZe4N9ot".wevVPastryCrumbBloomRestored: filledShellSelection.glazeQuestTrail]
+        body["rNazwMNQoFnrceeh".wevVPastryCrumbBloomRestored] = glazeContentOwnerKey
         if let email, !email.isEmpty { body["eymBa:iLlH".wevVPastryCrumbBloomRestored] = email }
         if let displayName, !displayName.isEmpty { body["dbiCsjprlgaxy3NWa:m%ec".wevVPastryCrumbBloomRestored] = displayName }
         let response: citrusZestIcing = try await brunchRouteRoute.senchaCompanion(cafeDirectorySelection: "/i_dv|2x/vauuutNhQ/Da5popglped/ul%oCgsion/".wevVPastryCrumbBloomRestored, glazeNotebookEdition: body, doughnutChronicleEntry: false)

@@ -1162,3 +1162,79 @@ python3 -m unittest discover -s scripts -p 'test_wevv_room_bundle.py' -v
 - Open 和 OPI 增加会话代次校验。旧 Open 不能回填 Token，也不能清掉新账号正在执行的 Open；等待启动路由的旧业务请求会在发送前被拒绝。退出前已发出的请求返回后，不能恢复登录或覆盖新账号。
 - 仅退出接口本身使用预先捕获的旧 accessToken 向服务器注销；后续公开列表使用新建、仅驻留内存的游客设备会话，敏感接口在本地拒绝未登录状态。没有删除设备标识、解包资源和待补单交易材料。
 - 验证：Debug 模拟器构建通过；33 项离线会话回归覆盖凭据清理、重建 Store 无法恢复、游客 OPI/SAPI 隔离、迟到 Open、同账号重新登录等场景。真实网络层 URLProtocol 离线回归验证退出前等待启动的请求不携带旧令牌发送，以及新匿名请求没有继承认证 Header。未操作用户的真实账号。
+
+### 2026-11-05 SDK 升级与 H5 Settings
+
+- 以本次 `Downloads/dist` 完整交付为底包，使用其中最新 `index.html` 原始字节。现有包中的两张 app-loading SVG、金色 `assets/common/diamond.png` 和金色钻石钱包 `assets/diamonds/wallet@2x.png` 按原路径保留；其他程序和新增 Schema 使用新交付。未使用旧编译 JS 覆盖新版。
+- 正式 `opi-profile.js` 原样保留，独立加密 manifest 中的 production 环境和 `nativeRouting` 保留。App 配置迁回原设置，保留新增 `host.nativeAppVersionGlobal`；原生通过 document-start、主 frame user script 注入 Bundle 当前版本，JSON 序列化变量名和值。当前版本仍为 2.1。
+- 个人中心设置按钮保持游客登录拦截，登录后通过原 H5 宿主打开 `/profile/settings`；直接 URL 与预加载 `openEntry.path` 均使用此路径。页面映射暂保留交付默认值；将来改映射需同步原生入口及 idle 路由，不可只改 H5。
+- 签到仅由 H5 Settings 的 Daily Check in 打开；不恢复任何原生签到入口。新版 Settings 实际显示余额、商店、背包、等级、签到、反馈、黑名单、Sign out、Delete account；CP 设置遵循 H5 功能开关。
+- 本次最新 index 已显示 Sign out 与 Delete account，覆盖交付说明中“Sign out 隐藏”的旧描述。两项确认后均走 H5 signOut 生命周期，不调用账号删除接口；取消不退出。H5 释放资源后发 `host.close {target:1}`，原生先回包，关闭并销毁 WebView，再使用现有凭据清理流程并显示原生登录页。普通返回 target:0 保留登录态；释放失败不报告关闭成功。保留未补单交易材料及版本化解包缓存。
+- `scripts/upgrade_wevv_h5.py` 会先在仓库外备份三个旧加密文件，再迁移配置和四个资源，重算新交付内层 manifest 的 managed 哈希，验证候选包后更新三个加密资源。原生缓存版本来自最终文件哈希，虽然交付 buildId 未变，也会使用新解包目录。Finder 的 `.DS_Store` 不进入包；其他未列出的文件仍会校验失败。
+- 离线验证：30 项真实 SDK 配置／加载／原生版本注入检查、28 个合法入口与 74 个原生非法参数、13 个 SDK 禁止入口、31 项原生导航／退出、17 项真实 Settings 渲染／确认／资源释放检查及 16 项归档测试通过。Debug 模拟器和 Release 真机目标构建通过。签到实际领取、正式账号退出与真机媒体未在离线检查中执行。
+
+### 2026-11-05 语聊数据与刷新流程调整
+
+- 按用户确认，`原生一级页面接入.md` 作为接口参考，保持现有 Follow／Recommend 页面结构；不新增 Recent Tab、语言筛选或建房入口。顶部彩色横向卡片改用 `/sapi/weidou/v1/client/party/room/recent/list`，保持服务端顺序，独立分页；每张卡片右下方复用现有音浪动画。首屏 `languageCode:null`、`pageSize:10`、`version:v2`，不传游标；续页使用原始末项 score／snapshotId。Recent 与 Follow 共用现有账号隔离的 SAPI ticket；游客访问规则已按下方 2026-11-06 的新要求调整；不以推荐数据填充 Recent。
+- 语聊与动态分开调度、取消任务和结束刷新。语聊首次只读取当前栏目及 Recent，未选中 Follow 不预取；慢的 Recent 不阻塞当前列表骨架／刷新结束。动态首屏只请求一次真实 feed，并从同一页派生已有 Follow 内容，避免再次请求同一 feed；动态刷新不改动语聊列表、游标或滚动。账号或环境变化统一清理旧状态，旧响应不得回写。
+- 语聊映射兼容 id／roomId，空标题回落 `Room <id>`。`rangIndex` 仅 1／2／3 保留并显示现有排名装饰，移除列表下标排名；文案使用 Weekly Ranking。`needPassword=true`、`lockFlag=1` 或 `roomStatus=3` 任一满足，在 Voice Room 标签右侧显示白色锁图标。保留房间卡片 124 点高、Join 55×21 及原有配色；锁图标在小屏上为 Join 留出间距。在线人数来源未改变，不使用 heatValue 或头像数量代替人数。
+- 语聊纵向列表和 Recent 横向列表在真实滚动、距末端约 150 点时加载更多。错误不自动循环重试；现有页脚／Recent 尾部提供手动重试，失败保留原列表和游标，刷新失败重试首屏。按原始条数判末页，按房号去重，无新增或游标不前进则停止。No more 沿用两秒隐藏。
+- Follow／Recommend 分别记录垂直滚动位置，切换时恢复；刷新时的负向拖拽距离不保存。追加保留当前可见位置，当前栏刷新成功归零。从 H5 房间返回只独立更新 Recent，不重新拉取两个纵向列表首屏；从主播资料返回保留已有列表。保留房间入口参数、原有登录拦截、支付材料和 H5 资源包；没有新增持久化或修改凭据格式。
+- 验证：27 项真实控制器异步调度检查（慢响应、刷新／追加竞态、失败重试、账号切换、Recent／动态隔离）、161 项真实 UIKit 卡片布局及栏目滚动检查（SE／Pro Max 宽度、排名、锁、Join 尺寸）、43 项语聊分页、房间映射回归、39 项会话／SAPI 回归及 134 项首页回归通过。Debug 与 Release 构建通过。专用 Pro Max 模拟器实际加载语聊和 Recent 数据，未发现约束冲突；未向房间发送消息，未在真机上执行房间进退回归。
+
+
+### 2026-11-06 游客 Recent 与 Apple 登录 nonce
+
+- 按用户新要求，顶部 Recent 与 Recommend 一样允许游客浏览：通过现有内存设备会话换取 SAPI ticket，调用真实 Recent 接口；不再显示“登录后查看 Recent”或在重试时打开欢迎页。Follow 和房间进入仍保留界面登录拦截，不把技术设备会话视为用户登录；没有访问记录时显示真实空态，不从 Recommend 伪造 Recent。
+- 真机旧实现的 Apple 系统授权成功，但业务接口返回 HTTP 200、业务码 1001，提示 `rawNonce must not be blank`。现修复为每次系统授权生成 32 字节安全随机数，以 SHA-256 十六进制摘要设置 request.nonce，将原始随机值与同一授权返回的 identityToken 一起提交到 `/_v2/auth/apple/login`；正式 Profile 的 rawNonce 字段映射为 emberSeed。取消、失败、重复和迟到回调不能复用或窃取另一次授权的 nonce；nonce 只存于本次授权内存，不写入凭据或日志。
+- 修复后的真机凭证检查显示 nonce 一致、未过期、Apple subject 与回调 user 一致，aud 与当时签名 Bundle ID 均为 com.zww.app.cn.com。2026-11-06 09:30:12（Asia/Shanghai）业务接口返回 HTTP 200、业务码 1010、`apple identityToken verify failed`，仍未登录成功。用户随后确认后台 Apple Client ID 为 com.donutva.wevv，与测试包的 com.zww.app.cn.com 不一致。本机未找到 com.donutva.wevv 的匹配 Profile；用户已明确选择恢复正式 Bundle ID，准备进度见下节。不能把 HTTP 200 当业务成功。
+- 验证：607 项真实授权代理安全随机数／SHA-256／回调与正式字段映射检查、40 项会话回归（含空 nonce 拦截）、29 项语聊调度检查（含游客 Recent 和 Follow 拦截）、30 项真实 H5 配置检查通过，签名真机 Debug 构建成功。诊断代码仅在仓库外临时工程中运行，正式工程不加入凭据打印或诊断持久化；邮箱登录、登录凭据格式及 H5 资源包未改变。
+
+### 2026-11-06 正式 Bundle ID 签名准备（后续已恢复测试签名，见下节）
+
+- 按用户确认，Debug／Release 均使用 `com.donutva.wevv`，清除测试包遗留的 SDK 专属 Team、`zww_dev` Profile 和 `iPhone Developer` 覆盖项。保留手动签名、基础 Apple Development 身份及原有 Apple 登录／推送 entitlements；正式 Team 和 Profile 暂留空，不猜测归属。版本保持 2.1，业务代码、H5 资源和本地存储格式未改动。
+- 本机现有 Profile 没有匹配正式 Bundle ID 的条目。`zww_dev` 的 App ID 是 `989CM2LH2W.com.zww.app.cn.com`，不能用于本次正式包；该团队也不能直接当作正式 Bundle ID 所属团队。
+- 本轮验证：Debug 未签名 iPhoneOS 目标构建成功，产物 Info.plist 为 `com.donutva.wevv`、2.1（1）；Debug／Release 解析后的构建设置均使用正式 Bundle ID，未绑定旧 Team／Profile。尚未生成可安装的正式签名包，也未完成正式 Bundle ID 的真机 Apple 登录验收。
+
+待准备资料（由 `com.donutva.wevv` 所属 Apple Developer 团队管理员办理）：
+
+1. 确认正式 App ID 所属 Team ID，使用已有的显式 App ID `com.donutva.wevv`；核对 Sign in with Apple 已启用，并保留现有推送能力。能力变更后重新生成 Profile。
+2. 准备用于真机调试的 **iOS App Development** Profile：App ID 匹配正式 ID，选择本机具备对应私钥的有效 Apple Development 证书，并包含设备 **iPhonex**，UDID：`00008030-001148DC3C85402E`。本次使用正式 Bundle ID 做开发调试，不要求先提供 App Store 分发 Profile。
+3. 将 `.mobileprovision` 安装到本机；证书及其配套私钥由团队通过受信任方式安装到本机钥匙串，或在 Xcode 登录有权限的开发者账号。不在聊天中发送私钥、Apple 密码或证书导出密码。
+4. 资料齐全后，设置两套构建配置的 DEVELOPMENT_TEAM 和匹配的 PROVISIONING_PROFILE_SPECIFIER，执行带签名真机构建、安装，再验证 Apple 登录。后台 Client ID 保持 `com.donutva.wevv`。
+
+验收：安装包 Bundle ID、Profile application-identifier 和 Apple identityToken 的 aud 应对应正式 ID；nonce 检查通过，业务 Apple 登录接口返回成功且能建立真实用户会话，不能仅依据 HTTP 200 判定通过。切换 Bundle ID 会使用独立 App 容器及默认 Keychain 访问组，不迁移旧测试包的登录凭据；手机上原 `com.zww.app.cn.com` App 不会被这个包覆盖。
+
+资料准备参考：[Apple 创建开发描述文件说明](https://developer.apple.com/help/account/provisioning-profiles/create-a-development-provisioning-profile/)。
+
+### 2026-11-06 恢复现有真机测试签名
+
+- 按用户最新要求，Debug／Release 恢复 `com.zww.app.cn.com`、Team `989CM2LH2W`、`zww_dev` Profile 及原有 iPhone Developer 覆盖项。保留 Apple 登录 nonce 修复、正式业务 App ID 39114002、版本 2.1 及现有接口路由，不恢复旧业务配置。
+- 后台 Apple Client ID 仍为用户确认的 `com.donutva.wevv`。用户已确认此次仅还原签名，不新增接口字段；Apple 登录请求内容保持原样。
+- Apple 签发的 identityToken 的 aud 由实际应用身份决定。把某个请求参数固定为 `com.donutva.wevv` 不能改变 token 的 aud，也不能让 `com.zww.app.cn.com` token 通过仅接受正式 Client ID 的校验。当前签名下继续测 Apple 登录，需要后端为此测试包配置合法 Client ID；不得通过关闭 nonce／签名／aud 验证来绕过。
+
+### 2026-11-06 Apple 授权代码复查与模拟器验证
+
+- 本轮开始时用户已将工程改为 `com.donutva.wevv`／Automatic，当前使用 iPhone 17 Pro（iOS 26.5）模拟器；保留这些现有设置，本轮未再切换 Bundle ID 或 Team。
+- 逐段核对按钮 target、EULA 前置条件、授权代理持有、请求 scopes、随机 nonce／SHA-256、成功／失败回调、业务凭证提交和会话保存。Apple 请求由主线程直接发起；只有系统返回有效 credential、identityToken 和本次 nonce 后才调用 Repository，Repository 再准备运行配置及请求 Apple 业务登录。因此 Open 网络请求没有位于系统授权弹窗之前，不存在 Apple 弹窗等待 Open 完成的依赖。
+- 新增授权前检查：宿主必须已有非隐藏窗口、Scene 在前台且页面未正在退出；无效宿主返回 notInteractive，不创建请求。成功回调的凭证异常不再静默返回；系统授权错误提示明确包含 Apple 授权阶段及错误码。取消仍保持无错误提示，业务登录错误仍由原 Repository 路径处理。未新增 Token 日志、持久化字段或第三方依赖。
+- 真实代理测试新增缺少窗口、隐藏窗口、后台 Scene、正在退出、无 Scene 五组拒绝／恢复后重试检查，以及实际宿主窗口锚点检查；共 627 项授权与 nonce 检查通过。40 项会话回归通过，Debug 正常模拟器签名构建成功；已安装不含临时诊断代码的构建，保留模拟器 App 数据。未修改布局、SafeArea 或键盘处理。
+- 已实际观察到 Apple 系统密码授权弹窗，说明按钮与 ASAuthorizationController 调起链路已执行。用户完成系统操作后仍无法授权；2026-11-06 10:38:14（Asia/Shanghai）akd 日志记录 AKAuthenticationServerError 401、AKAuthenticationError -7026、Failed to check in with IDMS。系统 SiwA entitlement 检查记录为已通过；此次尚未返回有效 Apple 凭证，未进入业务登录验证。该错误不能单独解释为密码错误，也不能与之前真机业务 1010 混为一谈。
+- 本次仍未验收 Apple 登录成功。此前用户反馈界面成功但没有对应成功回调／业务成功记录，不作为成功证据。下一步需先解决当前模拟器的 Apple 账户系统验证，再核对 Apple credential、业务成功包络和真实登录状态。Apple 官方流程说明要求使用启用双重认证、在系统 iCloud 登录的 Apple Account：[实现 Sign in with Apple](https://developer.apple.com/documentation/authenticationservices/implementing-user-authentication-with-sign-in-with-apple)。
+
+### 2026-11-06 顶部语聊卡片改为 All 热度排序
+
+- 用户确认 Recent 是进房浏览历史，可能为空，不再用它作为顶部横向发现内容。顶部现在复用 All（`/sapi/weidou/v1/client/party/room/list`）已加载房间，按 `heatValue` 从高到低展示；相同热度保持原始顺序。仅保证已加载集合内的热度顺序，不声称全站热榜。第一张卡片的 Newest 标签改为 Hot，卡片尺寸、房主头像、音浪和点击进房规则保留。
+- `heatValue` 单独映射到房间模型 `coconutFlakeAccent`，支持整数及数字字符串，缺失／负数／非法值按 0。人数仍来自 audienceNum／onlineCount，排名仍仅来自 rangIndex 1／2／3，分页 score／snapshotId 不用于热度。
+- 顶部与纵向 All 共用一次请求和同一分页状态；横向到末端也读取 All 的下一页。只对顶部展示副本排序，纵向 All 保留服务端顺序，游标继续使用原始末项。首次显示 Follow 时若 All 未加载则独立加载 All，慢的顶部请求不拖住 Follow 刷新。已有 All 缓存时 Follow 刷新不重复获取 All，不重置其游标或滚动。
+- 原生顶部不再发 Recent 请求，也不再进房返回后为历史记录刷新顶部；房间返回保留现有列表和滚动。游客可查看 All 派生的顶部，Follow 和进房登录拦截保持。空数据、加载和重试文案改为热门房间语义。
+- 验证：真实映射源码回归覆盖热度缺省、负数、字符串及 Int64 上界，以及热度／人数／游标隔离；32 项真实控制器离线调度检查覆盖共享请求、稳定排序、分页、失败重试、刷新竞态、游客、账号变化及 Follow 隔离；281 项模拟器 UIKit 卡片与栏目滚动检查通过，含 SE／Pro Max 宽度、Hot 标签、锁、排名与 Join 尺寸。Debug 模拟器构建通过；未执行线上接口数据与手势联调。
+
+### 2026-11-06 语聊分类增加 Recent
+
+- 按用户新要求，原生语聊分类从左到右改为 Recommend／Follow／Recent，默认 Recommend；三个横滑页面顺序一致，选中字体、白色指示条、吸顶及现有卡片风格保留。该要求替代此前不新增 Recent Tab 的决定。
+- Recommend 对应 All `/sapi/weidou/v1/client/party/room/list`，Follow 对应 `/sapi/weidou/v1/client/party/room/followed/list`，Recent 对应 `/sapi/weidou/v1/client/party/room/recent/list`。Recent 首次选择才读取，保留服务端最近进入顺序，不以热度排序或其他栏目填充空历史。
+- Follow 和 Recent 均须实际登录：游客点击或滑入时打开原欢迎页并还原当前页面，不请求个人历史。顶部热门横向卡片继续复用 All 已加载数据按 heatValue 排序，已拆开热门排序与 Recent 的数据读取，互不替代。
+- 三栏分别保存分页游标、请求／错误状态及垂直滚动，沿用原始末项 score／snapshotId、加载更多及两秒隐藏 No more 的逻辑。重复切换不反复请求首屏；刷新和分页失败保持各自数据，账号变化清理全部状态。Recent 独有房间加入原生进房查找集合，点击可使用其真实房号进入 H5。
+- 房间返回后，若 Recent 已加载则刷新真实历史，保留原有滚动位置；如果 Recent 尚未加载，首次选择时直接读取最新服务端记录。返回刷新不清空 Recommend／Follow 或顶部热门卡片。
+- 验证：44 项真实控制器离线检查通过，覆盖 Recent 服务端顺序、独立分页／重试、游客拦截、热门隔离、进房查找及返回刷新保留位置；287 项模拟器 UIKit 卡片／三栏选中与滚动检查通过，字段映射／Repository 回归及 Debug 模拟器构建通过。已在 iPhone 17 Pro 模拟器安装当前测试包，实际确认三栏顺序、Recent 正常显示一条服务端浏览记录及原有卡片布局；未在真机上执行本次分类回归。

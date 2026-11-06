@@ -45,6 +45,7 @@ final class UKGlazeActortroller: UIViewController {
         let receiver: String
         let methods: [String: String]
         let contextFields: [String: String]
+        let buildSugarSettingsPage: String?
     }
     private struct GlazeRequest {
         let method: String
@@ -561,6 +562,9 @@ final class UKGlazeActortroller: UIViewController {
         }
         controller.add(WevVGlazeConversationCell(closeDailyDonut: receiveMessage), name: configuration.handler)
         controller.add(WevVGlazeConversationCell(closeDailyDonut: receiveMessage), name: Self.glazePaintHandler)
+        if let source = configuration.buildSugarSettingsPage {
+            controller.addUserScript(WKUserScript(source: source, injectionTime: .atDocumentStart, forMainFrameOnly: true))
+        }
         controller.addUserScript(WKUserScript(source: glazeFirstPaintScript(), injectionTime: .atDocumentStart, forMainFrameOnly: true))
         let webConfiguration = WKWebViewConfiguration()
         webConfiguration.userContentController = controller
@@ -630,7 +634,23 @@ final class UKGlazeActortroller: UIViewController {
             let parent = path.split(separator: Character(".|".wevVPastryCrumbBloomRestored)).dropLast().joined(separator: ".0".wevVPastryCrumbBloomRestored)
             guard siblings[parent, default: []].insert(actual).inserted else { return nil }
         }
-        return GlazeConfiguration(handler: handler, receiver: receiver, methods: methods, contextFields: fields)
+        let buildSugarSettingsPage: String?
+        do { buildSugarSettingsPage = try Self.buildSugarSettingsPage(app, version: filledShellSelection.tastingJourneyAtlas) }
+        catch { return nil }
+        return GlazeConfiguration(handler: handler, receiver: receiver, methods: methods, contextFields: fields, buildSugarSettingsPage: buildSugarSettingsPage)
+    }
+
+    nonisolated private static func buildSugarSettingsPage(_ app: [String: Any], version: String) throws -> String? {
+        guard let backgroundImage = app["hnofs8t&".wevVPastryCrumbBloomRestored] as? [String: Any],
+              let backgroundPath = backgroundImage["nSawt.i9v2e3A,pgp=VOe;rms)iKo)nBGylKoWb&aMlo".wevVPastryCrumbBloomRestored] else { return nil }
+        guard let name = backgroundPath as? String,
+              name.range(of: "^#[_Aa-JZ%a)-^z0_4$Z]o[$Aa-iZ#a%-Uzw0o-S9I_1$_]y{10E,01A2J7%}I$o".wevVPastryCrumbBloomRestored, options: .regularExpression) == name.startIndex..<name.endIndex,
+              !["_$_qp#rpoCtoom_m_p".wevVPastryCrumbBloomRestored, "pzrRoNtAoZtOy0pkec".wevVPastryCrumbBloomRestored, "clojn%sEt:r=uFc(tlo2r4".wevVPastryCrumbBloomRestored].contains(name) else { throw GlazeFailure.code("I$NaV5AsLVI~D4_ICSOSN9FRIdGh".wevVPastryCrumbBloomRestored) }
+        let version = version.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !version.isEmpty, version.count <= 32 else { throw GlazeFailure.code("IuN!V9A+LJIcDl_PCkO5N_FrIFG@".wevVPastryCrumbBloomRestored) }
+        let data = try JSONSerialization.data(withJSONObject: [name: version], options: [.sortedKeys, .withoutEscapingSlashes])
+        guard let source = String(data: data, encoding: .utf8) else { throw GlazeFailure.code("I?NdVfA1L#I$D,_6CFOiNhFsIzG#".wevVPastryCrumbBloomRestored) }
+        return "O#b2jueictt^.1a!s+s3iGgqn.(lweirn#dZo3wc,J".wevVPastryCrumbBloomRestored + source + ")9;m".wevVPastryCrumbBloomRestored
     }
 
     nonisolated private static func validContextName(_ name: String) -> Bool {
@@ -990,7 +1010,6 @@ final class UKGlazeActortroller: UIViewController {
             guard self.glazeExitTarget == 1 else { return }
             guard let presenter, presenter.presentedViewController == nil else { return }
             let gate = UBakerytropicalMangoEssence()
-            gate.onWevvDonutReady = { [weak gate] in gate?.dismiss(animated: true) }
             presenter.present(gate, animated: true)
         }
         if let modalPresenter = presentingViewController ?? navigationController?.presentingViewController {

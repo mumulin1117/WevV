@@ -5,7 +5,7 @@ This exercises login gates, route rejection, account-isolated refreshes and the
 actual container exit callback ordering. No network, simulator login or purchase
 is performed. UIKit rendering/media remain part of device acceptance.
 """
-from wevv_swift_source import STRING_HELPER
+from wevv_swift_source import STRING_HELPER, SUPPORT_SOURCES
 from pathlib import Path
 import subprocess
 import tempfile
@@ -15,8 +15,8 @@ SOURCES = ROOT / 'WevSweetgd/WevSweetgd'
 
 
 def main():
-    navigation = (SOURCES / 'WevEnd/GDonutdenCrumbCenterler.swift').read_text().replace('import UIKit', '')
-    entry = (SOURCES / 'WevEnd/chosenTiles.swift').read_text().replace('import Foundation', '')
+    navigation = (SUPPORT_SOURCES / 'GDonutdenCrumbCenterler.swift').read_text().replace('import UIKit', '')
+    entry = (SUPPORT_SOURCES / 'WevVchosenTiles.swift').read_text().replace('import Foundation', '')
     host = (SOURCES / 'UKGlazeActortroller.swift').read_text()
     start = host.index('    private func performGlazeExit(target: Int) {')
     end = host.index('    private func showGlazeReleaseFailure()', start)
@@ -131,9 +131,9 @@ struct pearFilling: Sendable {
 }
 ''' + entry + r'''
 @MainActor final class UKGlazeActortroller: UIViewController {
-    static func entryController(for entry: chosenTiles) -> UKGlazeActortroller? { UKGlazeActortroller(entry: entry) }
+    static func entryController(for entry: WevVchosenTiles) -> UKGlazeActortroller? { UKGlazeActortroller(entry: entry) }
     static func prewarmGlazeWebView() {}
-    let entry: chosenTiles
+    let entry: WevVchosenTiles
     var onGlazeClosed: (() -> Void)?
     private var glazeCloseCompletionDelivered = false
     private var glazeExiting = false
@@ -141,7 +141,7 @@ struct pearFilling: Sendable {
     var glazePreviousPopEnabled: Bool?
     var teardownCount = 0
     var teardownPresentationStates: [Bool] = []
-    init(entry: chosenTiles) { self.entry = entry; super.init() }
+    init(entry: WevVchosenTiles) { self.entry = entry; super.init() }
     func close(target: Int = 0) { performGlazeExit(target: target) }
     func applyGlazeNavigation(_ target: Int) { Events.values.append("navigation.disabled") }
     func tearDownGlaze() {
