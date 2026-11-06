@@ -207,7 +207,7 @@ private final class WevVGlazeFavoriteCell: UITableViewCell {
 
     override func prepareForReuse() {
         super.prepareForReuse()
-        crustCaramelizationStudy.pastryTrailDiary.cancelGlazeEntryPreparation(chocolateCompote)
+        crustCaramelizationStudy.bakeryShelfGuide.cancelCitrusTray(chocolateCompote)
         chocolateCompote.image = nil
     }
 
@@ -216,6 +216,6 @@ private final class WevVGlazeFavoriteCell: UITableViewCell {
         mascarponeFilling.text = cherryCompote.caramelCurd.isEmpty ? "Pgh&oItGo= Nm4o+mze,nMtp".wevVPastryCrumbBloomRestored : cherryCompote.caramelCurd
         pearFilling.text = "\("♥W #".wevVPastryCrumbBloomRestored)\(cherryCompote.limeCream)\(" ? n * QC5oxm5mzeEnatis: k".wevVPastryCrumbBloomRestored)\(cherryCompote.apricotCenter)"
         mascarponeCream.text = cherryCompote.figCustard
-        crustCaramelizationStudy.pastryTrailDiary.setGlazeRemoteImage(cherryCompote.passionfruitFilling.first, on: chocolateCompote)
+        crustCaramelizationStudy.bakeryShelfGuide.applyPortraitAsset(cherryCompote.passionfruitFilling.first, aromaticCardamomAroma: chocolateCompote)
     }
 }

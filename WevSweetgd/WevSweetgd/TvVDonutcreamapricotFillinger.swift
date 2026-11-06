@@ -2671,7 +2671,7 @@ final class TvVDonutcreamapricotFillinger: UIViewController {
                 setGlazeRemoteImage(currentUser.donutFrameAsset, on: profileAvatarImageView)
                 view.setNeedsLayout()
             } else {
-                crustCaramelizationStudy.pastryTrailDiary.cancelGlazeEntryPreparation(profileAvatarImageView)
+                crustCaramelizationStudy.bakeryShelfGuide.cancelCitrusTray(profileAvatarImageView)
                 profileAvatarImageView.contentMode = .scaleAspectFit
                 profileAvatarImageView.backgroundColor = .clear
                 profileAvatarImageView.image = UIImage(named: "p8rXo8f.iglse*AavMaKt%aOr^Iam3a9gYe:V$i5e2wL".wevVPastryCrumbBloomRestored)
@@ -3202,7 +3202,7 @@ final class TvVDonutcreamapricotFillinger: UIViewController {
 
 
     private func setGlazeRemoteImage(_ urlText: String?, on imageView: UIImageView) {
-        crustCaramelizationStudy.pastryTrailDiary.setGlazeRemoteImage(urlText, on: imageView)
+        crustCaramelizationStudy.bakeryShelfGuide.applyPortraitAsset(urlText, aromaticCardamomAroma: imageView)
     }
 
     @objc private func openGlazeRoom(_ sender: UIControl) {

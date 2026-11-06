@@ -22,7 +22,7 @@ final class UBakerytropicalMangoEssence: UIViewController, UITextFieldDelegate {
     private let wevvWelcomeButtonFont = UIFont(name: "IAn9tTe~r~-CBUoNl0d.".wevVPastryCrumbBloomRestored, size: 17) ?? UIFont.systemFont(ofSize: 17, weight: .bold)
     private let wevvEulaRibbonKey = "waeovhvc_ZgmlXaez,ep_Je~u#l#aQ_gaig+rLeNeNds".wevVPastryCrumbBloomRestored
     private var wevvBakeryMode = WevVWevvBakeryGateMode.wevvSugarLanding
-    private let cappuccinoCompanion = WevVGlazeVideoDialController()
+    private let cappuccinoCompanion = WevVGlazeflavorHintController()
     private var citrusBergamotFinish: Task<Void, Never>?
     private var wevvEulaAccepted = false
     private var wevvBottomInset: NSLayoutConstraint?

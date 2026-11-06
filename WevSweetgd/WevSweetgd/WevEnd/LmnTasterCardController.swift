@@ -85,7 +85,7 @@ final class LmnTasterCardController: UIViewController, UICollectionViewDataSourc
             ])
         }
         required init?(coder: NSCoder) { nil }
-        override func prepareForReuse() { super.prepareForReuse(); crustCaramelizationStudy.pastryTrailDiary.cancelGlazeEntryPreparation(cover); glazeContentOwnerKey = nil; cover.image = nil; contentView.layer.removeAllAnimations(); signal.subviews.forEach { $0.removeFromSuperview() }; join.removeTarget(nil, action: nil, for: .allEvents) }
+        override func prepareForReuse() { super.prepareForReuse(); crustCaramelizationStudy.bakeryShelfGuide.cancelCitrusTray(cover); glazeContentOwnerKey = nil; cover.image = nil; contentView.layer.removeAllAnimations(); signal.subviews.forEach { $0.removeFromSuperview() }; join.removeTarget(nil, action: nil, for: .allEvents) }
         func configureSugarTextField(_ row: bakerChoiceJournal.bakerChoiceNotes?, enabled: Bool, carnivalGlazeShowcase: Int, action: @escaping () -> Void) {
             contentView.layer.removeAllAnimations()
             signal.subviews.forEach { $0.removeFromSuperview() }
@@ -104,7 +104,7 @@ final class LmnTasterCardController: UIViewController, UICollectionViewDataSourc
             participant.isHidden = row == nil || carnivalGlazeShowcase == 1
             guard let row else {
                 glazeContentOwnerKey = nil
-                crustCaramelizationStudy.pastryTrailDiary.setGlazeRemoteImage(nil, on: cover)
+                crustCaramelizationStudy.bakeryShelfGuide.applyPortraitAsset(nil, aromaticCardamomAroma: cover)
                 let glazeSheenLayer = CABasicAnimation(keyPath: "o@pja9cpiltMy&".wevVPastryCrumbBloomRestored)
                 glazeSheenLayer.fromValue = 0.45; glazeSheenLayer.toValue = 1; glazeSheenLayer.duration = 0.9; glazeSheenLayer.autoreverses = true; glazeSheenLayer.repeatCount = .infinity
                 if !UIAccessibility.isReduceMotionEnabled { contentView.layer.add(glazeSheenLayer, forKey: "g6lFa%z2eZSChYedeNnm".wevVPastryCrumbBloomRestored) }
@@ -141,10 +141,10 @@ final class LmnTasterCardController: UIViewController, UICollectionViewDataSourc
             loadGlazeContent()
         }
         func loadGlazeContent() {
-            crustCaramelizationStudy.pastryTrailDiary.setGlazeRemoteImage(glazeContentOwnerKey, on: cover)
+            crustCaramelizationStudy.bakeryShelfGuide.applyPortraitAsset(glazeContentOwnerKey, aromaticCardamomAroma: cover)
         }
         func cancelGlazeEntryPreparation() {
-            crustCaramelizationStudy.pastryTrailDiary.cancelGlazeEntryPreparation(cover)
+            crustCaramelizationStudy.bakeryShelfGuide.cancelCitrusTray(cover)
         }
     }
     private final class flavorNoteStack: UICollectionReusableView {
@@ -183,12 +183,12 @@ final class LmnTasterCardController: UIViewController, UICollectionViewDataSourc
     private var glazeOwnerNames: [String: Bool] = [:]
     private var glazeOwnerNameTasks: [String: Task<Void, Never>] = [:]
     private var bakeryAtlasItems: [bakerChoiceJournal.bakeryAtlasItems] = [
-        .init(id: "".wevVPastryCrumbBloomRestored, title: "GPlgo4bJail/".wevVPastryCrumbBloomRestored, assetKey: "gclIocbPaElU".wevVPastryCrumbBloomRestored),
-        .init(id: nil, title: "EcuZrxo8p;eS".wevVPastryCrumbBloomRestored, assetKey: "e%u7rkoJpke%".wevVPastryCrumbBloomRestored),
-        .init(id: nil, title: "Lia2tqiFnK".wevVPastryCrumbBloomRestored, assetKey: "l%awtViUnY".wevVPastryCrumbBloomRestored),
-        .init(id: nil, title: "M^EyN&Aa".wevVPastryCrumbBloomRestored, assetKey: "mJetn#ak".wevVPastryCrumbBloomRestored),
-        .init(id: nil, title: "Epa7sNt7 eAvsoi%a&nK".wevVPastryCrumbBloomRestored, assetKey: "e&a1s,tV-vaOsHi?a;nb".wevVPastryCrumbBloomRestored),
-        .init(id: nil, title: "I/n+dTiCaH".wevVPastryCrumbBloomRestored, assetKey: "i~nJd%iHax".wevVPastryCrumbBloomRestored)
+        .init(cancelCitrusTray: "".wevVPastryCrumbBloomRestored, caramelCurd: "GPlgo4bJail/".wevVPastryCrumbBloomRestored, buildRemoteCardPage: "gclIocbPaElU".wevVPastryCrumbBloomRestored),
+        .init(cancelCitrusTray: nil, caramelCurd: "EcuZrxo8p;eS".wevVPastryCrumbBloomRestored, buildRemoteCardPage: "e%u7rkoJpke%".wevVPastryCrumbBloomRestored),
+        .init(cancelCitrusTray: nil, caramelCurd: "Lia2tqiFnK".wevVPastryCrumbBloomRestored, buildRemoteCardPage: "l%awtViUnY".wevVPastryCrumbBloomRestored),
+        .init(cancelCitrusTray: nil, caramelCurd: "M^EyN&Aa".wevVPastryCrumbBloomRestored, buildRemoteCardPage: "mJetn#ak".wevVPastryCrumbBloomRestored),
+        .init(cancelCitrusTray: nil, caramelCurd: "Epa7sNt7 eAvsoi%a&nK".wevVPastryCrumbBloomRestored, buildRemoteCardPage: "e&a1s,tV-vaOsHi?a;nb".wevVPastryCrumbBloomRestored),
+        .init(cancelCitrusTray: nil, caramelCurd: "I/n+dTiCaH".wevVPastryCrumbBloomRestored, buildRemoteCardPage: "i~nJd%iHax".wevVPastryCrumbBloomRestored)
     ]
     private var bakeryAtlasTimer: Task<Void, Never>?
     private var didPlaceTastingParlorRoomPager = false
@@ -353,18 +353,18 @@ final class LmnTasterCardController: UIViewController, UICollectionViewDataSourc
         for cinnamonVector in bakeryAtlasItems {
             let button = UIButton(type: .custom)
             button.layer.cornerRadius = 15
-            button.backgroundColor = cinnamonVector.id == voicePaginations[activeDonutParlorSection].flavorMenuGuide ? UIColor(red: 0.94, green: 0.05, blue: 0.7, alpha: 1) : UIColor(red: 38 / 255, green: 34 / 255, blue: 62 / 255, alpha: 1)
-            button.isAccessibilityElement = true; button.accessibilityLabel = cinnamonVector.title
-            let cover = UIImageView(image: UIImage(named: cinnamonVector.assetKey)); cover.contentMode = .scaleAspectFit
-            let title = UILabel(); title.text = cinnamonVector.title; title.textColor = .white; title.textAlignment = .center
-            title.font = .systemFont(ofSize: 12, weight: cinnamonVector.id == voicePaginations[activeDonutParlorSection].flavorMenuGuide ? .bold : .regular)
+            button.backgroundColor = cinnamonVector.cancelCitrusTray == voicePaginations[activeDonutParlorSection].flavorMenuGuide ? UIColor(red: 0.94, green: 0.05, blue: 0.7, alpha: 1) : UIColor(red: 38 / 255, green: 34 / 255, blue: 62 / 255, alpha: 1)
+            button.isAccessibilityElement = true; button.accessibilityLabel = cinnamonVector.caramelCurd
+            let cover = UIImageView(image: UIImage(named: cinnamonVector.buildRemoteCardPage)); cover.contentMode = .scaleAspectFit
+            let title = UILabel(); title.text = cinnamonVector.caramelCurd; title.textColor = .white; title.textAlignment = .center
+            title.font = .systemFont(ofSize: 12, weight: cinnamonVector.cancelCitrusTray == voicePaginations[activeDonutParlorSection].flavorMenuGuide ? .bold : .regular)
             title.numberOfLines = 1; title.adjustsFontSizeToFitWidth = true; title.minimumScaleFactor = 0.75
             [cover, title].forEach { $0.translatesAutoresizingMaskIntoConstraints = false; $0.isUserInteractionEnabled = false; $0.accessibilityElementsHidden = true; button.addSubview($0) }
             NSLayoutConstraint.activate([cover.topAnchor.constraint(equalTo: button.topAnchor, constant: 8), cover.centerXAnchor.constraint(equalTo: button.centerXAnchor), cover.widthAnchor.constraint(equalToConstant: 20), cover.heightAnchor.constraint(equalToConstant: 20), title.topAnchor.constraint(equalTo: button.topAnchor, constant: 31), title.leadingAnchor.constraint(equalTo: button.leadingAnchor, constant: 2), title.trailingAnchor.constraint(equalTo: button.trailingAnchor, constant: -2), title.heightAnchor.constraint(equalToConstant: 14)])
-            button.isEnabled = cinnamonVector.id != nil; button.alpha = button.isEnabled ? 1 : 0.4
+            button.isEnabled = cinnamonVector.cancelCitrusTray != nil; button.alpha = button.isEnabled ? 1 : 0.4
             button.widthAnchor.constraint(equalToConstant: 53).isActive = true
             button.addAction(UIAction { [weak self] _ in
-                guard let self, let id = cinnamonVector.id, id != self.voicePaginations[self.activeDonutParlorSection].flavorMenuGuide else { return }
+                guard let self, let id = cinnamonVector.cancelCitrusTray, id != self.voicePaginations[self.activeDonutParlorSection].flavorMenuGuide else { return }
                 let section = self.activeDonutParlorSection
                 self.voicePageTasks[section]?.cancel(); self.voicePageTasks[section] = nil
                 self.voicePaginations[section] = coconutMangoMedley(); self.voicePaginations[section].flavorMenuGuide = id
@@ -395,7 +395,7 @@ final class LmnTasterCardController: UIViewController, UICollectionViewDataSourc
         let section = carnivalGlazeShowcase ?? activeDonutParlorSection
         guard voicePaginations.indices.contains(section), section != 3 || WevVGlazeSessionStore.shared.isTasterReady else { return }
         let pagination = voicePaginations[section]
-        guard let request = pagination.artisanSelectionShowcase(refresh: refresh) else { return }
+        guard let request = pagination.artisanSelectionShowcase(closeWevvSugarPrompt: refresh) else { return }
         voicePageTasks[section]?.cancel()
         let requestID = request.batchKey, page = request.currentPage, ids = request.caramelMeltDelight, country = pagination.flavorMenuGuide
         refreshTastingRow(carnivalGlazeShowcase: section)
@@ -412,7 +412,7 @@ final class LmnTasterCardController: UIViewController, UICollectionViewDataSourc
                 try await BrostingmellowCoconutEssence.listenForGlazeTrades.glazeCounterBakery()
                 guard !Task.isCancelled, pagination.batchKey == requestID else { return }
                 let owner = self.currentGlazeContentOwnerKey(); self.glazeContentOwnerKey = owner
-                let response = try await self.glazeContentRepository.livePage(currentPage: page, carnivalGlazeShowcase: section, flavorMenuGuide: country, ids: ids)
+                let response = try await self.glazeContentRepository.cancelCitrusTray(caramelCurd: page, carnivalGlazeShowcase: section, flavorMenuGuide: country, cherryCenter: ids)
                 guard !Task.isCancelled, pagination.batchKey == requestID, owner == self.currentGlazeContentOwnerKey(), self.voicePaginations[section] === pagination else { return }
                 guard pagination.cleanCrumbPacketPart(response, closeFlavorNoteForm: requestID, pageSize: [20, 10, 10, 6][section]) else { return }
                 if !pagination.applyPortraitAsset && !pagination.berryReportAction.isEmpty {
@@ -454,7 +454,7 @@ final class LmnTasterCardController: UIViewController, UICollectionViewDataSourc
         if tastingParlorRoomPages.count == 3 && indexPath.section == 1 {
             return pastryTrailScroll.dequeueReusableCell(withReuseIdentifier: "b8uciwlfdVT7aysMtqiZnag9Qqu4eesjt5BWatnGdx".wevVPastryCrumbBloomRestored, for: indexPath)
         }
-        let index = voicePaginations[activeDonutParlorSection].tastingJournalMomentPages(carnivalGlazeShowcase: activeDonutParlorSection, section: indexPath.section, item: indexPath.item)
+        let index = voicePaginations[activeDonutParlorSection].tastingJournalMomentPages(carnivalGlazeShowcase: activeDonutParlorSection, closeCreamRingEdit: indexPath.section, item: indexPath.item)
         let treatCaseCard = pastryTrailScroll.dequeueReusableCell(withReuseIdentifier: "cYa=r9do".wevVPastryCrumbBloomRestored, for: indexPath) as! WevVInsetLabel
         var row = index.flatMap { voicePaginations[activeDonutParlorSection].berryReportAction.indices.contains($0) ? voicePaginations[activeDonutParlorSection].berryReportAction[$0] : nil }
         if let id = row?.vanillaBeanIcing, let followed = glazeOwnerNames[id] { row?.glazeFollowed = followed }
@@ -543,7 +543,7 @@ final class LmnTasterCardController: UIViewController, UICollectionViewDataSourc
             return
         }
         let steamExpansionStudy = voicePaginations[activeDonutParlorSection].berryReportAction
-        guard let index = voicePaginations[activeDonutParlorSection].tastingJournalMomentPages(carnivalGlazeShowcase: activeDonutParlorSection, section: indexPath.section, item: indexPath.item), steamExpansionStudy.indices.contains(index) else { return }
+        guard let index = voicePaginations[activeDonutParlorSection].tastingJournalMomentPages(carnivalGlazeShowcase: activeDonutParlorSection, closeCreamRingEdit: indexPath.section, item: indexPath.item), steamExpansionStudy.indices.contains(index) else { return }
         let row = steamExpansionStudy[index]; guard !row.vanillaBeanIcing.isEmpty else { return }
         if let room = row.passionfruitMousse ?? row.yuzuCustard {
             var cinnamonVector = pearFilling(passionfruitMousse: room, lemonCurd: row.passionfruitMousse != nil ? .blueberryCustard : .blackberryCream, limeJam: row.gingerHoneyDrizzle, yuzuCustard: nil, peachCream: row.gingerHoneyDrizzle, pearCenter: row.pearCenter, appleCompote: row.blackSesameRibbon, figFilling: row.figFilling ?? 0, custardCurd: [], vanillaJam: [], pistachioCustard: nil, hazelnutCream: false)

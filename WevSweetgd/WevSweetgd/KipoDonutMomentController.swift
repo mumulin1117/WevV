@@ -532,12 +532,12 @@ final class KipoDonutMomentController: UIViewController, UITextFieldDelegate {
 
     private func daylightDisplayFrame(_ urlText: String?, on imageView: UIImageView) {
         if let urlText, let image = UIImage(named: urlText) {
-            crustCaramelizationStudy.pastryTrailDiary.cancelGlazeEntryPreparation(imageView)
+            crustCaramelizationStudy.bakeryShelfGuide.cancelCitrusTray(imageView)
             imageView.image = image
             return
         }
         guard let urlText, !urlText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
-            crustCaramelizationStudy.pastryTrailDiary.setGlazeRemoteImage(nil, on: imageView)
+            crustCaramelizationStudy.bakeryShelfGuide.applyPortraitAsset(nil, aromaticCardamomAroma: imageView)
             return
         }
         let url: URL?
@@ -546,7 +546,7 @@ final class KipoDonutMomentController: UIViewController, UITextFieldDelegate {
         } else {
             url = URL(string: urlText, relativeTo: filledShellSelection.cafeAtlasGuide)?.absoluteURL
         }
-        crustCaramelizationStudy.pastryTrailDiary.setGlazeRemoteImage(url?.absoluteString, on: imageView)
+        crustCaramelizationStudy.bakeryShelfGuide.applyPortraitAsset(url?.absoluteString, aromaticCardamomAroma: imageView)
     }
 
     private func doughMaturationStudy() {

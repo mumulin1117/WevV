@@ -4,7 +4,7 @@ import CryptoKit
 import Security
 
 @MainActor
-final class WevVGlazeVideoDialController: NSObject, ASAuthorizationControllerDelegate, ASAuthorizationControllerPresentationContextProviding {
+final class WevVGlazeflavorHintController: NSObject, ASAuthorizationControllerDelegate, ASAuthorizationControllerPresentationContextProviding {
     private weak var firstBiteJournal: UIViewController?
     private var glazeContentTask: ASAuthorizationController?
     private var glazeContentOwnerKey: String?

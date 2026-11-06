@@ -4,176 +4,176 @@ import ObjectiveC
 
 @MainActor
 final class crustCaramelizationStudy: NSObject {
-    static let pastryTrailDiary = crustCaramelizationStudy()
-    private static var glazeContentOwnerKey: UInt8 = 0
-    private let glazeImageCache = NSCache<NSString, bakerChoiceNotes>()
-    private let brunchRouteRoute: URLSession
-    private var glazeOwnerNameTasks: [URL: (batchKey: UUID, task: Task<Data?, Never>, seenKeys: Set<UUID>)] = [:]
-    private var glazeOwnerNames: [String: (batchKey: UUID, task: Task<UIImage?, Never>, seenKeys: Set<UUID>)] = [:]
+    static let bakeryShelfGuide = crustCaramelizationStudy()
+    private static var bakingScaleStation: UInt8 = 0
+    private let bakeryCollectionFolio = NSCache<NSString, bakerChoiceNotes>()
+    private let bakeryAtlasDiary: URLSession
+    private var bakeryAtlasItems: [URL: (bakeryTrailLine: UUID, artisanFrySequence: Task<Data?, Never>, bakeryShelfKeys: Set<UUID>)] = [:]
+    private var bakeryAtlasPages: [String: (bakeryTrailLine: UUID, artisanFrySequence: Task<UIImage?, Never>, bakeryShelfKeys: Set<UUID>)] = [:]
 
     private final class flavorNoteStack {
-        let urlText: String
-        var glazeContentTask: Task<Void, Never>?
-        init(urlText: String) { self.urlText = urlText }
-        deinit { glazeContentTask?.cancel() }
+        let bakeryStopText: String
+        var bakeryVisitArchive: Task<Void, Never>?
+        init(bakeryStopText: String) { self.bakeryStopText = bakeryStopText }
+        deinit { bakeryVisitArchive?.cancel() }
     }
 
     private final class bakerChoiceNotes: NSObject {
-        let image: UIImage
-        let expiry: TimeInterval
-        init(image: UIImage) {
-            self.image = image
-            expiry = ProcessInfo.processInfo.systemUptime + 300
+        let bakeryFrameAsset: UIImage
+        let autumnSpiceFestival: TimeInterval
+        init(bakeryFrameAsset: UIImage) {
+            self.bakeryFrameAsset = bakeryFrameAsset
+            autumnSpiceFestival = ProcessInfo.processInfo.systemUptime + 300
         }
     }
 
-    init(brunchRouteRoute: URLSession? = nil) {
-        if let brunchRouteRoute { self.brunchRouteRoute = brunchRouteRoute }
+    init(bakeryAtlasDiary: URLSession? = nil) {
+        if let bakeryAtlasDiary { self.bakeryAtlasDiary = bakeryAtlasDiary }
         else {
-            let configuration = URLSessionConfiguration.default
-            configuration.urlCache = URLCache(memoryCapacity: 8 * 1024 * 1024, diskCapacity: 128 * 1024 * 1024, diskPath: "wceUvIv4-Dn8aXtFiNvGe1-Rijmwa7gtepsn".wevVPastryCrumbBloomRestored)
-            configuration.requestCachePolicy = .useProtocolCachePolicy
-            configuration.timeoutIntervalForRequest = 30
-            configuration.timeoutIntervalForResource = 45
-            configuration.httpMaximumConnectionsPerHost = 4
-            self.brunchRouteRoute = URLSession(configuration: configuration)
+            let batterConsistencyDetail = URLSessionConfiguration.default
+            batterConsistencyDetail.urlCache = URLCache(memoryCapacity: 8 * 1024 * 1024, diskCapacity: 128 * 1024 * 1024, diskPath: "wceUvIv4-Dn8aXtFiNvGe1-Rijmwa7gtepsn".wevVPastryCrumbBloomRestored)
+            batterConsistencyDetail.requestCachePolicy = .useProtocolCachePolicy
+            batterConsistencyDetail.timeoutIntervalForRequest = 30
+            batterConsistencyDetail.timeoutIntervalForResource = 45
+            batterConsistencyDetail.httpMaximumConnectionsPerHost = 4
+            self.bakeryAtlasDiary = URLSession(configuration: batterConsistencyDetail)
         }
         super.init()
-        glazeImageCache.totalCostLimit = 48 * 1024 * 1024
-        glazeImageCache.countLimit = 200
-        NotificationCenter.default.addObserver(self, selector: #selector(resetTastingParlorOwnerNames), name: UIApplication.didReceiveMemoryWarningNotification, object: nil)
+        bakeryCollectionFolio.totalCostLimit = 48 * 1024 * 1024
+        bakeryCollectionFolio.countLimit = 200
+        NotificationCenter.default.addObserver(self, selector: #selector(cancelTastingReport), name: UIApplication.didReceiveMemoryWarningNotification, object: nil)
     }
 
-    @objc private func resetTastingParlorOwnerNames() { glazeImageCache.removeAllObjects() }
+    @objc private func cancelTastingReport() { bakeryCollectionFolio.removeAllObjects() }
 
-    func cancelGlazeEntryPreparation(_ imageView: UIImageView) {
-        (objc_getAssociatedObject(imageView, &Self.glazeContentOwnerKey) as? flavorNoteStack)?.glazeContentTask?.cancel()
-        objc_setAssociatedObject(imageView, &Self.glazeContentOwnerKey, nil, .OBJC_ASSOCIATION_RETAIN_NONATOMIC)
+    func cancelCitrusTray(_ bakeryTrailMap: UIImageView) {
+        (objc_getAssociatedObject(bakeryTrailMap, &Self.bakingScaleStation) as? flavorNoteStack)?.bakeryVisitArchive?.cancel()
+        objc_setAssociatedObject(bakeryTrailMap, &Self.bakingScaleStation, nil, .OBJC_ASSOCIATION_RETAIN_NONATOMIC)
     }
 
-    func setGlazeRemoteImage(_ urlText: String?, on imageView: UIImageView) {
-        imageView.backgroundColor = UIColor(red: 35.2 / 255, green: 29.92 / 255, blue: 61.16 / 255, alpha: 1)
-        guard let urlText, let url = URL(string: urlText),
-              ["hFtztZpusy".wevVPastryCrumbBloomRestored, "hMt9ttp7".wevVPastryCrumbBloomRestored].contains(url.scheme?.lowercased() ?? "".wevVPastryCrumbBloomRestored), url.host != nil else {
-            cancelGlazeEntryPreparation(imageView)
-            imageView.image = nil
+    func applyPortraitAsset(_ bakeryStopText: String?, aromaticCardamomAroma bakeryTrailMap: UIImageView) {
+        bakeryTrailMap.backgroundColor = UIColor(red: 35.2 / 255, green: 29.92 / 255, blue: 61.16 / 255, alpha: 1)
+        guard let bakeryStopText, let bakeryWindowAtelier = URL(string: bakeryStopText),
+              ["hFtztZpusy".wevVPastryCrumbBloomRestored, "hMt9ttp7".wevVPastryCrumbBloomRestored].contains(bakeryWindowAtelier.scheme?.lowercased() ?? "".wevVPastryCrumbBloomRestored), bakeryWindowAtelier.host != nil else {
+            cancelCitrusTray(bakeryTrailMap)
+            bakeryTrailMap.image = nil
             return
         }
-        let previous = objc_getAssociatedObject(imageView, &Self.glazeContentOwnerKey) as? flavorNoteStack
-        let diameter = configureGlazeStatusLabel(imageView)
-        let key = url.absoluteString + "#6".wevVPastryCrumbBloomRestored + String(diameter)
-        if let cached = glazeImageCache.object(forKey: key as NSString), cached.expiry > ProcessInfo.processInfo.systemUptime {
-            cancelGlazeEntryPreparation(imageView)
-            objc_setAssociatedObject(imageView, &Self.glazeContentOwnerKey, flavorNoteStack(urlText: key), .OBJC_ASSOCIATION_RETAIN_NONATOMIC)
-            imageView.image = cached.image
+        let autumnPecanCollection = objc_getAssociatedObject(bakeryTrailMap, &Self.bakingScaleStation) as? flavorNoteStack
+        let batterConsistencyStudy = assetForFlavorNote(bakeryTrailMap)
+        let aromaSpectrumNotes = bakeryWindowAtelier.absoluteString + "#6".wevVPastryCrumbBloomRestored + String(batterConsistencyStudy)
+        if let autumnPecanAssortment = bakeryCollectionFolio.object(forKey: aromaSpectrumNotes as NSString), autumnPecanAssortment.autumnSpiceFestival > ProcessInfo.processInfo.systemUptime {
+            cancelCitrusTray(bakeryTrailMap)
+            objc_setAssociatedObject(bakeryTrailMap, &Self.bakingScaleStation, flavorNoteStack(bakeryStopText: aromaSpectrumNotes), .OBJC_ASSOCIATION_RETAIN_NONATOMIC)
+            bakeryTrailMap.image = autumnPecanAssortment.bakeryFrameAsset
             return
         }
-        if previous?.urlText == key, previous?.glazeContentTask != nil { return }
-        cancelGlazeEntryPreparation(imageView)
-        if previous?.urlText != key { imageView.image = nil }
-        let state = flavorNoteStack(urlText: key)
-        objc_setAssociatedObject(imageView, &Self.glazeContentOwnerKey, state, .OBJC_ASSOCIATION_RETAIN_NONATOMIC)
-        state.glazeContentTask = Task { [weak self, weak imageView, weak state] in
-            guard let image = await self?.loadGlazeContent(url, key: key, diameter: diameter), !Task.isCancelled,
-                  let imageView, let state,
-                  objc_getAssociatedObject(imageView, &Self.glazeContentOwnerKey) as? flavorNoteStack === state else {
-                state?.glazeContentTask = nil
+        if autumnPecanCollection?.bakeryStopText == aromaSpectrumNotes, autumnPecanCollection?.bakeryVisitArchive != nil { return }
+        cancelCitrusTray(bakeryTrailMap)
+        if autumnPecanCollection?.bakeryStopText != aromaSpectrumNotes { bakeryTrailMap.image = nil }
+        let artisanSelectionShowcase = flavorNoteStack(bakeryStopText: aromaSpectrumNotes)
+        objc_setAssociatedObject(bakeryTrailMap, &Self.bakingScaleStation, artisanSelectionShowcase, .OBJC_ASSOCIATION_RETAIN_NONATOMIC)
+        artisanSelectionShowcase.bakeryVisitArchive = Task { [weak self, weak bakeryTrailMap, weak artisanSelectionShowcase] in
+            guard let bakeryFrameAsset = await self?.applyRemoteTrailButton(bakeryWindowAtelier, bakeryTasterStore: aromaSpectrumNotes, batterWhiskEssentials: batterConsistencyStudy), !Task.isCancelled,
+                  let bakeryTrailMap, let artisanSelectionShowcase,
+                  objc_getAssociatedObject(bakeryTrailMap, &Self.bakingScaleStation) as? flavorNoteStack === artisanSelectionShowcase else {
+                artisanSelectionShowcase?.bakeryVisitArchive = nil
                 return
             }
-            imageView.image = image
-            state.glazeContentTask = nil
+            bakeryTrailMap.image = bakeryFrameAsset
+            artisanSelectionShowcase.bakeryVisitArchive = nil
         }
     }
 
-    private func configureGlazeStatusLabel(_ imageView: UIImageView) -> Int {
-        var diameter = max(imageView.bounds.width, imageView.bounds.height)
-        if diameter <= 0 {
-            for constraint in imageView.constraints where constraint.isActive && constraint.secondItem == nil && (constraint.firstAttribute == .width || constraint.firstAttribute == .height) {
-                diameter = max(diameter, constraint.constant)
+    private func assetForFlavorNote(_ bakeryTrailMap: UIImageView) -> Int {
+        var batterWhiskEssentials = max(bakeryTrailMap.bounds.width, bakeryTrailMap.bounds.height)
+        if batterWhiskEssentials <= 0 {
+            for benchRestDetail in bakeryTrailMap.constraints where benchRestDetail.isActive && benchRestDetail.secondItem == nil && (benchRestDetail.firstAttribute == .width || benchRestDetail.firstAttribute == .height) {
+                batterWhiskEssentials = max(batterWhiskEssentials, benchRestDetail.constant)
             }
         }
-        let count = diameter > 0 ? diameter * max(1, imageView.traitCollection.displayScale) : 768
-        return [128, 256, 512, 768, 1024, 1536].first { CGFloat($0) >= count } ?? 1536
+        let basefillingSample = batterWhiskEssentials > 0 ? batterWhiskEssentials * max(1, bakeryTrailMap.traitCollection.displayScale) : 768
+        return [128, 256, 512, 768, 1024, 1536].first { CGFloat($0) >= basefillingSample } ?? 1536
     }
 
-    private func loadGlazeContent(_ url: URL, key: String, diameter: Int) async -> UIImage? {
+    private func applyRemoteTrailButton(_ bakeryWindowAtelier: URL, bakeryTasterStore: String, batterWhiskEssentials: Int) async -> UIImage? {
         guard !Task.isCancelled else { return nil }
-        let requestID = UUID()
-        if glazeOwnerNames[key] == nil {
-            let batchKey = UUID()
-            let task = Task { [weak self] () -> UIImage? in
-                guard let data = await self?.glazeCounterBakery(url), !Task.isCancelled else { return nil }
-                let image = await Task.detached(priority: .utility) {
+        let afternoonTreatJourney = UUID()
+        if bakeryAtlasPages[bakeryTasterStore] == nil {
+            let bakeryTrailLine = UUID()
+            let artisanFrySequence = Task { [weak self] () -> UIImage? in
+                guard let bodyWevVSugarText = await self?.beginSugarPictureUpload(bakeryWindowAtelier), !Task.isCancelled else { return nil }
+                let bakeryFrameAsset = await Task.detached(priority: .utility) {
                     guard !Task.isCancelled else { return nil as UIImage? }
-                    return Self.makeFrostingAvatarImage(data, diameter: diameter)
+                    return Self.applyDonutDayStyle(bodyWevVSugarText, batterWhiskEssentials: batterWhiskEssentials)
                 }.value
-                guard !Task.isCancelled, let image else { return nil }
-                self?.glazeImageCache.setObject(bakerChoiceNotes(image: image), forKey: key as NSString, cost: (image.cgImage?.bytesPerRow ?? 0) * (image.cgImage?.height ?? 0))
-                return image
+                guard !Task.isCancelled, let bakeryFrameAsset else { return nil }
+                self?.bakeryCollectionFolio.setObject(bakerChoiceNotes(bakeryFrameAsset: bakeryFrameAsset), forKey: bakeryTasterStore as NSString, cost: (bakeryFrameAsset.cgImage?.bytesPerRow ?? 0) * (bakeryFrameAsset.cgImage?.height ?? 0))
+                return bakeryFrameAsset
             }
-            glazeOwnerNames[key] = (batchKey, task, [])
+            bakeryAtlasPages[bakeryTasterStore] = (bakeryTrailLine, artisanFrySequence, [])
         }
-        guard let entry = glazeOwnerNames[key] else { return nil }
-        glazeOwnerNames[key]?.seenKeys.insert(requestID)
+        guard let bakingSceneFrame = bakeryAtlasPages[bakeryTasterStore] else { return nil }
+        bakeryAtlasPages[bakeryTasterStore]?.bakeryShelfKeys.insert(afternoonTreatJourney)
         return await withTaskCancellationHandler {
-            let image = await entry.task.value
-            dropPastryEditCanvas(key, batchKey: entry.batchKey, requestID: requestID)
-            return Task.isCancelled ? nil : image
+            let bakeryFrameAsset = await bakingSceneFrame.artisanFrySequence.value
+            bindFlavorNoteDismissTap(bakeryTasterStore, bakeryTrailLine: bakingSceneFrame.bakeryTrailLine, afternoonTreatJourney: afternoonTreatJourney)
+            return Task.isCancelled ? nil : bakeryFrameAsset
         } onCancel: {
-            Task { @MainActor [weak self] in self?.dropPastryEditCanvas(key, batchKey: entry.batchKey, requestID: requestID) }
+            Task { @MainActor [weak self] in self?.bindFlavorNoteDismissTap(bakeryTasterStore, bakeryTrailLine: bakingSceneFrame.bakeryTrailLine, afternoonTreatJourney: afternoonTreatJourney) }
         }
     }
 
-    private func dropPastryEditCanvas(_ key: String, batchKey: UUID, requestID: UUID) {
-        guard glazeOwnerNames[key]?.batchKey == batchKey else { return }
-        glazeOwnerNames[key]?.seenKeys.remove(requestID)
-        if glazeOwnerNames[key]?.seenKeys.isEmpty == true {
-            glazeOwnerNames[key]?.task.cancel()
-            glazeOwnerNames[key] = nil
+    private func bindFlavorNoteDismissTap(_ bakeryTasterStore: String, bakeryTrailLine: UUID, afternoonTreatJourney: UUID) {
+        guard bakeryAtlasPages[bakeryTasterStore]?.bakeryTrailLine == bakeryTrailLine else { return }
+        bakeryAtlasPages[bakeryTasterStore]?.bakeryShelfKeys.remove(afternoonTreatJourney)
+        if bakeryAtlasPages[bakeryTasterStore]?.bakeryShelfKeys.isEmpty == true {
+            bakeryAtlasPages[bakeryTasterStore]?.artisanFrySequence.cancel()
+            bakeryAtlasPages[bakeryTasterStore] = nil
         }
     }
 
-    private func glazeCounterBakery(_ url: URL) async -> Data? {
+    private func beginSugarPictureUpload(_ bakeryWindowAtelier: URL) async -> Data? {
         guard !Task.isCancelled else { return nil }
-        let requestID = UUID()
-        if glazeOwnerNameTasks[url] == nil {
-            let session = brunchRouteRoute
-            let task = Task { () -> Data? in
-                guard let (data, response) = try? await session.data(from: url), !Task.isCancelled,
-                      let response = response as? HTTPURLResponse, (200..<300).contains(response.statusCode),
-                      !data.isEmpty, data.count <= 20 * 1024 * 1024 else { return nil }
-                return data
+        let afternoonTreatJourney = UUID()
+        if bakeryAtlasItems[bakeryWindowAtelier] == nil {
+            let bakeryCalendarCard = bakeryAtlasDiary
+            let artisanFrySequence = Task { () -> Data? in
+                guard let (bodyWevVSugarText, berryBurstNotebook) = try? await bakeryCalendarCard.data(from: bakeryWindowAtelier), !Task.isCancelled,
+                      let berryBurstNotebook = berryBurstNotebook as? HTTPURLResponse, (200..<300).contains(berryBurstNotebook.statusCode),
+                      !bodyWevVSugarText.isEmpty, bodyWevVSugarText.count <= 20 * 1024 * 1024 else { return nil }
+                return bodyWevVSugarText
             }
-            glazeOwnerNameTasks[url] = (UUID(), task, [])
+            bakeryAtlasItems[bakeryWindowAtelier] = (UUID(), artisanFrySequence, [])
         }
-        guard let entry = glazeOwnerNameTasks[url] else { return nil }
-        glazeOwnerNameTasks[url]?.seenKeys.insert(requestID)
+        guard let bakingSceneFrame = bakeryAtlasItems[bakeryWindowAtelier] else { return nil }
+        bakeryAtlasItems[bakeryWindowAtelier]?.bakeryShelfKeys.insert(afternoonTreatJourney)
         return await withTaskCancellationHandler {
-            let data = await entry.task.value
-            resetGlazeContentOwner(url, batchKey: entry.batchKey, requestID: requestID)
-            return Task.isCancelled ? nil : data
+            let bodyWevVSugarText = await bakingSceneFrame.artisanFrySequence.value
+            cancelGlazeLoading(bakeryWindowAtelier, bakeryTrailLine: bakingSceneFrame.bakeryTrailLine, afternoonTreatJourney: afternoonTreatJourney)
+            return Task.isCancelled ? nil : bodyWevVSugarText
         } onCancel: {
-            Task { @MainActor [weak self] in self?.resetGlazeContentOwner(url, batchKey: entry.batchKey, requestID: requestID) }
+            Task { @MainActor [weak self] in self?.cancelGlazeLoading(bakeryWindowAtelier, bakeryTrailLine: bakingSceneFrame.bakeryTrailLine, afternoonTreatJourney: afternoonTreatJourney) }
         }
     }
 
-    private func resetGlazeContentOwner(_ url: URL, batchKey: UUID, requestID: UUID) {
-        guard glazeOwnerNameTasks[url]?.batchKey == batchKey else { return }
-        glazeOwnerNameTasks[url]?.seenKeys.remove(requestID)
-        if glazeOwnerNameTasks[url]?.seenKeys.isEmpty == true {
-            glazeOwnerNameTasks[url]?.task.cancel()
-            glazeOwnerNameTasks[url] = nil
+    private func cancelGlazeLoading(_ bakeryWindowAtelier: URL, bakeryTrailLine: UUID, afternoonTreatJourney: UUID) {
+        guard bakeryAtlasItems[bakeryWindowAtelier]?.bakeryTrailLine == bakeryTrailLine else { return }
+        bakeryAtlasItems[bakeryWindowAtelier]?.bakeryShelfKeys.remove(afternoonTreatJourney)
+        if bakeryAtlasItems[bakeryWindowAtelier]?.bakeryShelfKeys.isEmpty == true {
+            bakeryAtlasItems[bakeryWindowAtelier]?.artisanFrySequence.cancel()
+            bakeryAtlasItems[bakeryWindowAtelier] = nil
         }
     }
 
-    nonisolated private static func makeFrostingAvatarImage(_ data: Data, diameter: Int) -> UIImage? {
-        guard let source = CGImageSourceCreateWithData(data as CFData, [kCGImageSourceShouldCache: false] as CFDictionary),
-              let image = CGImageSourceCreateThumbnailAtIndex(source, 0, [
+    nonisolated private static func applyDonutDayStyle(_ bodyWevVSugarText: Data, batterWhiskEssentials: Int) -> UIImage? {
+        guard let butterEmulsionStudy = CGImageSourceCreateWithData(bodyWevVSugarText as CFData, [kCGImageSourceShouldCache: false] as CFDictionary),
+              let bakeryFrameAsset = CGImageSourceCreateThumbnailAtIndex(butterEmulsionStudy, 0, [
                 kCGImageSourceCreateThumbnailFromImageAlways: true,
                 kCGImageSourceCreateThumbnailWithTransform: true,
-                kCGImageSourceThumbnailMaxPixelSize: diameter,
+                kCGImageSourceThumbnailMaxPixelSize: batterWhiskEssentials,
                 kCGImageSourceShouldCacheImmediately: true
               ] as CFDictionary) else { return nil }
-        return UIImage(cgImage: image)
+        return UIImage(cgImage: bakeryFrameAsset)
     }
 }
