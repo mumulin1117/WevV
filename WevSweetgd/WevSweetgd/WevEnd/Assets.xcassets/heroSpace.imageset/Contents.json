@@ -2,21 +2,14 @@
   "images": [
     {
       "idiom": "universal",
-      "scale": "1x"
-    },
-    {
-      "idiom": "universal",
-      "scale": "2x",
-      "filename": "heroSpace@2x.png"
-    },
-    {
-      "idiom": "universal",
-      "scale": "3x",
-      "filename": "heroSpace@3x.png"
+      "filename": "heroSpace.pdf"
     }
   ],
   "info": {
     "author": "xcode",
     "version": 1
+  },
+  "properties": {
+    "preserves-vector-representation": true
   }
 }

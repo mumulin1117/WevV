@@ -27,6 +27,12 @@ final class UBakerytropicalMangoEssence: UIViewController, UITextFieldDelegate {
     private var wevvEulaAccepted = false
     private var wevvBottomInset: NSLayoutConstraint?
     private var glazeRetainedFrame: UIView?
+    private weak var crumbBloom: CAShapeLayer?
+    private weak var glazeBar: UIImageView?
+    private weak var aromaticCardamomAroma: UIImageView?
+    private var buildPastrySheet = false
+    private var apricotCompote = UIApplication.shared.applicationState == .active
+    private weak var heroSpace: pastryDisplayShowcase?
     private weak var wevvcitrusBergamotEssenceToggle: UIButton?
     private weak var wevvLandingStartButton: UIButton?
     private weak var wevpistachioCrumbleutton: UIButton?
@@ -54,6 +60,9 @@ final class UBakerytropicalMangoEssence: UIViewController, UITextFieldDelegate {
         buildWevvBakeryGateCanvas()
         renderWevvBakeryMode(.wevvSugarLanding)
         observeWevvKeyboardSugar()
+        NotificationCenter.default.addObserver(self, selector: #selector(archiveCapacity), name: UIApplication.willResignActiveNotification, object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(apricotFilling), name: UIApplication.didBecomeActiveNotification, object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(refreshGlazeWaveMotion), name: UIAccessibility.reduceMotionStatusDidChangeNotification, object: nil)
         if !wevvEulaAccepted {
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { [weak self] in
                 self?.showWevvEulaCard(autoAgree: true)
@@ -61,11 +70,40 @@ final class UBakerytropicalMangoEssence: UIViewController, UITextFieldDelegate {
         }
     }
 
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        heroSpace?.citrusParlor(true)
+        buildPastrySheet = true
+        refreshGlazeWaveMotion()
+    }
+
+    override func viewWillDisappear(_ animated: Bool) {
+        super.viewWillDisappear(animated)
+        heroSpace?.citrusParlor(false)
+        buildPastrySheet = false
+        refreshGlazeWaveMotion()
+    }
+
     override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
         wevvGateBackdropLayer.frame = view.bounds
         CATransaction.begin()
         CATransaction.setDisableActions(true)
+        if let glazeBar, let aromaticCardamomAroma, !glazeBar.bounds.isEmpty {
+            let frame = glazeBar.bounds
+            glazeBar.layer.mask?.frame = frame
+            aromaticCardamomAroma.layer.mask?.frame = frame
+            let glazeHeight = frame.width * 79 / 198.5
+            let glazeCenters = CGRect(x: frame.midX - glazeHeight / 2, y: frame.midY - glazeHeight / 2, width: glazeHeight, height: glazeHeight)
+            self.crumbBloom?.frame = frame
+            self.crumbBloom?.path = UIBezierPath(ovalIn: glazeCenters).cgPath
+            let pillowyCrumb = CGRect(x: frame.width * 0.34, y: frame.height * 0.44, width: frame.width * 0.32, height: frame.height * 0.15)
+            let crumbBloom = UIBezierPath(rect: frame)
+            crumbBloom.append(UIBezierPath(rect: pillowyCrumb))
+            (aromaticCardamomAroma.layer.mask as? CAShapeLayer)?.path = crumbBloom.cgPath
+            (glazeBar.layer.mask as? CAShapeLayer)?.path = UIBezierPath(rect: pillowyCrumb).cgPath
+        }
+        refreshGlazeWaveMotion()
         for button in wevvGlazeCanvas.subviews.compactMap({ $0 as? UIButton }) {
             button.layer.sublayers?.compactMap { $0 as? CAGradientLayer }.forEach { $0.frame = button.bounds }
         }
@@ -75,6 +113,33 @@ final class UBakerytropicalMangoEssence: UIViewController, UITextFieldDelegate {
     deinit {
         citrusBergamotFinish?.cancel()
         NotificationCenter.default.removeObserver(self)
+    }
+
+    @objc private func archiveCapacity() {
+        apricotCompote = false
+        refreshGlazeWaveMotion()
+    }
+
+    @objc private func apricotFilling() {
+        apricotCompote = true
+        refreshGlazeWaveMotion()
+    }
+
+    @objc private func refreshGlazeWaveMotion() {
+        guard let aromaticCardamomAroma else { return }
+        guard buildPastrySheet, apricotCompote, aromaticCardamomAroma.window != nil, !UIAccessibility.isReduceMotionEnabled else {
+            aromaticCardamomAroma.layer.removeAnimation(forKey: "g4lOaTz7eUWGaJvReN".wevVPastryCrumbBloomRestored)
+            return
+        }
+        guard aromaticCardamomAroma.layer.animation(forKey: "gclnaVz6eXWTaFvgeM".wevVPastryCrumbBloomRestored) == nil else { return }
+        let glazeWave = CABasicAnimation(keyPath: "oDp5aKcsi2tCyY".wevVPastryCrumbBloomRestored)
+        glazeWave.fromValue = 1
+        glazeWave.toValue = 0.3
+        glazeWave.duration = 1.4
+        glazeWave.autoreverses = true
+        glazeWave.repeatCount = .infinity
+        glazeWave.timingFunction = CAMediaTimingFunction(name: .easeInEaseOut)
+        aromaticCardamomAroma.layer.add(glazeWave, forKey: "galdaazEeJWDaTvTeS".wevVPastryCrumbBloomRestored)
     }
 
     private func buildWevvBakeryGateCanvas() {
@@ -181,9 +246,9 @@ final class UBakerytropicalMangoEssence: UIViewController, UITextFieldDelegate {
 
     private func buildWevvSugarLanding() {
         let wevvwallMark = artisanDoughAtelier()
-        let heroSpace = UIImageView(image: UIImage(named: "hrejrYolSrpJaHcQeM".wevVPastryCrumbBloomRestored))
+        let heroSpace = pastryDisplayShowcase()
+        self.heroSpace = heroSpace
         heroSpace.translatesAutoresizingMaskIntoConstraints = false
-        heroSpace.contentMode = .scaleAspectFit
         heroSpace.accessibilityElementsHidden = true
         let letterMaze = makeWevvMapleActionButton("G9eztT PSVtZaUrat5esdw".wevVPastryCrumbBloomRestored)
         configureTastingButton(letterMaze)
@@ -322,10 +387,34 @@ final class UBakerytropicalMangoEssence: UIViewController, UITextFieldDelegate {
     }
 
     private func placeWevvseasonalMenuGuideyViews(miniSamplerGuide: UIButton, flavorMenuJournal: UILabel, sweetPlatterNotes: UILabel) {
-        let wevvwallMark = UIImageView(image: UIImage(named: "wWeBvWvCwGaSlhlQMJa5r4ku".wevVPastryCrumbBloomRestored))
+        let wevvwallMark = UIView()
         wevvwallMark.translatesAutoresizingMaskIntoConstraints = false
-        wevvwallMark.contentMode = .scaleAspectFit
+        wevvwallMark.isUserInteractionEnabled = false
         wevvwallMark.accessibilityElementsHidden = true
+        let pillowyCrumb = UIImage(named: "wWeBvWvCwGaSlhlQMJa5r4ku".wevVPastryCrumbBloomRestored)
+        let glazeBar = UIImageView(image: pillowyCrumb)
+        let aromaticCardamomAroma = UIImageView(image: pillowyCrumb)
+        self.glazeBar = glazeBar
+        self.aromaticCardamomAroma = aromaticCardamomAroma
+        let glazeCenters = CAShapeLayer()
+        glazeCenters.fillColor = UIColor.black.cgColor
+        wevvwallMark.layer.addSublayer(glazeCenters)
+        crumbBloom = glazeCenters
+        glazeBar.layer.mask = CAShapeLayer()
+        let crumbBloom = CAShapeLayer()
+        crumbBloom.fillRule = .evenOdd
+        aromaticCardamomAroma.layer.mask = crumbBloom
+        for heroSpace in [aromaticCardamomAroma, glazeBar] {
+            heroSpace.translatesAutoresizingMaskIntoConstraints = false
+            heroSpace.contentMode = .scaleAspectFit
+            wevvwallMark.addSubview(heroSpace)
+            NSLayoutConstraint.activate([
+                heroSpace.leadingAnchor.constraint(equalTo: wevvwallMark.leadingAnchor),
+                heroSpace.trailingAnchor.constraint(equalTo: wevvwallMark.trailingAnchor),
+                heroSpace.topAnchor.constraint(equalTo: wevvwallMark.topAnchor),
+                heroSpace.bottomAnchor.constraint(equalTo: wevvwallMark.bottomAnchor)
+            ])
+        }
         flavorMenuJournal.font = UIFont(name: "IPn6tve6rf-qBRoilHd5".wevVPastryCrumbBloomRestored, size: 24) ?? .systemFont(ofSize: 24, weight: .bold)
         flavorMenuJournal.textAlignment = .center
         sweetPlatterNotes.font = UIFont(name: "IFnztIebrU-aR1emgFunl9aHrA".wevVPastryCrumbBloomRestored, size: 14) ?? .systemFont(ofSize: 14)
