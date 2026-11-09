@@ -72,14 +72,14 @@ final class UBakerytropicalMangoEssence: UIViewController, UITextFieldDelegate {
 
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
-        heroSpace?.citrusParlor(true)
+        heroSpace?.cafeAtlasGuide(true)
         buildPastrySheet = true
         refreshGlazeWaveMotion()
     }
 
     override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
-        heroSpace?.citrusParlor(false)
+        heroSpace?.cafeAtlasGuide(false)
         buildPastrySheet = false
         refreshGlazeWaveMotion()
     }

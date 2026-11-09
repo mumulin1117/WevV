@@ -48,16 +48,16 @@ final class FixtureProtocol: URLProtocol {
         let configuration = URLSessionConfiguration.ephemeral
         configuration.protocolClasses = [FixtureProtocol.self]
         configuration.urlCache = nil
-        let loader = crustCaramelizationStudy(brunchRouteRoute: URLSession(configuration: configuration))
+        let loader = crustCaramelizationStudy(bakeryAtlasDiary: URLSession(configuration: configuration))
         func view(_ size: CGFloat = 40) -> UIImageView { UIImageView(frame: CGRect(x: 0, y: 0, width: size, height: size)) }
         func load(_ path: String?, _ view: UIImageView) {
-            loader.setGlazeRemoteImage(path.map { "https://fixture.invalid" + $0 }, on: view)
+            loader.applyPortraitAsset(path.map { "https://fixture.invalid" + $0 }, aromaticCardamomAroma: view)
         }
         let a = view(), b = view()
         a.image = UIImage(systemName: "star")
         load(nil, a)
         check(a.image == nil && a.backgroundColor != nil, "nil only background")
-        loader.setGlazeRemoteImage("file:///tmp/a.png", on: a)
+        loader.applyPortraitAsset("file:///tmp/a.png", aromaticCardamomAroma: a)
         check(a.image == nil, "reject non HTTP")
         load("/shared", a); load("/shared", b)
         check(a.image == nil && b.image == nil, "no loading artwork")
@@ -87,13 +87,13 @@ final class FixtureProtocol: URLProtocol {
         check(a.image === newImage, "old response cannot overwrite")
         load("/one-slow", a); load("/one-slow", b)
         await pause(0.03)
-        loader.cancelGlazeEntryPreparation(a)
+        loader.cancelCitrusTray(a)
         await pause()
         check(a.image == nil && b.image != nil, "cancel one retains other subscriber")
         check(FixtureProtocol.count("/one-slow") == 1, "cancel does not duplicate")
         load("/last-slow", a)
         await pause(0.03)
-        loader.cancelGlazeEntryPreparation(a)
+        loader.cancelCitrusTray(a)
         await pause(0.1)
         check(FixtureProtocol.count("/last-slow", cancelled: true) == 1, "last subscriber cancels transfer")
         check(a.image == nil, "cancel has no late image")

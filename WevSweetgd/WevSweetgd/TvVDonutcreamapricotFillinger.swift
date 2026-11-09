@@ -305,8 +305,8 @@ final class TvVDonutcreamapricotFillinger: UIViewController {
             cinnamonSugarFinish.view.bottomAnchor.constraint(equalTo: donutParlorTabBack.topAnchor)
         ])
         cinnamonSugarFinish.didMove(toParent: self)
-        cinnamonSugarFinish.onWevvDonutReady = { [weak self] in self?.presentProtectedGate() }
-        cinnamonSugarFinish.flavorScoutline = { [weak self] entry in
+        cinnamonSugarFinish.warehousePiece = { [weak self] in self?.presentProtectedGate() }
+        cinnamonSugarFinish.glazeImageView = { [weak self] entry in
             guard let self else { return }
             GDonutdenCrumbCenterler.floralRoseHarmony(entry, firstBiteJournal: self, flavorScoutline: { [weak self] in self?.refreshDonutDiaryPanel() })
         }
@@ -369,7 +369,7 @@ final class TvVDonutcreamapricotFillinger: UIViewController {
 
     @objc private func refreshGlazeServerProfile() {
         refreshDonutDiaryPanel()
-        cinnamonSugarFinish.loadGlazeContent()
+        cinnamonSugarFinish.loadGlazeVoiceContent()
         if glazeContentOwnerKey != currentGlazeContentOwnerKey() {
             glazeContentRefreshOwner = nil
             sprinkleRefresh.endRefreshing()
@@ -3651,8 +3651,8 @@ final class TvVDonutcreamapricotFillinger: UIViewController {
         pastryTrailScroll.isHidden = section == .donutCounter
         tastingQuestStrip.isHidden = section != .cinnamonSugarFinish
         if section == .donutCounter {
-            cinnamonSugarFinish.selectDonutSection()
-            cinnamonSugarFinish.loadGlazeContent()
+            cinnamonSugarFinish.selectDonutMood()
+            cinnamonSugarFinish.loadGlazeVoiceContent()
         }
         if section == .tastingParlor || section == .tastingJournal {
             let owner = currentGlazeContentOwnerKey()
