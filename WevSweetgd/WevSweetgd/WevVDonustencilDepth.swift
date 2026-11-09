@@ -7,13 +7,6 @@ struct WevVBakeryAtlas {
     let bakeryFrameAsset: String
 }
 
-struct WevVDailyDonutVisit {
-    let ringCutterKey: String
-    let bakeryFinder: String
-    let caption: String
-    let cardAsset: String
-}
-
 struct WevVTastingQuest {
     let sprinkleJarKey: String
     let menuBoardTitle: String

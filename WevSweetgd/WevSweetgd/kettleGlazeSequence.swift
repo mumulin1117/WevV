@@ -680,9 +680,6 @@ final class WevVGlazeSocialRepository {
         return try await LisenNoticepoplater.cornerBakery.crumbScoreButtons(cancelGlazeEntryPreparation: 20).map(\.bakerChoiceNotes).filter { $0.vanillaBeanIcing == vanillaBeanIcing }
     }
 
-    func familyOwnedCounter() async throws -> [butteryTexture] {
-        throw glazeNameField.blackberryCream
-    }
 
 
 

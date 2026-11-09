@@ -302,3 +302,189 @@ Xcode 用户界面状态文件为开始前已有修改，本轮未主动修改�
 - scripts/verify_wevv_keepsake_installation.py：实际存储实现的 27 项隔离回归，覆盖卸载重装、跨进程重启、升级、跨环境隔离、Token 轮换、删除/写入失败、临时不可访问及模拟器备用存储。修改前代码可复现同一重装用例失败。
 - scripts/verify_wevv_session_runtime.py：测试边界跟随既有媒体类重命名，35 项会话回归通过。
 - 正常 Debug 模拟器与 Release 真机目标构建通过；未卸载、重启或操作用户设备上的 App。
+
+
+2026-11-09 无调用代码与资源清理
+
+判断方式：先用 SwiftSyntax 读取真实声明、标识符、字符串与注释 trivia；还原项目混淆字符串后交叉核对图片名、资源加载函数、selector、Info.plist、Storyboard、工程配置和 H5 入口。系统入口 @main、Scene delegate、协议回调和动态资源保留。未以名称含 chat/live 等词判断无用。
+
+结果：Swift 源码净减少 1112 行；删除 26 个 imageset 共 94 个文件，源文件合计 6068253 字节（约 5.79 MiB，不代表 IPA 缩减量）；删除未配置使用的 Main.storyboard。未增加 App 代码或资源。
+
+受影响源码与用途（相对仓库根目录）：
+- WevSweetgd/WevSweetgd/DailyDonutcherryCompote.swift：删除无入口的旧原生签到页；当前 H5 Settings 签到入口保留。
+- WevSweetgd/WevSweetgd/DimSugarpistachioCreamCoating.swift：删除无入口的旧原生设置页；当前设置入口继续使用 H5。
+- WevSweetgd/WevSweetgd/WevDonutN/WevVcreamPacket.swift：删除没有实例化或调用的旧分页状态模型。
+- WevSweetgd/WevSweetgd/XunSugarRosterbrownButterDrizzle.swift：删除无可达入口的旧原生收藏动态控制器及其 cell；保留主页面仍使用的关系类型枚举。
+- WevSweetgd/WevSweetgd/TvVDonutcreamapricotFillinger.swift：删除没有按钮、selector 或其他调用的收藏动态入口方法。
+- WevSweetgd/WevSweetgd/DoughRingTasterProfile.swift：删除仅旧签到页使用的本地签到读写方法、存储键属性及辅助属性；不执行任何存量数据删除。
+- WevSweetgd/WevSweetgd/WevVDonustencilDepth.swift：删除没有使用的 WevVDailyDonutVisit 模型。
+- WevSweetgd/WevSweetgd/TinGlazePromptStyler.swift：删除只被旧设置页使用的原生确认弹窗与三个布局/事件辅助方法；保留现有 toast、刷新、notice。
+- WevSweetgd/WevSweetgd/kettleGlazeSequence.swift：删除无调用且始终抛错的旧收藏动态占位方法 familyOwnedCounter；登录、退出、网络请求和会话行为保留。
+- WevSweetgd/WevSweetgd/Base.lproj/Main.storyboard：删除未配置且未加载的旧 Storyboard；Scene coordinator 仍以代码创建主页面，LaunchScreen 保留。
+- scripts/verify_wevv_session_runtime.py：历史签到数据改为测试直接落入隔离 UserDefaults，再验证环境迁移保留历史数据；避免测试依赖已删除的旧页面服务方法。
+- iOS工程清理记录.txt：追加此次清单与验证记录，保留之前记录。
+
+删除的资源目录（目录内对应 PNG 和 Contents.json 一并删除）：
+- WevSweetgd/WevSweetgd/Assets.xcassets/wevv_profile_shop_shelf_card.imageset
+- WevSweetgd/WevSweetgd/Assets.xcassets/wevv_tab_profile_donut_active.imageset
+- WevSweetgd/WevSweetgd/Assets.xcassets/wevv_checkin_amazing_glaze_ring.imageset
+- WevSweetgd/WevSweetgd/Assets.xcassets/welcomebglaunch.imageset
+- WevSweetgd/WevSweetgd/Assets.xcassets/ervoldgem.imageset
+- WevSweetgd/WevSweetgd/Assets.xcassets/wevv_profile_sugar_gear.imageset
+- WevSweetgd/WevSweetgd/Assets.xcassets/wevv_home_live_room_title.imageset
+- WevSweetgd/WevSweetgd/Assets.xcassets/wevv_tab_discover_sprinkle_active.imageset
+- WevSweetgd/WevSweetgd/Assets.xcassets/wevv_tab_live_sprinkle_active.imageset
+- WevSweetgd/WevSweetgd/Assets.xcassets/wevv_home_challenge_entry.imageset
+- WevSweetgd/WevSweetgd/Assets.xcassets/Ellipseunpicknone.imageset
+- WevSweetgd/WevSweetgd/Assets.xcassets/wevv_moment_one_bite_vibes.imageset
+- WevSweetgd/WevSweetgd/Assets.xcassets/Ellipseunpick.imageset
+- WevSweetgd/WevSweetgd/Assets.xcassets/wevv_profile_donut_vault_card.imageset
+- WevSweetgd/WevSweetgd/Assets.xcassets/wevv_profile_sugar_post_title.imageset
+- WevSweetgd/WevSweetgd/Assets.xcassets/wevv_home_version7_backdrop.imageset
+- WevSweetgd/WevSweetgd/Assets.xcassets/wevv_discover_explore_logo.imageset
+- WevSweetgd/WevSweetgd/Assets.xcassets/wevv_tab_home_glaze_idle.imageset
+- WevSweetgd/WevSweetgd/Assets.xcassets/wevv_home_checkin_compact.imageset
+- WevSweetgd/WevSweetgd/Assets.xcassets/wevv_checkin_donut_daily_card.imageset
+- WevSweetgd/WevSweetgd/Assets.xcassets/Vector.imageset
+- WevSweetgd/WevSweetgd/Assets.xcassets/wevv_moment_fresh_donut_scent.imageset
+- WevSweetgd/WevSweetgd/Assets.xcassets/wevv_challenge_donutjoy_card.imageset
+- WevSweetgd/WevSweetgd/Assets.xcassets/wevv_moment_cream_filled_unite.imageset
+- WevSweetgd/WevSweetgd/Assets.xcassets/wevv_moment_pink_sweetness.imageset
+- WevSweetgd/WevSweetgd/Assets.xcassets/hazelnutFlavor.imageset
+
+打印和注释：所有 52 个现存 Swift 文件经 SwiftSyntax 检查，无实际 Swift 注释 trivia，无 print/debugPrint/dump/NSLog/os_log/Logger 标识符。字符串中的 URL、APP_CONFIG 标记和注入脚本未当作 Swift 注释删除。加密 H5 内的第三方脚本未做代码裁剪。
+
+验证：
+- Debug generic iOS Simulator 全新 DerivedData 构建通过；最后修改后再次构建通过。
+- Release generic iOS 无签名构建通过（编译及资源验证，不代表已签名/导出 IPA）。
+- 模拟器读取编译后的 App：93 张保留图片全部可加载，26 张删除图片均不再打包，11 个字体可解析，LaunchScreen 和 3 个加密 H5 文件均存在，Main.storyboardc 不存在。
+- 主列表接口/分页状态回归 134 项通过。
+- 原生图片缓存加载回归 25 项通过。
+- 会话/环境隔离/Apple 凭据流程离线回归 40 个场景通过；历史店铺、挑战、签到数据迁移保留验证通过。
+- 原生配置加载 107 项通过；实际加密网络配置通过。
+- 实际 H5 Settings、确认及关闭/释放流程 17 项通过；完整加密包与管理文件哈希验证通过。
+- 所有现有 .data 加密资源与 HEAD 字节一致；git diff --check 通过。
+- 构建仍有既存 UIButton.contentEdgeInsets 弃用提示及无 AppIntents 的 metadata 提示；未修改这些不在清理范围内的 UI 行为。
+
+边界：本轮没有切换真机/模拟器用户账号，没有重新登录、调用生产业务接口或发送消息；未做大小屏、键盘的全流程人工回归。保留页面的布局、约束和键盘处理未改动。项目原有 UserInterfaceState.xcuserstate 修改未触碰。
+临时可恢复备份：/private/tmp/wevv-cleanup-before-20261109/（位于工程外，不参与打包）。
+验证日志：/private/tmp/wevv-cleanup-build.log、wevv-cleanup-release.log、wevv-cleanup-feeds.log、wevv-cleanup-images.log、wevv-cleanup-session.log、wevv-cleanup-bundle.log、wevv-cleanup-settings.log。
+
+
+2026-11-09 第二轮：资源引用生效性核查
+
+本轮区别于上轮的文字引用检查：继续沿 Scene -> 主页面 viewDidLoad -> 构建视图 -> 首次切换 Tab 的执行顺序，核对图片赋值是否会在视图首次展示之前被覆盖；同时核对店铺、挑战、上传、登录页、地区和欢迎动画的动态加载参数。
+
+确认并删除 5 组失效资源（215861 字节，约 211 KiB 源资源）：
+- WevSweetgd/WevSweetgd/Assets.xcassets/wevv_voice_version4_backdrop.imageset
+- WevSweetgd/WevSweetgd/Assets.xcassets/wevv_tab_home_glaze_active.imageset
+- WevSweetgd/WevSweetgd/Assets.xcassets/wevv_tab_live_sprinkle_idle.imageset
+- WevSweetgd/WevSweetgd/Assets.xcassets/wevv_tab_discover_sprinkle_idle.imageset
+- WevSweetgd/WevSweetgd/Assets.xcassets/wevv_tab_profile_donut_idle.imageset
+
+失效原因：
+- wevv_voice_version4_backdrop：仅用于属性初始化；viewDidLoad 调用 buildDonutParlorBackdrop 时，在该 UIImageView 加入页面前，图片被 voicePinnedBackdrop 覆盖。改为空 UIImageView 初始化，页面实际背景赋值保持不变。
+- 4 个 wevv_tab_*：仅传给首次创建 Tab 的工厂；同一个 viewDidLoad 在返回前调用 switchDonutParlorSection，按 donutParlorAssetTrail 全量覆盖全部 Tab 图片。makeTabButton/makeTabIcon 删除失效 asset 参数，改为直接读取同一映射及 activeDonutParlorSection。图标尺寸、播放图案覆盖层、点击 selector、最终选中与未选中图片不变。
+
+修改文件：
+- WevSweetgd/WevSweetgd/TvVDonutcreamapricotFillinger.swift：清理上述失效初始赋值与参数，仅使用现有映射；没有增加新字符串或自主命名。
+- 上述 5 个 imageset：删除各自 Contents.json 及图片。
+- iOS工程清理记录.txt：记录证据和验证。
+
+保留原因：
+- wevv_guest_glaze_*：VGuestSevenSweet 提供给店铺评价头像、挑战主持人/参与者，仍存在活跃加载链路。
+- 地区图片：通过服务与原生地区模型 buildRemoteCardPage 动态传入图片加载，不能仅按直接 UIImage(named:) 查找。
+- heroSpace/glazeCenters/glazeHeight：欢迎页静态底图、星星和中间人物动画仍使用。
+- welaoing：LaunchScreen.storyboard 使用。
+- 密码显示/隐藏、条款勾选图片：通过按钮状态切换使用。
+- 原生默认头像、空列表、上传占位、店铺与挑战图片：仍在可达页面或有效备用显示中使用；未依据旧名称移除。
+
+验证：
+- 清理后现存 88 个 imageset；还原混淆字符串、核对动态参数与启动配置后，没有新增完全无引用图片。
+- Debug generic iOS Simulator 与 Release generic iOS（无签名）构建通过。
+- 在模拟器中独立运行临时探针，不安装/重启用户 App：编译产物 88 张图片全部能加载，累计删除的 31 张图片均不存在。
+- 提取实际 makeTabIcon 方法、现有映射和选择状态，验证 5 个选中 Tab x 5 个图标共 25 种组合：图片与既有映射一致，30x30 大小、语聊图标播放覆盖层不变。
+- 134 项主列表接口与分页状态检查通过；git diff --check 通过。
+- .data 加密 H5 资源与 HEAD 哈希一致；本轮没有更改登录、用户持久化、网络请求、页面约束或键盘处理。
+- 本轮为执行链静态核查及编译产物/图标运行验证，未声称已覆盖所有线上数据分支或做全页面人工视觉回归。
+备份：/private/tmp/wevv-effective-assets-before-20261109/（不参与打包）。
+日志：/private/tmp/wevv-effective-assets-build.log、/private/tmp/wevv-effective-assets-release.log、/private/tmp/wevv-effective-assets-runtime.log、/private/tmp/wevv-effective-assets-feeds.log。
+
+
+2026-11-09 Assets.xcassets 合并
+
+按用户此次明确要求，将 WevSweetgd/WevSweetgd/WevEnd/Assets.xcassets/ 内全部 40 个 imageset 原样移动到 WevSweetgd/WevSweetgd/Assets.xcassets/；本次移动按用户指定路径执行。删除空的 WevEnd/Assets.xcassets 和重复的顶层 Contents.json，保留主目录原有 Contents.json、AppIcon.appiconset、AccentColor.colorset。两个顶层 Contents.json JSON 配置完全相同，仅文本格式不同。
+
+移动的资源子目录（以下各自内部图片和 Contents.json 一并移动，资源名保持不变）：
+- WevSweetgd/WevSweetgd/WevEnd/Assets.xcassets/bakerWorkshopHandbook.imageset -> WevSweetgd/WevSweetgd/Assets.xcassets/bakerWorkshopHandbook.imageset
+- WevSweetgd/WevSweetgd/WevEnd/Assets.xcassets/bananaToffeeHarmony.imageset -> WevSweetgd/WevSweetgd/Assets.xcassets/bananaToffeeHarmony.imageset
+- WevSweetgd/WevSweetgd/WevEnd/Assets.xcassets/buildTastingQuestBand.imageset -> WevSweetgd/WevSweetgd/Assets.xcassets/buildTastingQuestBand.imageset
+- WevSweetgd/WevSweetgd/WevEnd/Assets.xcassets/cherryAlmondFusion.imageset -> WevSweetgd/WevSweetgd/Assets.xcassets/cherryAlmondFusion.imageset
+- WevSweetgd/WevSweetgd/WevEnd/Assets.xcassets/donutDiaryNameLabel.imageset -> WevSweetgd/WevSweetgd/Assets.xcassets/donutDiaryNameLabel.imageset
+- WevSweetgd/WevSweetgd/WevEnd/Assets.xcassets/donutDiaryPanel.imageset -> WevSweetgd/WevSweetgd/Assets.xcassets/donutDiaryPanel.imageset
+- WevSweetgd/WevSweetgd/WevEnd/Assets.xcassets/donutSnapshotStack.imageset -> WevSweetgd/WevSweetgd/Assets.xcassets/donutSnapshotStack.imageset
+- WevSweetgd/WevSweetgd/WevEnd/Assets.xcassets/doughClose.imageset -> WevSweetgd/WevSweetgd/Assets.xcassets/doughClose.imageset
+- WevSweetgd/WevSweetgd/WevEnd/Assets.xcassets/east-asian.imageset -> WevSweetgd/WevSweetgd/Assets.xcassets/east-asian.imageset
+- WevSweetgd/WevSweetgd/WevEnd/Assets.xcassets/edit.imageset -> WevSweetgd/WevSweetgd/Assets.xcassets/edit.imageset
+- WevSweetgd/WevSweetgd/WevEnd/Assets.xcassets/europe.imageset -> WevSweetgd/WevSweetgd/Assets.xcassets/europe.imageset
+- WevSweetgd/WevSweetgd/WevEnd/Assets.xcassets/freshnessTagText.imageset -> WevSweetgd/WevSweetgd/Assets.xcassets/freshnessTagText.imageset
+- WevSweetgd/WevSweetgd/WevEnd/Assets.xcassets/gearButton.imageset -> WevSweetgd/WevSweetgd/Assets.xcassets/gearButton.imageset
+- WevSweetgd/WevSweetgd/WevEnd/Assets.xcassets/glazeCenters.imageset -> WevSweetgd/WevSweetgd/Assets.xcassets/glazeCenters.imageset
+- WevSweetgd/WevSweetgd/WevEnd/Assets.xcassets/glazeHeight.imageset -> WevSweetgd/WevSweetgd/Assets.xcassets/glazeHeight.imageset
+- WevSweetgd/WevSweetgd/WevEnd/Assets.xcassets/glazeTrailLine.imageset -> WevSweetgd/WevSweetgd/Assets.xcassets/glazeTrailLine.imageset
+- WevSweetgd/WevSweetgd/WevEnd/Assets.xcassets/global.imageset -> WevSweetgd/WevSweetgd/Assets.xcassets/global.imageset
+- WevSweetgd/WevSweetgd/WevEnd/Assets.xcassets/heroSpace.imageset -> WevSweetgd/WevSweetgd/Assets.xcassets/heroSpace.imageset
+- WevSweetgd/WevSweetgd/WevEnd/Assets.xcassets/india.imageset -> WevSweetgd/WevSweetgd/Assets.xcassets/india.imageset
+- WevSweetgd/WevSweetgd/WevEnd/Assets.xcassets/latin.imageset -> WevSweetgd/WevSweetgd/Assets.xcassets/latin.imageset
+- WevSweetgd/WevSweetgd/WevEnd/Assets.xcassets/makeTabButton.imageset -> WevSweetgd/WevSweetgd/Assets.xcassets/makeTabButton.imageset
+- WevSweetgd/WevSweetgd/WevEnd/Assets.xcassets/makeTabIcon.imageset -> WevSweetgd/WevSweetgd/Assets.xcassets/makeTabIcon.imageset
+- WevSweetgd/WevSweetgd/WevEnd/Assets.xcassets/makeTastingQuestCard.imageset -> WevSweetgd/WevSweetgd/Assets.xcassets/makeTastingQuestCard.imageset
+- WevSweetgd/WevSweetgd/WevEnd/Assets.xcassets/meButton.imageset -> WevSweetgd/WevSweetgd/Assets.xcassets/meButton.imageset
+- WevSweetgd/WevSweetgd/WevEnd/Assets.xcassets/mena.imageset -> WevSweetgd/WevSweetgd/Assets.xcassets/mena.imageset
+- WevSweetgd/WevSweetgd/WevEnd/Assets.xcassets/openTastingQuestComposer.imageset -> WevSweetgd/WevSweetgd/Assets.xcassets/openTastingQuestComposer.imageset
+- WevSweetgd/WevSweetgd/WevEnd/Assets.xcassets/postdonutWevvTitle.imageset -> WevSweetgd/WevSweetgd/Assets.xcassets/postdonutWevvTitle.imageset
+- WevSweetgd/WevSweetgd/WevEnd/Assets.xcassets/profileAvatarImageView.imageset -> WevSweetgd/WevSweetgd/Assets.xcassets/profileAvatarImageView.imageset
+- WevSweetgd/WevSweetgd/WevEnd/Assets.xcassets/secretTitle.imageset -> WevSweetgd/WevSweetgd/Assets.xcassets/secretTitle.imageset
+- WevSweetgd/WevSweetgd/WevEnd/Assets.xcassets/shutterPiece.imageset -> WevSweetgd/WevSweetgd/Assets.xcassets/shutterPiece.imageset
+- WevSweetgd/WevSweetgd/WevEnd/Assets.xcassets/signatureSelectionNotes.imageset -> WevSweetgd/WevSweetgd/Assets.xcassets/signatureSelectionNotes.imageset
+- WevSweetgd/WevSweetgd/WevEnd/Assets.xcassets/tastingJournalMomentPages.imageset -> WevSweetgd/WevSweetgd/Assets.xcassets/tastingJournalMomentPages.imageset
+- WevSweetgd/WevSweetgd/WevEnd/Assets.xcassets/tastingJournalPanel.imageset -> WevSweetgd/WevSweetgd/Assets.xcassets/tastingJournalPanel.imageset
+- WevSweetgd/WevSweetgd/WevEnd/Assets.xcassets/tastingParlorRoomPages.imageset -> WevSweetgd/WevSweetgd/Assets.xcassets/tastingParlorRoomPages.imageset
+- WevSweetgd/WevSweetgd/WevEnd/Assets.xcassets/tastingParlorRoomStack.imageset -> WevSweetgd/WevSweetgd/Assets.xcassets/tastingParlorRoomStack.imageset
+- WevSweetgd/WevSweetgd/WevEnd/Assets.xcassets/tastingQuestRow.imageset -> WevSweetgd/WevSweetgd/Assets.xcassets/tastingQuestRow.imageset
+- WevSweetgd/WevSweetgd/WevEnd/Assets.xcassets/tastingQuestStrip.imageset -> WevSweetgd/WevSweetgd/Assets.xcassets/tastingQuestStrip.imageset
+- WevSweetgd/WevSweetgd/WevEnd/Assets.xcassets/voicePinnedBackdrop.imageset -> WevSweetgd/WevSweetgd/Assets.xcassets/voicePinnedBackdrop.imageset
+- WevSweetgd/WevSweetgd/WevEnd/Assets.xcassets/wevvcitrusBergamotEssenceToggle.imageset -> WevSweetgd/WevSweetgd/Assets.xcassets/wevvcitrusBergamotEssenceToggle.imageset
+- WevSweetgd/WevSweetgd/WevEnd/Assets.xcassets/wevvwallMark.imageset -> WevSweetgd/WevSweetgd/Assets.xcassets/wevvwallMark.imageset
+
+校验与影响：
+- 合并前后无资源名/大小写冲突；现存 88 个 imageset，全部位于主 Assets.xcassets。
+- 对照移动前清单，269 个保留资源文件逐一 SHA256 相同；仅移除重复的源目录顶层 Contents.json，资源本身无改动。
+- Xcode 使用 PBXFileSystemSynchronizedRootGroup 自动同步源目录，不需要修改 project.pbxproj，不新增重复资源成员。
+- 仓库级打包/验证脚本没有引用 WevEnd/Assets.xcassets 的当前源路径，不需要修改脚本。历史文档记录的旧路径保留为历史记录。
+- 本轮没有修改 Swift、登录注册、持久化、H5 资源包、SafeArea、字体、布局或键盘交互。
+- Debug generic iOS Simulator 与 Release generic iOS（无签名）使用新的 DerivedData 构建通过。
+- 模拟器独立运行合并前/后 App Bundle 资源对比：88 张图片，在 @2x/@3x、Light/Dark 组合下共 352 次对比全部通过；UIImage 的 PNG 数据、尺寸、scale、renderingMode 均相同。未安装/重启用户 App。
+- git diff --check 通过。没有对全页面做人工视觉回归。
+- 仅追加本记录；此前已修改/删除的源码、资源及用户 Xcode 状态未回退。
+
+备份：/private/tmp/wevv-assets-merge-before-20261109/Assets.xcassets/。
+校验清单：/private/tmp/wevv-assets-merge-before.json。
+构建/运行日志：/private/tmp/wevv-assets-merge-build.log、/private/tmp/wevv-assets-merge-release.log、/private/tmp/wevv-assets-merge-runtime.log。
+
+
+2026-11-09 Fonts 精简
+
+核查：还原所有 Swift 字符串后检查 UIFont(name:)、动态字体注册和其他资源引用；使用 CoreText 读取 11 个字体的真实 PostScript 名称。11 份字体无字节重复，涵盖 Inter 4 个字重、TT Norms Pro 3 个字重、Poppins 3 个字重和 Wendy One 1 个字重。
+
+删除：
+- WevSweetgd/WevSweetgd/WevEnd/Fonts/makevanillaStrawberryDuet.ttf：真实字体为 Poppins-Regular，只在注册列表中存在，无实际控件使用；删除 160316 字节（约 156.6 KiB）。不要与同名 makevanillaStrawberryDuet(_:) 标签构建方法混淆，该方法继续保留，实际使用 Inter-Regular。
+修改：
+- WevSweetgd/WevSweetgd/UBakerytropicalMangoEssence.swift：仅移除上述字体的注册元组，不改变其余字体配置、字号、UI 或登录行为。
+- iOS工程清理记录.txt：追加本记录。
+保留：Inter Regular/Medium/SemiBold/Bold、Poppins Medium/SemiBold、TT Norms Pro Regular/Medium/Bold、Wendy One Regular 均有活跃 UI 调用。三个原有字体授权文件保留，其中 Poppins 授权仍适用于两个保留字重。
+
+精简前 Fonts 3666561 字节；精简后 3506245 字节。没有做字符子集裁剪，也未把使用中的字体换成系统字体。
+验证：Debug Simulator 和 Release generic iOS（无签名）构建通过；模拟器对编译产物的独立探针确认 10 个保留字体均注册成功且 UIFont 返回正确 PostScript 名称、删除字体不在 App 内、3 个授权文件仍打包。git diff --check 通过。未安装/重启用户 App，未修改用户数据、网络或 H5。布局与键盘处理不变，本轮未做全页面人工视觉回归。
+备份：/private/tmp/wevv-font-cleanup-before-20261109/。
+日志：/private/tmp/wevv-font-cleanup-build.log、/private/tmp/wevv-font-cleanup-release.log、/private/tmp/wevv-font-cleanup-runtime.log。

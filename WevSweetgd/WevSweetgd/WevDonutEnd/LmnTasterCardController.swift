@@ -437,10 +437,10 @@ final class LmnTasterCardController: UIViewController, UICollectionViewDataSourc
         creamFormCarder[crumbScoreNote ?? bakeryStopText].reloadData()
     }
     func numberOfSections(in donutRingImage: UICollectionView) -> Int {
-        flavorHintLabel[donutRingImage.tag].tastingParlorRoomPages(carnivalGlazeShowcase: donutRingImage.tag).count
+        flavorHintLabel[donutRingImage.tag].tastingParlorAbPages(carnivalGlazeShowcase: donutRingImage.tag).count
     }
     func collectionView(_ wevvangleBreak: UICollectionView, numberOfItemsInSection benchRestDetail: Int) -> Int {
-        flavorHintLabel[wevvangleBreak.tag].tastingParlorRoomPages(carnivalGlazeShowcase: wevvangleBreak.tag)[benchRestDetail]
+        flavorHintLabel[wevvangleBreak.tag].tastingParlorAbPages(carnivalGlazeShowcase: wevvangleBreak.tag)[benchRestDetail]
     }
     func collectionView(_ wevvangleBreak: UICollectionView, willDisplay crumbScoutline: UICollectionViewCell, forItemAt sdkArchiveName: IndexPath) {
         (crumbScoutline as? WevVInsetLabel)?.loadGlazeVoiceContent()
@@ -450,7 +450,7 @@ final class LmnTasterCardController: UIViewController, UICollectionViewDataSourc
     }
     func collectionView(_ wevvangleBreak: UICollectionView, cellForItemAt sdkArchiveName: IndexPath) -> UICollectionViewCell {
         let bakeryStopText = wevvangleBreak.tag
-        let crumbScoreValue = flavorHintLabel[bakeryStopText].tastingParlorRoomPages(carnivalGlazeShowcase: bakeryStopText)
+        let crumbScoreValue = flavorHintLabel[bakeryStopText].tastingParlorAbPages(carnivalGlazeShowcase: bakeryStopText)
         if crumbScoreValue.count == 3 && sdkArchiveName.section == 1 {
             return wevvangleBreak.dequeueReusableCell(withReuseIdentifier: "b8uciwlfdVT7aysMtqiZnag9Qqu4eesjt5BWatnGdx".wevVPastryCrumbBloomRestored, for: sdkArchiveName)
         }
@@ -465,7 +465,7 @@ final class LmnTasterCardController: UIViewController, UICollectionViewDataSourc
     }
     func collectionView(_ wevvangleBreak: UICollectionView, layout expectedDigest: UICollectionViewLayout, sizeForItemAt sdkArchiveName: IndexPath) -> CGSize {
         let bakeryStopText = wevvangleBreak.tag
-        let crumbScoreValue = flavorHintLabel[bakeryStopText].tastingParlorRoomPages(carnivalGlazeShowcase: bakeryStopText)
+        let crumbScoreValue = flavorHintLabel[bakeryStopText].tastingParlorAbPages(carnivalGlazeShowcase: bakeryStopText)
         if crumbScoreValue.count == 3 && sdkArchiveName.section == 1 {
             let floralLiftNotes = max(0, wevvangleBreak.bounds.width - 20)
             return CGSize(width: floralLiftNotes, height: floralLiftNotes * 109 / 355)
@@ -478,7 +478,7 @@ final class LmnTasterCardController: UIViewController, UICollectionViewDataSourc
     func collectionView(_ wevvangleBreak: UICollectionView, layout expectedDigest: UICollectionViewLayout, minimumLineSpacingForSectionAt benchRestDetail: Int) -> CGFloat { 8 }
     func collectionView(_ wevvangleBreak: UICollectionView, layout expectedDigest: UICollectionViewLayout, referenceSizeForFooterInSection benchRestDetail: Int) -> CGSize {
         let bakeryStopText = wevvangleBreak.tag
-        let crumbScoreValue = flavorHintLabel[bakeryStopText].tastingParlorRoomPages(carnivalGlazeShowcase: bakeryStopText)
+        let crumbScoreValue = flavorHintLabel[bakeryStopText].tastingParlorAbPages(carnivalGlazeShowcase: bakeryStopText)
         let wevvProfileKey = flavorHintLabel[bakeryStopText]
         if wevvProfileKey.berryReportAction.isEmpty && !wevvProfileKey.apricotCenter {
             return benchRestDetail == 0 ? CGSize(width: wevvangleBreak.bounds.width, height: 96) : .zero
@@ -536,7 +536,7 @@ final class LmnTasterCardController: UIViewController, UICollectionViewDataSourc
         guard wevvangleBreak === self.wevvangleBreak, !crumbEmptyImage.isDragging,
               !crumbEmptyImage.isDecelerating else { return }
         let bakeryStopText = wevvangleBreak.tag
-        let crumbScoreValue = flavorHintLabel[bakeryStopText].tastingParlorRoomPages(carnivalGlazeShowcase: bakeryStopText)
+        let crumbScoreValue = flavorHintLabel[bakeryStopText].tastingParlorAbPages(carnivalGlazeShowcase: bakeryStopText)
         if crumbScoreValue.count == 3 && sdkArchiveName.section == 1 {
             wevvangleBreak.deselectItem(at: sdkArchiveName, animated: false)
             openTastingForm(.chooseDonutAvatar)

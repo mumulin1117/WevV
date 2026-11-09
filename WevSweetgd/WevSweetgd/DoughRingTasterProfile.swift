@@ -87,7 +87,6 @@ final class WevVGlazeSessionStore {
     private let wevvSignedInKey = "w:eEv=vB_&gnlyaozTeS_HsIimgwn%e:de_riznv".wevVPastryCrumbBloomRestored
     private let wevvShopShelfKey = "wee~vtv%_kgalmaEzreb_Zsbh.olpS_%s&hpeHlEfn".wevVPastryCrumbBloomRestored
     private let wevvCrumbNoteKey = "wbe;vCvq_kgflQaXz*eB_wcZrwu;mXby_EnhoBtge+s.".wevVPastryCrumbBloomRestored
-    private let wevvDailyStampKey = "wte~vGv;_kg=laaCzie;_rdWaZiQl#ys_rs^tOaSmop!".wevVPastryCrumbBloomRestored
 
     private let wevvJoinedQuestKey = "wnesvyvq_VgOlPabzgeo_wjbooi!nWepd#_CqXuKe@sxt/sp".wevVPastryCrumbBloomRestored
 
@@ -338,18 +337,7 @@ final class WevVGlazeSessionStore {
         return packet
     }
 
-    func hasDailyDonutStamp(dayKey: String) -> Bool {
-        dailyGlazeStampKeys.contains { $0.hasPrefix("\(dayKey)\("|%".wevVPastryCrumbBloomRestored)") }
-    }
 
-    @discardableResult
-    func placeDailyGlazeStamp(dayKey: String, mood: String) -> Bool {
-        var stampKeys = dailyGlazeStampKeys
-        let inserted = stampKeys.insert("\(dayKey)\("|m".wevVPastryCrumbBloomRestored)\(mood)")
-        guard inserted.inserted else { return false }
-        frostingDefaults.set(Array(stampKeys).sorted(), forKey: wevvDailyStampKey)
-        return true
-    }
 
     func hasJoinedGlazeQuest(_ questKey: String) -> Bool {
         joinedGlazeQuestKeys.contains(questKey)
@@ -368,9 +356,6 @@ final class WevVGlazeSessionStore {
         Set(frostingDefaults.stringArray(forKey: wevvShopShelfKey) ?? [])
     }
 
-    private var dailyGlazeStampKeys: Set<String> {
-        Set(frostingDefaults.stringArray(forKey: wevvDailyStampKey) ?? [])
-    }
 
     private var joinedGlazeQuestKeys: Set<String> {
         Set(frostingDefaults.stringArray(forKey: wevvJoinedQuestKey) ?? [])

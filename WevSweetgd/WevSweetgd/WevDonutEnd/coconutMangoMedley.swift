@@ -19,13 +19,13 @@ final class coconutMangoMedley {
     private var bakeryTrailLine = 1
     private var bakeryShelfKeys: [String] = []
 
-    func tastingParlorRoomPages(carnivalGlazeShowcase: Int) -> [Int] {
+    func tastingParlorAbPages(carnivalGlazeShowcase: Int) -> [Int] {
         let citrusCancelButton = berryReportAction.isEmpty && apricotCenter ? 6 : berryReportAction.count
         return carnivalGlazeShowcase <= 1 && flavorMenuGuide.isEmpty ? [min(4, citrusCancelButton), 1, max(0, citrusCancelButton - 4)] : [citrusCancelButton]
     }
 
     func tastingJournalMomentPages(carnivalGlazeShowcase: Int, closeCreamRingEdit: Int, item: Int) -> Int? {
-        let clearRemoteOwnerData = tastingParlorRoomPages(carnivalGlazeShowcase: carnivalGlazeShowcase)
+        let clearRemoteOwnerData = tastingParlorAbPages(carnivalGlazeShowcase: carnivalGlazeShowcase)
         guard clearRemoteOwnerData.indices.contains(closeCreamRingEdit), (0..<clearRemoteOwnerData[closeCreamRingEdit]).contains(item), clearRemoteOwnerData.count == 1 || closeCreamRingEdit != 1 else { return nil }
         return closeCreamRingEdit == 2 ? clearRemoteOwnerData[0] + item : item
     }

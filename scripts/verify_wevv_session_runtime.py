@@ -316,7 +316,7 @@ TESTS = r'''
                 cinnamonSugarFinish: oldScope, cherryCompote: true))
             store.placeGlazeShelf(bakeryPinKey: "offline-shop")
             store.placeJoinedGlazeQuest("offline-event")
-            store.placeDailyGlazeStamp(dayKey: "offline-day", mood: "sweet")
+            TestDefaults.shared.set(["offline-day|sweet"], forKey: "wevv_glaze_daily_stamp")
             OfflineProfileSelection.environment = "production"
             OfflineProfileSelection.appID = "39114002"
             OfflineProfileSelection.bootstrapAppID = "39114002"
@@ -406,7 +406,7 @@ TESTS = r'''
             let oldPacket = glazeGalleryGuide.packets[oldScope]
             try check(oldPacket != nil, "old-domain credentials stay preserved in their original scope")
             try check(store.isGlazeShelfed(bakeryPinKey: "offline-shop") && store.hasJoinedGlazeQuest("offline-event")
-                      && store.hasDailyDonutStamp(dayKey: "offline-day"),
+                      && TestDefaults.shared.stringArray(forKey: "wevv_glaze_daily_stamp") == ["offline-day|sweet"],
                       "domain migration preserves local shop, activity and check-in records")
             try install(2, "new-domain")
             let context = try await runtime.glazeLogCollection()

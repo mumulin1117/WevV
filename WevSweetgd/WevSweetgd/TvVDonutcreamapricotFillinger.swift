@@ -55,7 +55,7 @@ final class TvVDonutcreamapricotFillinger: UIViewController {
     private let voicePinnedHeader = UIView()
     private let journalPinnedHeader = UIView()
     private var glazePinnedHeaderBottomConstraints: [WevVDonutParlorSection: NSLayoutConstraint] = [:]
-    private let voicePinnedBackdrop = UIImageView(image: UIImage(named: "w|e&vvvk_Tvho?i|cAek_8vAe@rbs^iNo2n94o_QbKaqctkOd2r7oVpc".wevVPastryCrumbBloomRestored))
+    private let voicePinnedBackdrop = UIImageView()
     private let bakeryAtlasCarousel = UIScrollView()
     private let bakeryAtlasPages = UIStackView()
     private let bakeryAtlasDots = UIPageControl()
@@ -73,7 +73,7 @@ final class TvVDonutcreamapricotFillinger: UIViewController {
     private let tastingParlorOwnerScroll = UIScrollView()
     private let tastingParlorOwnerRow = UIStackView()
     private let tastingParlorRoomPager = UIScrollView()
-    private let tastingParlorRoomPages = UIStackView()
+    private let tastingParlorAbPages = UIStackView()
     private let tastingParlorFollowRoomStack = UIStackView()
     private let tastingParlorRoomStack = UIStackView()
     private let frostingDetailFrame = UIStackView()
@@ -156,7 +156,7 @@ final class TvVDonutcreamapricotFillinger: UIViewController {
 
     private let donutParlorAssetTrail: [WevVDonutParlorSection: (idle: String, active: String)] = [
         .tastingJournal: ("msaXkjeFT7ahblBqudtYt9oFn:".wevVPastryCrumbBloomRestored, "m^awkjeXT%aDbAIjc9osnh".wevVPastryCrumbBloomRestored),
-        .tastingParlor: ("tPa?s,t7i3nsgHPxaWrTlxograRFoWoZm0S7tHahcLkc".wevVPastryCrumbBloomRestored, "t;aqs~tSiHn@gGP2a*r#lbo9rjRuoloOmfPOa^gXeisB".wevVPastryCrumbBloomRestored),
+        .tastingParlor: ("tPa?s,t7i3nsgHPxaWrTlxograRFoWoZm0S7tHahcLkc".wevVPastryCrumbBloomRestored, "txaas1tgiAnFgzPsaHrjlAotr9Asb5PPaogqeZs8".wevVPastryCrumbBloomRestored),
         .donutCounter: ("dyoln0u&tXS&n6a~p;sJhwopt4SYt7aXcnkD".wevVPastryCrumbBloomRestored, "tZa7sstUi=nmg$JMo|ulrOn#aWlSMhoVm*epnFtPPYajg,eksF".wevVPastryCrumbBloomRestored),
         .cinnamonSugarFinish: ("tvacsQt/i0nmgvQjuxe6s/tAS#tWr;i.pR".wevVPastryCrumbBloomRestored, "tJavsBtQiDnrglQ^uUeqs0tHRPoawS".wevVPastryCrumbBloomRestored),
         .zestyOrangeHarmony: ("dxo5n&u4t#Dmi2a@rCybPTaFn6eMli".wevVPastryCrumbBloomRestored, "d@osn.uKtZD+iZaYrhybNDa^mse!LGapb/enlW".wevVPastryCrumbBloomRestored)
@@ -702,17 +702,17 @@ final class TvVDonutcreamapricotFillinger: UIViewController {
         tastingParlorRoomPager.alwaysBounceHorizontal = true
         tastingParlorRoomPager.isDirectionalLockEnabled = true
         tastingParlorRoomPager.delegate = self
-        tastingParlorRoomPages.translatesAutoresizingMaskIntoConstraints = false
-        tastingParlorRoomPages.axis = .horizontal
-        tastingParlorRoomPages.spacing = 0
-        tastingParlorRoomPager.addSubview(tastingParlorRoomPages)
+        tastingParlorAbPages.translatesAutoresizingMaskIntoConstraints = false
+        tastingParlorAbPages.axis = .horizontal
+        tastingParlorAbPages.spacing = 0
+        tastingParlorRoomPager.addSubview(tastingParlorAbPages)
 
         let followPage = UIView()
         let recommendPage = UIView()
         let bakeryWindowAtelier = UIView()
         [recommendPage, followPage, bakeryWindowAtelier].forEach {
             $0.translatesAutoresizingMaskIntoConstraints = false
-            tastingParlorRoomPages.addArrangedSubview($0)
+            tastingParlorAbPages.addArrangedSubview($0)
             $0.widthAnchor.constraint(equalTo: tastingParlorRoomPager.frameLayoutGuide.widthAnchor).isActive = true
             $0.heightAnchor.constraint(equalTo: tastingParlorRoomPager.frameLayoutGuide.heightAnchor).isActive = true
         }
@@ -810,11 +810,11 @@ final class TvVDonutcreamapricotFillinger: UIViewController {
             voiceLoadMoreFooter.leadingAnchor.constraint(equalTo: tastingParlorPanel.leadingAnchor, constant: 15),
             voiceLoadMoreFooter.trailingAnchor.constraint(equalTo: tastingParlorPanel.trailingAnchor, constant: -15),
             voiceLoadMoreFooter.bottomAnchor.constraint(equalTo: tastingParlorPanel.bottomAnchor),
-            tastingParlorRoomPages.topAnchor.constraint(equalTo: tastingParlorRoomPager.contentLayoutGuide.topAnchor),
-            tastingParlorRoomPages.leadingAnchor.constraint(equalTo: tastingParlorRoomPager.contentLayoutGuide.leadingAnchor),
-            tastingParlorRoomPages.trailingAnchor.constraint(equalTo: tastingParlorRoomPager.contentLayoutGuide.trailingAnchor),
-            tastingParlorRoomPages.bottomAnchor.constraint(equalTo: tastingParlorRoomPager.contentLayoutGuide.bottomAnchor),
-            tastingParlorRoomPages.heightAnchor.constraint(equalTo: tastingParlorRoomPager.frameLayoutGuide.heightAnchor),
+            tastingParlorAbPages.topAnchor.constraint(equalTo: tastingParlorRoomPager.contentLayoutGuide.topAnchor),
+            tastingParlorAbPages.leadingAnchor.constraint(equalTo: tastingParlorRoomPager.contentLayoutGuide.leadingAnchor),
+            tastingParlorAbPages.trailingAnchor.constraint(equalTo: tastingParlorRoomPager.contentLayoutGuide.trailingAnchor),
+            tastingParlorAbPages.bottomAnchor.constraint(equalTo: tastingParlorRoomPager.contentLayoutGuide.bottomAnchor),
+            tastingParlorAbPages.heightAnchor.constraint(equalTo: tastingParlorRoomPager.frameLayoutGuide.heightAnchor),
             tastingParlorFollowRoomStack.topAnchor.constraint(equalTo: followPage.topAnchor),
             tastingParlorFollowRoomStack.leadingAnchor.constraint(equalTo: followPage.leadingAnchor, constant: 15),
             tastingParlorFollowRoomStack.trailingAnchor.constraint(equalTo: followPage.trailingAnchor, constant: -15),
@@ -1351,11 +1351,11 @@ final class TvVDonutcreamapricotFillinger: UIViewController {
         view.addSubview(donutParlorTabBack)
 
         let donutRow = UIStackView(arrangedSubviews: [
-            makeTabButton(section: .tastingJournal, asset: "w*e4vZvF_0tMaGb3_|hmodm8en_*gSl9a%zye%_Sauc,tiiFviex".wevVPastryCrumbBloomRestored),
-            makeTabButton(section: .tastingParlor, asset: "wOe5vUv;_*tia@b|_pl%i2vseZ_Ds9pQr#iTnBkIlweG_vi&d#lueE".wevVPastryCrumbBloomRestored),
-            makeTabButton(section: .donutCounter, asset: "wAe*vEv._MtvaXbe_8d#issncmo3v~eMry_usLpDrjijnnkOlZeP_ui+d4lIel".wevVPastryCrumbBloomRestored),
-            makeTabButton(section: .cinnamonSugarFinish, asset: "tMamsNtEikn1g1Q3upeEsftJStt7rBi/p7".wevVPastryCrumbBloomRestored),
-            makeTabButton(section: .zestyOrangeHarmony, asset: "wIe|vhv~_JtwalbC_sp=ruolfSiUlVeD_HdGosn5ultZ_*i4drlae@".wevVPastryCrumbBloomRestored)
+            makeTabButton(section: .tastingJournal),
+            makeTabButton(section: .tastingParlor),
+            makeTabButton(section: .donutCounter),
+            makeTabButton(section: .cinnamonSugarFinish),
+            makeTabButton(section: .zestyOrangeHarmony)
         ])
         donutRow.translatesAutoresizingMaskIntoConstraints = false
         donutRow.axis = .horizontal
@@ -2532,7 +2532,7 @@ final class TvVDonutcreamapricotFillinger: UIViewController {
         return sprinkleButton
     }
 
-    private func makeTabButton(section: WevVDonutParlorSection, asset: String) -> UIControl {
+    private func makeTabButton(section: WevVDonutParlorSection) -> UIControl {
         let sprinkleButton = UIControl()
         sprinkleButton.translatesAutoresizingMaskIntoConstraints = false
         sprinkleButton.tag = section.rawValue
@@ -2552,7 +2552,7 @@ final class TvVDonutcreamapricotFillinger: UIViewController {
         sprinkleButton.accessibilityTraits = .button
         sprinkleButton.addTarget(self, action: #selector(selectDonutSection(_:)), for: .touchUpInside)
 
-        let icon = makeTabIcon(section: section, asset: asset)
+        let icon = makeTabIcon(section: section)
         sprinkleButton.addSubview(icon)
         donutParlorIcons[section] = icon
 
@@ -2565,8 +2565,10 @@ final class TvVDonutcreamapricotFillinger: UIViewController {
         return sprinkleButton
     }
 
-    private func makeTabIcon(section: WevVDonutParlorSection, asset: String) -> UIImageView {
-        let icon = UIImageView(image: UIImage(named: asset))
+    private func makeTabIcon(section: WevVDonutParlorSection) -> UIImageView {
+        let tabAssets = donutParlorAssetTrail[section]
+        let asset = section == activeDonutParlorSection ? tabAssets?.active : tabAssets?.idle
+        let icon = UIImageView(image: asset.flatMap { UIImage(named: $0) })
         icon.translatesAutoresizingMaskIntoConstraints = false
         icon.contentMode = .scaleAspectFit
         let iconSide: CGFloat =  30
@@ -3417,15 +3419,6 @@ final class TvVDonutcreamapricotFillinger: UIViewController {
         })
     }
 
-    @objc private func openGlazeFavoriteMoments() {
-        guard donutJournalStore.isTasterReady else {
-            presentProtectedGate()
-            return
-        }
-        let controller = WevVGlazeFavoriteController()
-        controller.modalPresentationStyle = .fullScreen
-        present(controller, animated: true)
-    }
 
     @objc private func openShopCarouselEntry(_ glazedSender: UIControl) {
         let donutPinKey = glazedSender.accessibilityIdentifier ?? bakeryAtlasItems[0].donutPinKey
