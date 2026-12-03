@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0622">
+  <meta name="description" content="Keep the circle sweet. Help make WevV a friendly place for everyone.">
+  <title>WevV Community Rules</title>
+  <link rel="icon" href="data:,">
+  <style>
+    :root { color-scheme: dark; font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; background: #0a0622; color: #fff; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+    html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; }
+    body { position: fixed; inset: 0; -webkit-text-size-adjust: 100%; }
+    img, svg { pointer-events: none; -webkit-user-drag: none; }
+    button { font: inherit; touch-action: manipulation; cursor: pointer; }
+    .wevvGlazeCanvas { position: fixed; inset: 0; width: 100%; height: 100%; height: 100dvh; overflow: hidden; }
+    .letterMaze { position: relative; display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 52px; padding: 12px 18px; border: 0; border-radius: 6px; background: linear-gradient(105deg, #ff40a7 0%, #ff2eac 48%, #f000ef 100%); color: #fff; font-size: 17px; font-weight: 700; line-height: 1.35; transition: transform 120ms ease, filter 120ms ease; }
+    .letterMaze:active { transform: scale(.975); filter: brightness(.86); }
+    .letterMaze:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+    .letterMaze:disabled { cursor: wait; filter: brightness(.9); }
+    .letterMaze[aria-busy="true"]::before { content: ""; width: 16px; height: 16px; border: 2px solid #ffffff60; border-top-color: #fff; border-radius: 50%; animation: glazeWave 800ms linear infinite; }
+    .crumbNote { position: absolute; inset-inline: 0; bottom: calc(100% + 10px); margin: 0; padding: 9px 12px; border: 1px solid #ffffff25; border-radius: 8px; background: #160b2eef; color: #fff; font-size: 14px; line-height: 1.4; text-align: center; }
+    .crumbNote:empty { display: none; }
+    @keyframes glazeWave { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }
+
+    body { background: #0a0622; touch-action: pan-y; }
+    .wevvGlazeCanvas { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: clamp(18px, 3.5dvh, 28px); max-width: 480px; margin: 0 auto; padding: calc(env(safe-area-inset-top, 0px) + clamp(32px, 7.5dvh, 61px)) max(clamp(24px, 7.2vw, 35px), env(safe-area-inset-right, 0px)) calc(env(safe-area-inset-bottom, 0px) + clamp(20px, 4.2dvh, 34px)) max(clamp(24px, 7.2vw, 35px), env(safe-area-inset-left, 0px)); }
+    .glazeTitle { position: relative; text-align: center; }
+    h1 { position: relative; margin: 0; color: #fff; font-size: clamp(28px, 8.5vw, 36px); font-weight: 800; letter-spacing: -.8px; line-height: 1.12; -webkit-text-stroke: 1.5px #ec47d9; paint-order: stroke fill; }
+    .glazeTitle p { margin: clamp(22px, 4.3dvh, 35px) 0 0; font-size: 16px; line-height: 1.15; }
+    .glazeCenters { position: absolute; width: 16px; height: 16px; fill: #fff; }
+    .glazeCenters:nth-of-type(1) { left: 7%; top: -21px; width: 13px; }
+    .glazeCenters:nth-of-type(2) { right: 12%; top: -23px; }
+    .glazeCenters:nth-of-type(3) { left: -1%; top: 19px; width: 11px; fill: #ed40df; }
+    .glazeCenters:nth-of-type(4) { right: -1%; top: 8px; width: 11px; fill: #ed40df; }
+    .glazeCenters:nth-of-type(5) { left: 11%; top: 56px; width: 21px; height: 21px; }
+    .glazeCenters:nth-of-type(6) { right: 6%; top: 48px; width: 13px; }
+    .wevvFritterScroll { align-self: start; min-height: 0; max-height: 100%; margin: 0 5px; padding: 24px 26px; border-radius: 9px; background: #190a35; overflow-x: hidden; overflow-y: auto; overscroll-behavior: none; touch-action: pan-y; -webkit-overflow-scrolling: touch; scrollbar-width: thin; scrollbar-color: #b148bc #190a35; }
+    .wevvFritterScroll:focus-visible { outline: 2px solid #ef48d4; outline-offset: -3px; }
+    .wevvFritterScroll article + article { margin-top: 25px; }
+    h2 { margin: 0 0 5px; font-size: 16.5px; line-height: 1.25; font-weight: 700; }
+    .wevvFritterScroll p { margin: 0; color: #b9b5c3; font-size: 14.5px; letter-spacing: -.36px; line-height: 1.25; }
+    .sweetPlatterNotes { position: relative; margin-top: clamp(0px, 2.7dvh, 22px); }
+    @media (max-height: 700px) and (orientation: portrait) {
+      .wevvGlazeCanvas { padding-top: calc(env(safe-area-inset-top, 0px) + 28px); gap: 20px; }
+      h1 { font-size: 30px; }
+      .glazeTitle p { margin-top: 22px; }
+      .wevvFritterScroll { padding: 20px; }
+      .wevvFritterScroll article + article { margin-top: 22px; }
+      .sweetPlatterNotes { margin-top: 0; }
+    }
+    @media (orientation: landscape) {
+      .wevvGlazeCanvas { max-width: 960px; grid-template-columns: .95fr 1.15fr; grid-template-rows: minmax(0, 1fr) auto; gap: 16px 28px; padding: calc(env(safe-area-inset-top, 0px) + 18px) max(28px, env(safe-area-inset-right, 0px)) calc(env(safe-area-inset-bottom, 0px) + 12px) max(28px, env(safe-area-inset-left, 0px)); }
+      .glazeTitle { align-self: center; }
+      h1 { font-size: clamp(26px, 6dvh + 4px, 34px); }
+      .glazeTitle p { margin-top: 20px; }
+      .wevvFritterScroll { height: 100%; margin: 0; padding: 20px 24px; }
+      .wevvFritterScroll article + article { margin-top: 22px; }
+      .sweetPlatterNotes { grid-column: 1 / -1; width: min(100%, 360px); margin: 0 auto; }
+      .letterMaze { min-height: 46px; padding: 10px 18px; }
+      .glazeCenters:nth-of-type(1), .glazeCenters:nth-of-type(2) { top: -12px; }
+    }
+
+  </style>
+</head>
+<body>
+  <main class="wevvGlazeCanvas" aria-labelledby="glazeTitle">
+    <header class="glazeTitle">
+      <svg class="glazeCenters" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12 8 16 12 24 12C16 12 12 16 12 24C12 16 8 12 0 12C8 12 12 8 12 0Z" transform="rotate(20 12 12)"/></svg>
+      <svg class="glazeCenters" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12 8 16 12 24 12C16 12 12 16 12 24C12 16 8 12 0 12C8 12 12 8 12 0Z" transform="rotate(20 12 12)"/></svg>
+      <svg class="glazeCenters" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12 8 16 12 24 12C16 12 12 16 12 24C12 16 8 12 0 12C8 12 12 8 12 0Z" transform="rotate(20 12 12)"/></svg>
+      <svg class="glazeCenters" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12 8 16 12 24 12C16 12 12 16 12 24C12 16 8 12 0 12C8 12 12 8 12 0Z" transform="rotate(20 12 12)"/></svg>
+      <svg class="glazeCenters" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12 8 16 12 24 12C16 12 12 16 12 24C12 16 8 12 0 12C8 12 12 8 12 0Z" transform="rotate(20 12 12)"/></svg>
+      <svg class="glazeCenters" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12 8 16 12 24 12C16 12 12 16 12 24C12 16 8 12 0 12C8 12 12 8 12 0Z" transform="rotate(20 12 12)"/></svg>
+      <h1 id="glazeTitle">Keep the circle<br>sweet</h1>
+      <p>Help make WevV a friendly place for everyone.</p>
+    </header>
+    <section class="wevvFritterScroll" aria-label="Community rules" tabindex="0">
+      <article><h2>Be kind.</h2><p>Respect others. No bullying or hate.</p></article>
+      <article><h2>Be real.</h2><p>No fake reviews, spam, or scams.</p></article>
+      <article><h2>Respect privacy.</h2><p>Don’t share others’ personal information.</p></article>
+      <article><h2>Share responsibly.</h2><p>No illegal or harmful content.</p></article>
+      <article><h2>Speak up.</h2><p>Report anything that feels unsafe.</p></article>
+    </section>
+    <footer class="sweetPlatterNotes">
+      <p class="crumbNote" role="status" aria-live="polite"></p>
+      <button class="letterMaze" type="button"><span>I know</span></button>
+    </footer>
+  </main>
+  <script>
+    "use strict";
+    const wevvLandingStartButton = document.querySelector(".letterMaze");
+    const crumbNote = document.querySelector(".crumbNote");
+    const wevvFritterScroll = document.querySelector(".wevvFritterScroll");
+    let buildPastrySheet = false;
+    let citrusBergamotFinish;
+    let glazeHeight = 0;
+
+    function configureTastingButton() {
+      clearTimeout(citrusBergamotFinish);
+      buildPastrySheet = false;
+      wevvLandingStartButton.disabled = false;
+      wevvLandingStartButton.removeAttribute("aria-busy");
+      wevvLandingStartButton.querySelector("span").textContent = "I know";
+    }
+
+    wevvLandingStartButton.addEventListener("click", function () {
+      if (buildPastrySheet) return;
+      buildPastrySheet = true;
+      wevvLandingStartButton.disabled = true;
+      wevvLandingStartButton.setAttribute("aria-busy", "true");
+      wevvLandingStartButton.querySelector("span").textContent = "Please wait…";
+      crumbNote.textContent = "";
+
+      // 只通知宿主；新登录注册首页的路由由宿主绑定，避免误入旧流程。
+      const handler = window.webkit?.messageHandlers?.wevvCommunityRules;
+      if (!handler || typeof handler.postMessage !== "function") {
+        citrusBergamotFinish = setTimeout(function () {
+          configureTastingButton();
+          crumbNote.textContent = "Preview complete. Open in the app to continue.";
+        }, 650);
+        return;
+      }
+
+      try {
+        handler.postMessage({ action: "Sure", source: "wevvCommunity" });
+        // 发送成功后保留锁定，直到宿主关闭页面，避免重复消息引发多次跳转。
+        citrusBergamotFinish = setTimeout(function () {
+          crumbNote.textContent = "Waiting for the app to continue…";
+        }, 8000);
+      } catch {
+        configureTastingButton();
+        crumbNote.textContent = "Unable to continue. Please try again.";
+      }
+    });
+
+    // 宿主跳转失败时可主动恢复按钮；不在计时结束后自动重新发送。
+    window.addEventListener("wevv:retry", function () {
+      configureTastingButton();
+      crumbNote.textContent = "Please try again.";
+    });
+    window.addEventListener("pageshow", function () {
+      configureTastingButton();
+      crumbNote.textContent = "";
+    });
+    window.addEventListener("pagehide", function () { clearTimeout(citrusBergamotFinish); });
+
+    // 限制仅存在于当前独立文档，不向登录表单或其他页面注入手势代码。
+    document.addEventListener("contextmenu", function (tap) { tap.preventDefault(); });
+    document.addEventListener("selectstart", function (tap) { tap.preventDefault(); });
+    document.addEventListener("dragstart", function (tap) { tap.preventDefault(); });
+    document.addEventListener("dblclick", function (tap) { tap.preventDefault(); });
+    document.addEventListener("gesturestart", function (tap) { tap.preventDefault(); }, { passive: false });
+    document.addEventListener("gesturechange", function (tap) { tap.preventDefault(); }, { passive: false });
+    document.addEventListener("touchstart", function (tap) {
+      if (tap.touches.length > 1) {
+        tap.preventDefault();
+        return;
+      }
+      glazeHeight = tap.touches[0].clientY;
+    }, { passive: false });
+    document.addEventListener("touchmove", function (tap) {
+      if (tap.touches.length !== 1 || !wevvFritterScroll || !wevvFritterScroll.contains(tap.target)) {
+        tap.preventDefault();
+        return;
+      }
+      const height = tap.touches[0].clientY - glazeHeight;
+      glazeHeight = tap.touches[0].clientY;
+      // 在正文两端截断回弹，正文中间仍保留单指自然滚动。
+      if (wevvFritterScroll.scrollHeight <= wevvFritterScroll.clientHeight ||
+          (height > 0 && wevvFritterScroll.scrollTop <= 0) ||
+          (height < 0 && wevvFritterScroll.scrollTop + wevvFritterScroll.clientHeight >= wevvFritterScroll.scrollHeight - 1)) {
+        tap.preventDefault();
+      }
+    }, { passive: false });
+    document.addEventListener("wheel", function (tap) {
+      if (tap.ctrlKey || !wevvFritterScroll || !wevvFritterScroll.contains(tap.target)) tap.preventDefault();
+    }, { passive: false });
+  </script>
+</body>
+</html>
