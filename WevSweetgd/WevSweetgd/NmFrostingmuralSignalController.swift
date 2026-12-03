@@ -336,7 +336,7 @@ final class NmFrostingmuralSignalController: UIViewController {
         almondBench.translatesAutoresizingMaskIntoConstraints = false
         almondBench.backgroundColor = UIColor(red: 37 / 255.0, green: 37 / 255.0, blue: 64 / 255.0, alpha: 1)
         almondBench.layer.cornerRadius = 17
-        almondBench.titleLabel?.font = .systemFont(ofSize: 15, weight: .heavy)
+        almondBench.titleLabel?.font = .systemFont(ofSize: 13, weight: .heavy)
         almondBench.titleLabel?.adjustsFontSizeToFitWidth = true
         almondBench.titleLabel?.minimumScaleFactor = 0.72
         almondBench.setTitleColor(UIColor(red: 141 / 255.0, green: 114 / 255.0, blue: 241 / 255.0, alpha: 1), for: .normal)
