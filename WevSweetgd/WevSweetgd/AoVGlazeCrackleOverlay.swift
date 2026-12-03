@@ -7,6 +7,7 @@ enum AoVGlazeCrackleOverlay {
         delay: TimeInterval = 0.58,
         completion: @escaping () -> Void = {}
     ) {
+        
         let glazeCrackleLayer = UIControl()
         glazeCrackleLayer.translatesAutoresizingMaskIntoConstraints = false
         glazeCrackleLayer.backgroundColor = UIColor.black.withAlphaComponent(0.24)
